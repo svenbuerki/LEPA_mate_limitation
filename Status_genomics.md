@@ -1,12 +1,17 @@
-# Population genomics of slickspot peppergrass from seed pools
+# Confirming reproductive status with seed-pool genomics in slickspot peppergrass
 
 **What this document is.** The design of the genomics project that
-follows the phenotyping: estimating the **genomic diversity and
-connectivity** of *Lepidium papilliferum* populations and relating them
-to **population size** and to the **reproductive status** predicted from
-seed set for plant size (intact, mate-limited, over-producing). The
-document covers:
-- the goal, hypotheses and objectives (§ 1 – 2);
+follows the phenotyping. The phenotyping predicted a **reproductive
+status** for each population from seed set for plant size: intact,
+mate-limited or over-producing. This project has two goals:
+- **primary: confirm these predictions with genetics,** by measuring
+  how each phenotyped mother mated, from her own seeds;
+- **secondary: describe the populations' genomic diversity and
+  connectivity,** with the same data, and relate them to population
+  size and status.
+
+The document covers:
+- the goals, hypotheses and objectives (§ 1 – 2);
 - what the phenotyping already tells us (§ 3);
 - the sampling (§ 4);
 - the sequencing and bioinformatics (§ 5 – 6);
@@ -17,25 +22,27 @@ Populations, demes, sizes and reproductive status come from
 [`Seed_bulking.md`](Seed_bulking.md); the genomic features of the
 species come from [Buerki et al. (2026)](#ref-buerki2026).
 
-> **In short.** Fragmentation should make genetic drift strongest in
-> small, isolated populations. The breeding system can bend that rule
-> in two directions:
-> - self-incompatibility forces small, mate-limited populations to
->   outcross, so they keep more diversity than their size predicts;
-> - escape from self-incompatibility lets even large populations self,
->   so they lose diversity.
+> **In short.** Seed set for plant size sorts populations into three
+> statuses, and each status predicts a different way of mating:
+> - **intact:** plants outcross with many mates;
+> - **mate-limited:** plants still outcross (they are
+>   self-incompatible), but with few mates;
+> - **over-producing:** plants self (they have escaped
+>   self-incompatibility).
 >
-> To test this, we pool seeds from each phenotyped mother and skim them
-> at low depth (about 4× per pool), with no reference genome and no
-> mother tissue. The data give her genotype, her outcrossing and her
-> fathers. Across mothers, they give each population's diversity,
-> inbreeding, connectivity and Ne. These are then related to population
-> size, isolation and reproductive status. The first step is a pilot of
-> about $20k on the 14 populations whose status is known.
+> A mother's seeds carry her and the pollen of her mates. We pool seeds
+> from each phenotyped mother and skim them at low depth (about 4× per
+> pool), with no reference genome and no mother tissue. The data give
+> her **outcrossing** (how many seeds have a father other than herself)
+> and her **correlated paternity** (how few fathers she had). Together
+> they call each population's status from genetics, to set against the
+> phenotyping. The same data also give each population's diversity,
+> inbreeding, connectivity and Ne. The first step is a pilot of about
+> $20k on the 14 populations whose status is known.
 
-*Status:* draft for discussion, 2026-11-21.
+*Status:* draft for discussion, 2026-12-01.
 
-**Contents.** [1. Goal](#1-goal) ·
+**Contents.** [1. Goals](#1-goals) ·
 [2. Hypotheses and objectives](#2-hypotheses-and-objectives) ·
 [3. Starting point: populations, sizes and reproductive status](#3-starting-point-populations-sizes-and-reproductive-status) ·
 [4. Sampling](#4-sampling) ·
@@ -47,29 +54,41 @@ species come from [Buerki et al. (2026)](#ref-buerki2026).
 
 ---
 
-## 1. Goal
+## 1. Goals
 
-**To estimate the genomic diversity and connectivity of slickspot
-peppergrass populations, and to relate them to population size and to
-predicted reproductive status.**
+**Primary goal: to confirm, with genetics, the reproductive status
+predicted by the phenotyping for each population (intact, mate-limited
+or over-producing).**
+
+The phenotyping has given every typed population a **size** (fertile
+plants counted in 2025 and 2026) and a **predicted reproductive
+status** from seed set for plant size
+([`Seed_bulking.md`](Seed_bulking.md)). The status rests on seed counts
+alone: a population that sets too few seeds for its plants' size is
+predicted mate-limited, and one that sets too many is predicted to
+self. These are predictions about **how plants mate**, and seeds record
+how they mated. This project reads that record and asks whether it
+agrees.
+
+The status matters for management: it decides which populations can
+serve as seed sources and which need help
+([`Seed_bulking.md` § 8](Seed_bulking.md)). A genetic confirmation
+makes those decisions safer. It also answers Recovery Action 7 of the
+species recovery plan, which asks for genomics "to inform and
+prioritize slickspot peppergrass EOs" ([USFWS, 2026](#ref-usfws2026)).
+
+**Secondary goal: to estimate the genomic diversity and connectivity of
+the populations, and to relate them to population size and status.**
 
 The species' range is split into isolated fragments, the Bottleneck
 Lineages ([Buerki et al., 2026](#ref-buerki2026)), and its populations
 are declining. Small, isolated populations lose diversity by genetic
 drift. In a self-incompatible species, that loss has a direct cost:
 plants run out of compatible mates
-([`Seed_bulking.md` § 2](Seed_bulking.md#2-what-we-know-so-far)).
-
-The phenotyping has given every typed population two things: a **size**
-(fertile plants counted in 2025 and 2026) and a **predicted reproductive
-status** from seed set for plant size. This project adds the genomic
-side, and asks whether diversity follows size and connectivity, as
-drift predicts, and where the breeding system makes populations
-depart from that rule.
-
-It also answers Recovery Action 7 of the species recovery plan, which
-asks for genomics "to inform and prioritize slickspot peppergrass EOs"
-([USFWS, 2026](#ref-usfws2026)).
+([`Seed_bulking.md` § 2](Seed_bulking.md#2-what-we-know-so-far)). The
+seed pools sequenced for the primary goal hold every population's
+mothers and a sample of its pollen, so they also measure diversity,
+inbreeding, connectivity and Ne at no extra sampling cost.
 
 **Why seeds and genome skims.** Every phenotyped mother already has a
 seed lot in the LEPA database, with a known population and deme. Seeds
@@ -83,69 +102,213 @@ to sample many populations and mothers.
 
 ## 2. Hypotheses and objectives
 
-### 2.1 Hypotheses
+### 2.1 Premise: fragmentation, drift and reproduction
 
-**H1: Fragmentation drives drift in proportion to size and
-connectivity.**
-- Diversity rises with population size and with connectivity.
-- Differentiation and inbreeding are highest in small, isolated
-  populations.
-- Effective size (Ne) is a fraction of census size that depends on the
-  breeding system.
+Fragmentation leaves populations small and isolated. In small,
+isolated populations, **drift** erodes genetic diversity. In a
+self-incompatible species, that loss has a direct cost when it reaches
+the **S-alleles**: a plant can only be fertilized by pollen carrying an
+S-allele different from its own, so fewer S-alleles means **fewer
+compatible mates**
+([`Seed_bulking.md` § 2](Seed_bulking.md#2-what-we-know-so-far)).
+Reproduction then goes one of three ways, which are the three statuses
+the phenotyping predicts from seed set for plant size. Each status is a
+hypothesis about how fragmentation and drift have shaped reproduction
+in that population, and each predicts a **genomic pattern** in the
+seeds.
 
-This defines the **expected diversity** of a population given its size
-and isolation.
+### 2.2 Hypotheses and the genomic patterns they predict (primary goal)
 
-**H2: Self-incompatibility buffers mate-limited populations.**
-- Plants that cannot self must outcross, and rare S-alleles are favored,
-  because pollen carrying them is accepted by most plants.
-- A small, mate-limited population therefore sets little seed but
-  keeps **more diversity than expected** for its size.
-- Its mothers are outbred (outcrossing about 1, low inbreeding), but
-  each mother has few fathers (high correlated paternity).
+**H1: Reproductively intact populations still have enough compatible
+mates.**
+- *Phenotyping:* seed set as expected for plant size.
+- *Mechanism:* enough plants and S-alleles, or enough pollen flow, so
+  self-incompatibility costs little seed.
+- *Genomic pattern:*
+  - **seeds:** almost all outcrossed (outcrossing about 1), each mother
+    with **many fathers** (low correlated paternity);
+  - **mothers:** outbred (low inbreeding);
+  - **population:** many plants contribute pollen (high breeding Ne
+    for its size).
+- **Prediction:** mean outcrossing above the outcrossing threshold and
+  correlated paternity below its threshold; in each mother's pools,
+  foreign alleles mostly at one seed's share, unrelated between
+  sub-pools A and B.
 
-**H3: Escape from self-incompatibility depletes even large
-populations.**
-- Selfing plants (over-producing populations) lose diversity through
-  inbreeding, whatever their size.
-- A large, over-producing population therefore holds **less diversity
-  than expected**, with low outcrossing and high inbreeding.
-- In such a population, size does not protect diversity.
+**H2: Mate-limited populations have lost compatible mates to drift, but
+remain self-incompatible.**
+- *Phenotyping:* seed set below expectation for plant size.
+- *Mechanism:* too few S-alleles or too few plants within pollinator
+  range, so many pollinations are rejected; plants still cannot self.
+- *Genomic pattern:*
+  - **seeds:** still outcrossed (outcrossing about 1), but each mother
+    with **few fathers** (high correlated paternity), the same fathers
+    appearing in both her sub-pools;
+  - **mothers:** inbreeding low from selfing, but it can rise through
+    **mating among relatives** in small demes (related fathers, θ,
+    § 6.3);
+  - **population:** few plants contribute pollen (low breeding Ne for
+    its size).
+- **Prediction:** mean outcrossing above the outcrossing threshold and
+  correlated paternity **above** its threshold; in each mother's pools,
+  foreign alleles at several seeds' share, the same ones in A and B.
 
-**Expected pattern.** Plot diversity against population size (with
-connectivity as a second axis):
-- intact populations follow the drift line;
-- mate-limited populations lie on or above it;
-- over-producing populations lie below it.
+**H3: Over-producing populations have escaped self-incompatibility.**
+- *Phenotyping:* seed set above expectation for plant size.
+- *Mechanism:* faced with mate limitation, plants that can self set
+  seed without compatible mates: escape from self-incompatibility
+  (self-compatibility).
+- *Genomic pattern:*
+  - **seeds:** many selfed (**outcrossing well below 1**): most seeds
+    carry only the mother's alleles;
+  - **mothers:** **inbred**, with inbreeding close to what their
+    selfing predicts (F = s / (2 − s), s = selfing rate);
+  - **population:** reduced breeding Ne, whatever its size.
+- **Prediction:** mean outcrossing **below** the outcrossing threshold;
+  in each mother's pools, few foreign alleles.
 
-| Status (from phenotyping) | Diversity for size and connectivity | Outcrossing | Fathers per mother | Mothers' inbreeding |
+| Hypothesis (status from phenotyping) | Outcrossing | Correlated paternity (fathers per mother) | Mothers' inbreeding | Breeding Ne for size |
 |---|---|---|---|---|
-| 🟢 **Reproductively intact** | as expected (the drift line) | about 1 | many | low |
-| 🟠 **Mate-limited** | as expected or higher (H2) | about 1 | few | low |
-| 🔴 **Over-producing** | lower (H3) | well below 1 | few seeds outcrossed | high |
+| 🟢 **H1: intact** | about 1 | low (many) | low | high |
+| 🟠 **H2: mate-limited** | about 1 | **high (few)** | low, or raised by mating among relatives | low |
+| 🔴 **H3: escape from self-incompatibility** | **well below 1** | (few seeds outcrossed) | **high, as selfing predicts** | low |
 
-The breeding-system columns are what make the test causal: they show
-*why* a population sits off the line (selfing vs few fathers), not only
-that it does.
+Two estimates carry the test: **outcrossing** separates H3 from H1 and
+H2, and **correlated paternity** separates H2 from H1. Inbreeding and
+breeding Ne add the mothers' history and the population's view.
 
-### 2.2 Objectives
+**What counts as confirmation.** Each population gets a status called
+from genetics alone (§ 6.3), without its predicted status. The
+hypothesis is **supported** when the two agree. Disagreements are as
+informative:
+- a predicted mate-limited population with many fathers points to
+  other causes of low seed set (resources, pollinators), not to mate
+  limitation;
+- a predicted intact population with low outcrossing points to
+  selfing that seed counts did not reveal;
+- P19, whose prediction switches between seasons (§ 3), gets a status
+  from genetics.
 
-1. **Genomic diversity** of each population and deme: heterozygosity,
+Within populations, the same data test the hypotheses **plant by
+plant**: mothers with low seed set for their size should have fewer
+fathers (H2), and mothers with high seed set should have selfed more
+(H3).
+
+**How the predictions show up in the data.** Two simulations show the
+predictions before any data are collected: one family per hypothesis
+(Figure G1), and whole simulated populations (Figure G2, simulations
+described in § 7.1).
+
+**Inside one mother's pools** ([Figure G1](#fig-g1)): the mother's
+alleles form a backbone present in every seed, and the fathers' alleles
+(foreign alleles, which she does not carry) sit on top of it:
+- **H1:** many foreign alleles, each at one seed's share (about 5 %),
+  in sub-pool A or in B independently;
+- **H2:** foreign alleles at higher shares (several seeds per father),
+  and the **same** ones in A and B;
+- **H3:** few foreign alleles: most seeds carry only the mother's.
+
+<a id="fig-g1"></a>
+![Figure G1](figures_genomics/pool_spectrum.png)
+
+**Figure G1.** The hypotheses inside one mother's pools: expected
+allele shares in the two sub-pools of one mother (10 embryos each, seed
+coats removed, no read sampling), for one simulated family per
+hypothesis (H1: 20 fathers; H2: 2 fathers; H3: 70 % of seeds selfed).
+**Top:** share of alleles in sub-pool A, as stacked bars. Colored
+(bottom of each bar) = the fathers' foreign alleles, at markers where
+the mother is homozygous (steps of 5 %, one seed each); gray (top) =
+markers where the mother is heterozygous (her backbone, 25 – 75 %). The share of markers with no
+foreign allele is given in each panel. **Bottom:** foreign-allele share
+in A against B (darker = more markers); *r* = correlation of A and B
+beyond what the population allele frequency predicts. Shared fathers
+put the same foreign alleles in both sub-pools (*r* = 0.82 with 2
+fathers; about 0 with 20 fathers or with selfing). Script:
+[`pool_spectrum.py`](Scripts/genomics/pool_spectrum.py).
+
+**Across populations** ([Figure G2](#fig-g2)): each population is a
+point, its mothers' mean correlated paternity against their mean
+outcrossing. The three hypotheses fall in three regions, and the
+thresholds between the regions call each population's status from
+genetics (§ 6.3).
+
+<a id="fig-g2"></a>
+![Figure G2](figures_genomics/status_space.png)
+
+**Figure G2.** The hypotheses across populations: 288 simulated
+populations (six real deme structures, § 7.1), each estimated from 8
+mothers (2 × 10 seeds, about 2.4 reads per marker). Small symbols =
+estimates; large open symbols = true mean values; dashed lines = status
+thresholds set by simulation (outcrossing 0.60, correlated paternity
+0.35); shading = the status each region is called. Status is called
+correctly in 98 – 99 % of populations. The estimates sit below and to
+the right of the truth: outcrossing is underestimated and correlated
+paternity overestimated, consistently, which is why status is called
+from thresholds and not from raw values. The two clusters of intact
+populations are weak and strong deme differentiation: related mates
+lower apparent outcrossing. Simulated with whole seeds (mother 55 % of
+the pool DNA); with embryos only (§ 4.1), the thresholds are set again
+at 50 %. Script: [`status_space.py`](Scripts/genomics/status_space.py).
+
+**From predictions to design.** Reading these patterns needs: each
+mother's seeds split into two sub-pools (to see shared fathers), the
+mother's share of the pool DNA known (embryos only), enough mothers per
+population to place it in Figure G2 (8), and a marker catalog shared by
+all pools. The rest of the document is that design: sampling (§ 4),
+sequencing (§ 5), analyses (§ 6) and the pilot (§ 7).
+
+### 2.3 What the hypotheses predict for diversity and connectivity (secondary goal)
+
+The same premise sets a **drift baseline**: diversity should rise with
+population size and connectivity, and differentiation and inbreeding
+should be highest in small, isolated populations. Intact populations
+(H1) should follow this baseline. The other two statuses depart from it
+in opposite directions:
+- **H2, mate-limited: on or above the baseline.** Self-incompatibility
+  forces outcrossing and favors rare S-alleles, because pollen carrying
+  them is accepted by most plants. A small, mate-limited population
+  sets little seed but keeps **as much or more diversity than its size
+  predicts**.
+- **H3, escape from self-incompatibility: below the baseline.** Selfing
+  plants lose diversity through inbreeding, **whatever their size**. A
+  large, over-producing population holds less diversity than expected:
+  size no longer protects it.
+
+**Connectivity** reads the premise directly: populations that are
+genetically isolated today (no immigrant pollen) but were connected in
+the past (low historical differentiation) have been cut off recently,
+by fragmentation (§ 6.5).
+
+The confirmed statuses of the primary goal are what make these tests
+causal: they show *why* a population sits off the baseline (selfing or
+few fathers), not only that it does.
+
+### 2.4 Objectives
+
+**Primary**
+1. **Breeding system and status:** outcrossing and correlated
+   paternity (effective number of fathers) of each mother and
+   population; a status called from genetics for each population, set
+   against the phenotyping (H1 – H3); and the plant-by-plant link
+   between seed set and mating (§ 6.3).
+
+**Secondary**
+
+2. **Genomic diversity** of each population and deme: heterozygosity,
    nucleotide diversity and its frequency spectrum, polymorphic markers,
    and inbreeding of the mothers, split into selfing and mating among
    relatives (§ 6.4).
-2. **Connectivity** between demes, populations, EOs and Bottleneck
+3. **Connectivity** between demes, populations, EOs and Bottleneck
    Lineages, at two time scales: historical differentiation, and current
    pollen immigration; gene flow by pollen (nuclear markers) and by seed
    (maternal plastome) (§ 6.5).
-3. **Breeding system** of each mother and population: outcrossing rate
-   and correlated paternity (effective number of fathers) (§ 6.3).
 4. **Effective population size (Ne)** at three time scales (long-term,
    recent, this season's breeding Ne) and its ratio to census size
    (§ 6.6).
-5. **Link to the phenotyping:** relate diversity, inbreeding,
-   connectivity and Ne to population size, isolation and predicted
-   reproductive status, testing H1 – H3 (§ 6.7).
+5. **Diversity against size and status:** relate diversity,
+   inbreeding, connectivity and Ne to population size, isolation and
+   confirmed reproductive status: the drift baseline and the departures
+   predicted by H2 and H3 (§ 6.7).
 
 ---
 
@@ -181,9 +344,12 @@ Summary of [`Seed_bulking.md`](Seed_bulking.md) (§ 6 – 7):
 | P34 (EO18-7 + EO18-8, BL3) | 523 / 1 150 | 🟢 intact |
 | P16 (EO27-1 + EO27RT, BL1) | 549 / 1 442 | 🟠 mate-limited |
 
-  The table is sorted by mean size. It holds small intact populations
-  (P43, P39), large mate-limited ones (P16, P8, P42) and a large
-  over-producing one (P2), exactly the contrasts H1 – H3 need.
+  The table is sorted by mean size. **Every status is represented
+  several times** (5 intact, 6 mate-limited including two candidates,
+  2 over-producing, 1 not yet clear), which is what the confirmation
+  needs. It also holds small intact populations (P43, P39), large
+  mate-limited ones (P16, P8, P42) and a large over-producing one (P2),
+  the contrasts H1 – H3 need.
   Sizes vary between seasons (P35: 113 against 887), so size is taken
   as the two-season mean, and its variation is tested as well.
 - **Mothers and demes.** These 14 populations hold **1 177 mothers
@@ -258,7 +424,7 @@ has 2 copies of each gene.
 |---|:-:|---|
 | Embryo | 1 | **mum**: one of her 2 copies, chosen at random (Mendel) |
 | Embryo | 1 | **dad**: one of his 2 copies, or mum again if the seed is selfed |
-| Seed coat | 2 | **mum**: her full genotype (a small share of the DNA, assumed 10 %, measured in the lab in the pilot, § 7.2) |
+| Seed coat | 2 | **mum**: her full genotype (a small share of the DNA; removed in the proposed method, below) |
 
 **What one sub-pool of 10 seeds holds.**
 
@@ -279,6 +445,74 @@ has 2 copies of each gene.
   4.5 % of the pool per seed with 10 seeds. These are approximate,
   assuming 10 % seed coat and equal DNA per seed.
 
+**Why the mother's share of the pool DNA matters.** When 10 seeds are
+ground together, the DNA in the tube is a mix of embryo DNA (half
+mother, half father) and seed-coat DNA (all mother). How much of the
+pool is mother and how much is father therefore depends on how much
+DNA the seed coat holds:
+
+| Seed coat's share of the DNA | Mother's share | Fathers' share |
+|:-:|:-:|:-:|
+| 0 % (embryos only) | 50 % | 50 % |
+| 10 % (assumed here) | 55 % | 45 % |
+| 40 % | 70 % | 30 % |
+
+Which row is true for this species is not known. The seed coat is
+mostly dead or dying cells, but it may still carry a fair amount of
+DNA.
+
+The family model (§ 6.3) decides how outcrossed a mother is by counting
+the **fathers' alleles** (alleles she does not carry) in her pools,
+against what it expects. Take a marker where the mother is XX and all
+10 seeds are outcrossed to fathers carrying Y:
+- if the seed coat holds **10 %** of the DNA, Y makes up about **45 %**
+  of the pool, as the model expects: fully outcrossed;
+- if it really holds **40 %**, Y makes up only about **30 %**. A model
+  that assumes 10 % sees a third fewer father alleles than expected,
+  and its only explanation is that some seeds were **selfed**, since a
+  selfed seed also carries only the mother's alleles.
+
+**Extra seed coat and selfing look identical in the data:** both add
+the mother's alleles and dilute the fathers'. With the wrong share,
+outcrossing comes out about 0.3 too low, enough to make intact
+populations look self-compatible (over-producing), which is exactly the
+call the project needs to confirm. The pools cannot tell the two apart
+either: the model cannot recover the true share from the sequence data
+(§ 7.1).
+
+Given the right share, the model works equally well with the mother at
+55 % or at 70 % of the pool (§ 7.1). The share does not need to be
+small, only known.
+
+**Proposed method: extract embryos, without their seed coats.** Peeling
+the seed coats off removes the problem at the source:
+- **The mother is exactly 50 % of every pool, by design.** Each embryo
+  is half mother, half father, so the family model needs no
+  lab-measured share, and status thresholds are set once, at 50 %.
+- **Empty or aborted seeds stop looking like selfed seeds.** In a
+  whole-seed pool, a seed with no embryo still adds its coat, which is
+  pure mother DNA, exactly the signal of a selfed seed. Peeled, empty
+  seeds are seen at the bench and replaced.
+- **Dormancy does not matter.** The seeds are deeply dormant and many
+  would not germinate, but a dormant seed already holds a fully formed
+  embryo with its DNA. Peeling needs the seed to take up water, not to
+  germinate: a short, cool soak (a few hours) softens the coat, or the
+  embryo is pressed out of a nicked dry seed if the coat's mucilage
+  gets in the way.
+- **The cost in DNA should be small.** Brassicaceae seeds keep almost no
+  endosperm, and the embryo, mostly cotyledons, fills most of the
+  seed. A little coat left behind is harmless: 2 % of coat moves the
+  mother from 50 % to 51 %.
+- **The coats are a free sample of the mother.** Seed coats are the
+  mother's own tissue. Pooled per mother, they can be extracted and
+  sequenced to check the mother's genotype inferred from her embryo
+  pools.
+
+The cost is bench time: about 20 seeds per mother, roughly 30 seconds
+each. Whether 10 peeled embryos still give enough DNA for a library is
+the one open question; the pilot extraction test answers it before any
+library is made (§ 7.2).
+
 **Mum against dad at one gene.** Take a gene with two alleles, X and Y,
 read as a pair of k-mers (§ 6.2):
 
@@ -291,13 +525,33 @@ read as a pair of k-mers (§ 6.2):
   of them.
 
 So mum is the alleles present at high frequency **in both pools**, and
-the dads are the alleles **mum does not carry**, at low frequency.
+the dads are the alleles **mum does not carry**, at low frequency. With
+embryos only (the proposed method), the levels are:
 
 | Mum | Y from mum | Y from the dads | Y in the pool |
 |---|:-:|:-:|:-:|
-| XX | 0 | 0 – 45 % | 0 – 45 % |
-| XY | about 28 % | 0 – 45 % | 28 – 73 % |
-| YY | about 55 % | 0 – 45 % | 55 – 100 % |
+| XX | 0 | 0 – 50 % | 0 – 50 % |
+| XY | 25 % | 0 – 50 % | 25 – 75 % |
+| YY | 50 % | 0 – 50 % | 50 – 100 % |
+
+**Mum is a backbone, the dads sit on top.** Because it is always the
+same mother, her k-mers get depth from **every seed**, at every marker,
+in both sub-pools: a stable, predictable level (50 % of the reads where
+she is homozygous, 25 % per allele where she is heterozygous). The
+dads' half is shared among different fathers. A dad's k-mers get depth
+only from the seeds he sired, about 5 % per seed, so with many dads no
+single dad builds up, and they turn up in A or B more or less at
+random. Two limits:
+- **one or two dads can build up too.** A dad who sired most seeds
+  reaches up to 50 %, like the mother. Mother and dads are therefore
+  fitted together (§ 6.3), and the two sub-pools tell them apart: the
+  same dad's k-mers appear in both A and B;
+- **the backbone shows over many markers, not at one.** At about 2.4
+  reads per marker, even the mother's alleles are read about once each.
+  Her genotype emerges from hundreds of thousands of markers combined.
+
+The spectrum of these levels, mother's backbone plus the dads' foreign
+alleles, is what the family model reads ([Figure G1](#fig-g1), § 2.2 and § 6.3).
 
 **Why two pools: counting the dads.** A foreign allele proves that a
 dad exists. It does not say **how many dads** there were. The split
@@ -388,10 +642,12 @@ Within each population and season:
   population gives a temporal comparison (Ne, § 6.6) and a check that
   the breeding system is stable across seasons.
 
-**How many populations and mothers.** H1 – H3 are tested *across*
-populations, so the number of populations matters most: every typed
-population is sampled, so that size and status vary independently
-(§ 3).
+**How many populations and mothers.** The confirmation is made
+population by population, so every typed population is sampled with
+enough mothers to call its status (8, below). H1 – H3 are tested
+*across* populations, so for them the number of populations matters
+most: sampling every typed population also lets size and status vary
+independently (§ 3).
 
 **Within a population, the number of mothers is set by the demes, not
 by population size.** The simulations of § 7.1 sampled 4 to 20 mothers
@@ -488,9 +744,10 @@ much in sequencing and buy no precision (§ 7.1). At 4×, **library
 preparation, not sequencing, is most of the cost** (§ 7.4), so the
 choice of library protocol matters most.
 
-- **DNA extraction from seeds** (preliminary data below). Seeds of a
-  sub-pool are ground **dry and together**, so every seed is represented
-  and seed-coat mucilage does not swell.
+- **DNA extraction from embryos** (preliminary data on whole seeds
+  below; method and test in § 4.1 and § 7.2). The 10 embryos of a
+  sub-pool are peeled from their seed coats and ground **together**,
+  so every seed is represented.
 - **Libraries.** Illumina DNA Prep (bead-linked Tn5). At **≥ 100 ng of
   input**, the beads normalize library yield, so about 300 libraries
   come out at similar concentrations without quantifying each one.
@@ -558,15 +815,16 @@ single seeds could be sequenced directly if ever needed.
 
 ## 6. Bioinformatics and analyses
 
-**From reads to objectives.** One pipeline feeds all five objectives:
+**From reads to objectives.** One pipeline feeds the primary objective
+and the four secondary ones:
 
 | Objective | Unit | Data from the pools | Approach | Main outputs |
 |---|---|---|---|---|
-| 1. Diversity (§ 6.4) | population, deme, mother | allele counts on the shared catalog | allele frequencies and frequency spectrum from counts | He, nucleotide diversity, polymorphic markers, mothers' F |
-| 2. Connectivity (§ 6.5) | pairs of demes, populations, EOs, BLs | population allele frequencies; fathers' foreign alleles; plastid reads | differentiation for pools; assignment of fathers; plastome haplotypes | FST, isolation by distance, pollen immigration, pollen vs seed flow |
-| 3. Breeding system (§ 6.3) | mother | sub-pools A and B | joint family model | outcrossing, correlated paternity, fathers |
+| **1. Breeding system and status (§ 6.3), primary** | mother, population | sub-pools A and B | joint family model; status from thresholds set by simulation | outcrossing, correlated paternity, fathers; status from genetics vs phenotyping |
+| 2. Diversity (§ 6.4) | population, deme, mother | allele counts on the shared catalog | allele frequencies and frequency spectrum from counts | He, nucleotide diversity, polymorphic markers, mothers' F |
+| 3. Connectivity (§ 6.5) | pairs of demes, populations, EOs, BLs | population allele frequencies; fathers' foreign alleles; plastid reads | differentiation for pools; assignment of fathers; plastome haplotypes | FST, isolation by distance, pollen immigration, pollen vs seed flow |
 | 4. Ne (§ 6.6) | population | 1 – 3 plus seed output from the phenotyping | three time scales | long-term Ne, breeding Ne (Nb), Nb / N |
-| 5. Link to phenotyping (§ 6.7) | population, mother | all of the above | regressions on size, isolation, status | tests of H1 – H3 |
+| 5. Diversity against size and status (§ 6.7) | population | all of the above | regressions on size, isolation, status | tests of H1 – H3 |
 
 **Counts, not genotype calls.** At about 2 reads per marker per
 sub-pool, no single marker can be genotyped. Every estimate is computed
@@ -667,14 +925,47 @@ Comparing diversity between populations (H1 – H3) therefore needs a
    from the seed of a different field mother; 14 EOs have two seedlings,
    from mothers chosen as far apart as possible within the EO. Smudgeplot on each full-depth run needs about 128 GB of
    memory (Borah).
-2. **The pilot pools themselves:** the reads of one population's pools
-   add up to about 40 Gbp (8 mothers × 2 sub-pools × 2.5 Gbp) over
-   about 100 genomes (mothers and fathers). That is deep enough to find
-   the variants common in each population, with no extra sequencing.
+2. **A catalog per population, from all its pools combined** (below).
 
 **Check:** diversity comparisons are repeated with a catalog that
 leaves out each population's own discoveries, so no population is
 measured on a ruler built from itself.
+
+**One catalog for every pool, not one per pool.** The mother's
+zygosity, which the count of fathers depends on, is not read from a
+catalog of her own. It is estimated **per pool, at the catalog's
+markers**, by the family model (§ 6.3). A catalog per pool would not
+work:
+- **a pool is too shallow to build one.** Finding k-mer pairs and
+  telling alleles from errors and repeats by their depth needs deep
+  coverage (k-mer coverage 15 – 50 in the article's skims), not about
+  2.4 reads per marker;
+- **a pool mixes the mother and her mates,** so pairs found in it would
+  not describe the mother anyway;
+- **every pool needs the same markers:** the fathers' expected alleles
+  come from the other mothers' pools of the population (§ 6.3), and
+  diversity and FST compare populations on one ruler.
+
+**A catalog per population, from all its pools combined.** One pool is
+shallow, but a population's 16 libraries together (8 mothers × 2
+sub-pools × 2.5 Gbp, about 40 Gbp) give about **38 reads per marker**,
+over about 100 genomes (mothers and fathers). That is deep enough to
+find the population's own variants, including those absent from the
+seedlings of the union catalog, with no extra sequencing:
+1. **Combine** the k-mer counts of all the population's libraries.
+2. **Find pairs** differing at the central base (step 2 above).
+3. **Classify by coverage** as above. The two alleles of one subgenome
+   still sum to about 2 × kcov (two gene copies per genome), whatever
+   their frequency. Only the allele-balance rule changes: in a
+   population, an allele can be rare, so balance is not required. A
+   rare allele must instead be seen in the pools of at least two
+   mothers, which separates it from a read error (0.05 % per base).
+4. **Add** the new markers to the union catalog, so every population is
+   counted on the same, larger set. Populations with their own markers
+   are checked with the leave-one-out comparison above.
+
+This matters most for the primary goal: the more markers where a
+mother is homozygous, the more places her fathers' alleles can show.
 
 **Marker quality filters** (measured in the calibration, § 7.3). Each
 marker is looked up as **four k-mers**: allele X, allele Y and the two
@@ -708,7 +999,40 @@ in one run.
   spread over the four copies of the tetraploid, and a k-mer counts only
   when all 21 bases fall in one read.
 
-### 6.3 Mother, fathers and breeding system (objective 3)
+### 6.3 Mother, fathers, breeding system and status (primary objective)
+
+**The model.** For one marker with alleles X and Y, the share of Y in a
+sub-pool of *n* = 10 embryos is
+
+> share of Y = (1 / 2*n*) × Σ over the *n* seeds of (Y copies in the egg + Y copies in the pollen)
+
+- **the egg** is one of the mother's two copies, drawn at random: the
+  mother is in every seed;
+- **the pollen** is the mother's own copy again if the seed is selfed
+  (selfing rate *s* = 1 − outcrossing), or else one copy from the
+  seed's father;
+- **the fathers** are drawn from the population's pollen at its allele
+  frequency (corrected for relatedness to the mother, θ, below). Two
+  seeds share a father with probability *r*p, the **correlated
+  paternity**; its inverse is the effective number of fathers;
+- with seed coats kept, the coat adds the mother's two copies with
+  share *c*: share of Y = *c* × (mother's Y copies / 2) + (1 − *c*) ×
+  the embryo share. With embryos only, *c* = 0;
+- **reads** sample this share: the Y reads at a marker follow a
+  binomial draw from its reads, with a small k-mer error.
+
+The three statuses leave different **spectra** in the pools
+([Figure G1](#fig-g1), § 2.2):
+- **intact:** many foreign alleles, each at low share (one seed, about
+  5 %), in A or in B independently;
+- **mate-limited:** foreign alleles at higher shares (several seeds per
+  father, in steps of 5 %), and the **same** ones in A and B;
+- **over-producing:** few foreign alleles: most markers show only the
+  mother.
+
+At skim depth (about 2.4 reads per marker), no single marker shows its
+level. The model reads the spectrum from read counts summed over all
+markers.
 
 A **joint family model** is fitted to the two sub-pools of each mother:
 
@@ -725,7 +1049,8 @@ A **joint family model** is fitted to the two sub-pools of each mother:
   paternity** and **effective number of fathers**, and her inbreeding
   (from her genotypes).
 - **Per population:** the means and their spread across mothers,
-  carried into the test of H1 – H3 (§ 6.7).
+  carried into the status call (below) and the tests of H1 – H3
+  (§ 6.7).
 - **Pollen pools (TwoGener):** differentiation of the fathers' allele
   frequencies among mothers within a population gives a second estimate
   of the effective number of fathers per population and of how far
@@ -747,7 +1072,7 @@ A **joint family model** is fitted to the two sub-pools of each mother:
   bias is calibrated with in-silico pools of known parents (§ 7.3). The
   estimated θ is itself a measure of mating among relatives, which
   matters for H2.
-- **The mother's share of the pool DNA must be known.** The fit needs
+- **The mother's share of the pool DNA must be known** (why: § 4.1). The fit needs
   the share of pool DNA that comes from the mother (embryo half plus
   seed coat). Told the right share, it gives the same results at 55 %
   and 70 %. Told the wrong share, outcrossing drops by about 0.3
@@ -755,14 +1080,10 @@ A **joint family model** is fitted to the two sub-pools of each mother:
   DNA and selfed seeds both add maternal alleles, so allele counts
   measure only their product (the outcrossed paternal share). The
   likelihood picks a share near 0 whether the truth is 10 % or 40 %
-  (§ 7.1). The share is therefore **measured in the lab** (§ 7.2), or
-  fixed by extracting embryos without their seed coats.
-- **Status is called from thresholds set by simulation,** not from the
-  raw estimates: over-producing if outcrossing is below the threshold,
-  otherwise mate-limited if correlated paternity is above its
-  threshold, otherwise intact. The thresholds come from populations
-  simulated with the measured inputs (depth, error, maternal share) and
-  are checked on other simulated populations (§ 7.1).
+  (§ 7.1). The proposed method therefore **extracts embryos without
+  their seed coats**, which fixes the share at 50 % (§ 4.1); if 10
+  embryos give too little DNA, the share is measured in the pilot
+  extraction test and given to the model (§ 7.2).
 - **Paternity assignment.** Sampled mothers are also candidate fathers,
   since their genotypes are known from their own pools. Where most
   plants of a population are sampled (P6, P36: 12 – 16 fertile plants),
@@ -774,7 +1095,35 @@ A **joint family model** is fitted to the two sub-pools of each mother:
 
 The simulations behind this model are in § 7.1.
 
-### 6.4 Genomic diversity (objective 1)
+**Confirming the predicted status.** This is the primary analysis of
+the project:
+1. **Status from genetics, blind to the prediction.** Each population
+   is called from its mothers' mean outcrossing and correlated
+   paternity:
+   - **over-producing** if outcrossing is below its threshold;
+   - otherwise **mate-limited** if correlated paternity is above its
+     threshold;
+   - otherwise **intact**.
+
+   The thresholds are set by simulation, not read from the raw
+   estimates, because both estimates carry a consistent bias at skim
+   depth. They come from populations simulated with the measured
+   inputs (depth, error, mother's share of the pool DNA) and are checked
+   on other simulated populations (§ 7.1). Resampling the mothers of
+   each population gives the confidence of its call.
+2. **Agreement with the phenotyping.** The genetic status is set
+   against the predicted status, population by population (14 in the
+   pilot), and season by season where both seasons are sampled. The
+   result is a table of agreements and disagreements, each
+   disagreement read as in § 2.1.
+3. **Plant by plant.** Mixed models with mothers nested in demes and
+   season as a factor test whether a mother's seed set for her size
+   tracks her outcrossing and number of fathers: low seed set with few
+   fathers (mate limitation), high seed set with selfing (escape from
+   self-incompatibility). This links the genetics to the phenotype
+   plant by plant.
+
+### 6.4 Genomic diversity (objective 2)
 
 **Two samples of each population in the same pools.** A mother's pools
 carry her own genotype and the pollen gametes of her fathers. Per
@@ -793,8 +1142,8 @@ estimates below use the shared catalog (§ 6.2).
 
 | Estimate | How | Reads on |
 |---|---|---|
-| **Expected heterozygosity (He)** | from allele frequencies, with an estimator that uses only pairs of reads from different libraries, so low depth does not inflate it (as in the simulations, § 7.1); rarefied to the same number of mothers | how much diversity a population holds (H1) |
-| **Allele frequency spectrum (SFS), nucleotide diversity** | the spectrum estimated jointly from allele counts across markers (the genotype-likelihood approach of ANGSD, [Korneliussen et al., 2014](#ref-korneliussen2014), applied to k-mer counts); nucleotide diversity and Watterson's θ from it | rare alleles are lost first after a bottleneck: **Tajima's D > 0** flags a recent decline (H1) |
+| **Expected heterozygosity (He)** | from allele frequencies, with an estimator that uses only pairs of reads from different libraries, so low depth does not inflate it (as in the simulations, § 7.1); rarefied to the same number of mothers | how much diversity a population holds (drift baseline) |
+| **Allele frequency spectrum (SFS), nucleotide diversity** | the spectrum estimated jointly from allele counts across markers (the genotype-likelihood approach of ANGSD, [Korneliussen et al., 2014](#ref-korneliussen2014), applied to k-mer counts); nucleotide diversity and Watterson's θ from it | rare alleles are lost first after a bottleneck: **Tajima's D > 0** flags a recent decline (§ 2.1) |
 | **Polymorphic markers** | share of catalog markers with both alleles in the population, rarefied to the same number of genomes | allelic richness at k-mer markers |
 | **Mothers' inbreeding (F)** | each mother's heterozygosity (from her genotype posteriors) against the expected heterozygosity of her population without her | the signature of selfing (H3) |
 | **S-allele vs genome-wide diversity** | SRK S-allele counts ([`Seed_bulking.md` § 7.4](Seed_bulking.md#74-validation-with-genetics)) against He in P34, P42 and P13 | whether S-alleles hold diversity longer than the genome (H2) |
@@ -820,10 +1169,10 @@ skims ([Buerki et al., 2026](#ref-buerki2026)). That estimate is
 reference-free and exists for 30 EOs. The pools' relative values are
 scaled to it.
 
-### 6.5 Connectivity (objective 2)
+### 6.5 Connectivity (objective 3)
 
 Connectivity is measured at **two time scales**. Their contrast is the
-test of fragmentation (H1).
+test of fragmentation (§ 2.1).
 
 **Historical: differentiation over many generations.**
 - **FST** between demes, populations, EOs and Bottleneck Lineages, from
@@ -868,7 +1217,7 @@ FST gives the ratio of pollen to seed migration
 | Historical FST | Current pollen immigration | Interpretation |
 |---|---|---|
 | low | present | connected population |
-| low | absent | **recently isolated**: fragmentation has cut a once-connected population (H1) |
+| low | absent | **recently isolated**: fragmentation has cut a once-connected population (§ 2.1) |
 | high | absent | long isolated |
 | high | present | gene flow restarting, or pollen from a different lineage |
 
@@ -906,7 +1255,7 @@ These combine into one Nb per population and season.
   over-producing ones (selfing).
 - **Long-term Ne against Nb:** a long-term Ne far above Nb means the
   population was once much larger, genetically. That is the signature of
-  recent decline through fragmentation (H1).
+  recent decline through fragmentation (§ 2.1).
 
 **Limits.** Ne is precise only when it is small. In large populations
 (P16, about 1 000 fertile plants), Nb will come out as "large", with an
@@ -914,7 +1263,7 @@ open upper bound. The hypotheses turn on the small populations, where
 the estimates are precise. Nb depends on correlated paternity, so the
 mating-among-relatives correction of § 6.3 is needed here too.
 
-### 6.7 Linking genomics to size and reproductive status (objective 5)
+### 6.7 Diversity against size and reproductive status (objective 5)
 
 One row per population (14 in the pilot) gives:
 - **response variables:** diversity (He, nucleotide diversity, Tajima's
@@ -925,17 +1274,17 @@ One row per population (14 in the pilot) gives:
   - **isolation:** geographic (distance to the nearest populations,
     populations within dispersal range, § 3) and genetic (historical FST
     and current pollen immigration, § 6.5);
-  - **predicted reproductive status:** intact, mate-limited or
-    over-producing;
+  - **reproductive status:** intact, mate-limited or over-producing,
+    as confirmed (or revised) by the primary analysis (§ 6.3);
   - **lineage (BL):** a grouping factor.
 
-1. **H1, the drift line:** diversity against log size and isolation,
+1. **The drift baseline:** diversity against log size and isolation,
    fitted on the intact populations (or on all populations with status
    as a covariate). The expected trend is a positive slope with size and
    a negative one with isolation. Nb / N and the long-term Ne vs Nb
    contrast (§ 6.6) show whether drift is recent.
-2. **H2 and H3, departures from the line:** each population's residual
-   from the drift line, compared by status. Mate-limited populations
+2. **H2 and H3, departures from the baseline:** each population's residual
+   from the drift baseline, compared by status. Mate-limited populations
    should have zero or positive residuals; over-producing populations
    negative residuals with high F and low outcrossing.
 3. **Mechanism:** within each status, outcrossing and correlated
@@ -944,13 +1293,9 @@ One row per population (14 in the pilot) gives:
    - a low residual should come with selfing;
    - a high residual with outcrossing, few fathers and, in small
      populations, mating among relatives.
-4. **Mothers within populations:** mixed models with mothers nested in
-   demes and season as a factor. They test whether a mother's own seed
-   set for her size tracks her inbreeding, outcrossing and number of
-   fathers. This links genomics to the phenotype plant by plant.
 
-With 14 populations, the pilot estimates effect sizes and directions
-more than it gives formal tests. Power grows as the one-season
+For the diversity predictions, with 14 populations, the pilot
+estimates effect sizes and directions more than it gives formal tests. Power grows as the one-season
 populations gain their second season (§ 8).
 
 ---
@@ -1005,10 +1350,10 @@ were scored on the other half only.
 | 12 | 99.6 % / 99.6 % |
 | 20 | 100 % / 100 % |
 
-<a id="fig-g1"></a>
-![Figure G1](figures_genomics/sim_mothers_2x10.png)
+<a id="fig-g3"></a>
+![Figure G3](figures_genomics/sim_mothers_2x10.png)
 
-**Figure G1.** Error of the population estimate against the number of
+**Figure G3.** Error of the population estimate against the number of
 mothers sampled, for six real deme structures (columns, from 12 plants
 in one deme to 1 442 plants in 29 demes; deme differentiation 0.10).
 Design A: 2 × 10 seeds, 2.5 Gbp per sub-pool, mother 55 % of the pool
@@ -1034,7 +1379,7 @@ populations sit about 0.1 above zero).
   parents (§ 7.3).
 - **They are least precise in large populations with many demes**
   (P34-, P16-like), where mate-limited outcrossing does not narrow to
-  ± 0.10 even with 20 mothers (Figure G1). The statuses still stay
+  ± 0.10 even with 20 mothers (Figure G3). The statuses still stay
   apart.
 - **θ estimated from the pools** comes out at 0 in one-deme populations
   and raises outcrossing by about 0.05 in multi-deme populations,
@@ -1045,8 +1390,9 @@ populations sit about 0.1 above zero).
   without θ). Precision is limited by seeds and mothers, not reads.
 - **Allele imbalance** has no visible effect on the estimates.
 
-**Sensitivity: the mother's share of the pool DNA.** The share depends
-on how much DNA the seed coat holds, which is not yet measured. The
+**Sensitivity: the mother's share of the pool DNA.** With whole seeds,
+the share depends on how much DNA the seed coat holds, which is not yet
+measured (with embryos only, it is 50 % by design, § 4.1). The
 same populations were simulated with the mother at 70 % of the pool
 DNA:
 
@@ -1064,8 +1410,9 @@ DNA:
 - **The pools cannot supply the share.** A likelihood profile over the
   share (0 – 60 %), on 12 populations, picked 0 for a true 10 % and
   0 – 20 % for a true 40 %. Seed coat and selfing both add maternal
-  alleles, so allele counts measure only their product. **The share is
-  measured in the lab** (§ 7.2).
+  alleles, so allele counts measure only their product. **This is why
+  the proposed method extracts embryos only** (mother at 50 % by
+  design, § 4.1); the pilot extraction test checks it (§ 7.2).
 
 Scripts in [`Scripts/genomics/`](Scripts/genomics/):
 [`pool_sim.py`](Scripts/genomics/pool_sim.py) (reads from a pool),
@@ -1075,7 +1422,7 @@ pools), [`pool_fit.py`](Scripts/genomics/pool_fit.py) (family model),
 [`status_calls.py`](Scripts/genomics/status_calls.py) (thresholds and
 status calls),
 [`sim_mothers_summary.py`](Scripts/genomics/sim_mothers_summary.py)
-(Figure G1) and
+(Figure G3) and
 [`maternal_share_profile.py`](Scripts/genomics/maternal_share_profile.py)
 (the maternal-share test).
 
@@ -1083,14 +1430,25 @@ status calls),
 
 **All 14 typed populations, 8 mothers each (4 per season):**
 **112 mothers and 224 libraries.**
-- **Why all 14:** sampling every population, rather than a few in depth,
-  is what lets diversity be related to size, isolation and status. The
-  14 span 11 to about 1 000 fertile plants, all five lineages and all
-  three statuses (§ 3).
+- **Why all 14:** every population with a predicted status gets a
+  status from genetics, so each prediction is confirmed or not. The 14
+  hold every status several times (5 intact, 6 mate-limited, 2
+  over-producing, 1 not yet clear; § 3). Sampling every population,
+  rather than a few in depth, is also what lets diversity be related to
+  size, isolation and status (secondary goal). The 14 span 11 to about
+  1 000 fertile plants and all five lineages.
+- **Why 8 mothers:** 8 mothers call status correctly in 98 – 99 % of
+  simulated populations, whatever their size (§ 7.1).
 - **Small populations:** P6 (4 mothers measured in 2025) and P36 take
   what they have. P10's tight seed lots still give 4 mothers per
   season.
-- **Contrasts built into the pilot:**
+- **Predictions with most at stake:**
+  - the two candidate mate-limited populations (P6, P36), predicted
+    from few plants;
+  - P19, whose prediction switches between seasons;
+  - the two over-producing populations (P2, P37), the only predicted
+    escapes from self-incompatibility.
+- **Contrasts for the secondary goal:**
   - small intact (P43, P39) vs small mate-limited (P6, P36): H2 at small
     size;
   - large intact (P34, P35) vs large over-producing (P2) and large
@@ -1099,21 +1457,41 @@ status calls),
   - P34, P42 and P13 have SRK genotypes, for S-allele vs genome-wide
     diversity.
 
-**Checks built into the pilot** (no separate preliminary phase):
+**Pilot extraction test: embryos vs whole seeds.** Run first, before
+any library, on **4 mothers** with large seed lots (at least 70 seeds,
+so 10 stay in the envelope), one from each status where possible:
+
+| Per mother | Seeds | Extracted | Gives |
+|---|:-:|---|---|
+| Embryos (the proposed method) | 2 × 10 | the 10 peeled embryos of each sub-pool | DNA yield, purity and fragment size per 10 embryos: is 10 enough? |
+| Their seed coats | the same 20 | the 20 coats, pooled | the seed coat's DNA, and so the mother's share in whole seeds; the mother's own genotype if sequenced |
+| Whole seeds (the alternative) | 2 × 10 | 10 intact seeds per sub-pool | the yield of the alternative, on the same mother |
+
+Recorded for every seed: empty or shriveled embryo, and time to peel.
+
+**Decision rule:**
+- **10 embryos give ≥ 100 ng of clean DNA** (target about 200 ng):
+  embryos only for all mothers. The family model and status thresholds
+  are set with the mother at 50 % (the simulations of § 7.1 are rerun
+  at 50 %).
+- **Otherwise:** whole seeds, with the mother's share measured from the
+  same test (coat DNA against embryo DNA) and given to the model.
+
+If sequenced, the 4 mothers' libraries (embryos, whole seeds and coats,
+12 – 16 libraries) also check the model directly: embryos and whole
+seeds of the same mother should give the same outcrossing once the
+share is accounted for, and the mother inferred from her embryos
+should match her coats.
+
+**Checks built into the pilot:**
 - **DNA:** yield (Qubit), purity (A260/230 ≥ 1.8, since Qubit does not
   see seed-coat polysaccharides or phenolics) and fragment size are
   measured on every extraction; each 10-seed sub-pool should give
   ≥ 100 ng (§ 5.3).
 - **Mother recovery:** each mother's genotype is called from sub-pool A
   alone and from B alone; the two calls must agree.
-- **Mother's share of pool DNA (embryo half + seed coat):** the family
-  model needs it (§ 6.3, § 7.1), and the pools cannot supply it, since
-  seed coat and selfing both add maternal alleles. It is **measured in
-  the lab** on seeds of a few mothers: embryos are separated from seed
-  coats (after imbibition) and the DNA yield of each is measured with
-  the same extraction. Alternative: extract embryos only, which fixes
-  the share at 50 % by design but costs DNA per seed (§ 5.3). The
-  plastid read share is still estimated from the pools.
+- **The plastid share of pool DNA** is estimated from the pools
+  (plastid read share).
 - **Biases of the family model** (outcrossing, correlated paternity):
   calibrated with in-silico pools of known parents built from the deep
   skims (§ 7.3).
@@ -1246,21 +1624,23 @@ The rest of the $20k buys more mothers:
 
 | Question | Decided by | If yes | If no |
 |---|---|---|---|
-| Do 10 seeds give ≥ 100 ng of clean DNA every time? | the pilot's first extractions; preliminary extractions give about 20 ng per seed (§ 5.3) | 2 × 10 seeds per mother (fits 1 166 of 1 215 mothers; P10 is tight) | smaller elution volume, more seeds where lots allow, or a low-input library protocol |
+| **Does genetics confirm the predicted statuses?** (primary goal) | status from genetics vs phenotyping, population by population (§ 6.3) | statuses used with confidence for seed sources and EO ranks ([`Seed_bulking.md`](Seed_bulking.md)) | each disagreement examined: other causes of low seed set (resources, pollinators), or selfing missed by seed counts; status revised |
+| Do the 10-seed sub-pools give ≥ 100 ng of clean DNA every time? | the pilot's first extractions; preliminary extractions give about 20 ng per seed (§ 5.3) | 2 × 10 seeds per mother (fits 1 166 of 1 215 mothers; P10 is tight) | smaller elution volume, more seeds where lots allow, or a low-input library protocol |
 | Do seed pools recover the mother? | agreement of sub-pools A and B; allele balance (§ 7.2) | seeds only, no mother tissue | more seeds per sub-pool |
 | Is 4× enough? | calibration (§ 7.3); duplicate rates | 4× in the full study | 6×, fewer mothers |
-| What share of the pool DNA is the mother's? | embryo vs seed-coat DNA on seeds of a few mothers (§ 7.2) | status thresholds and the family model set at the measured share (§ 7.1) | embryos extracted without seed coats, which fixes the share at 50 % |
-| Does diversity follow size and isolation (H1)? | the 14 populations (§ 6.7) | drift line as the baseline | other drivers (history, lineage) examined |
-| Do mate-limited populations sit on or above the line, and over-producing ones below (H2, H3)? | residuals, outcrossing, inbreeding (§ 6.7) | the predicted status is confirmed by genomics | statuses revised; resources or pollinators reconsidered |
+| Do 10 peeled embryos give enough DNA? | pilot extraction test on 4 mothers (§ 7.2) | embryos only: the mother is 50 % of every pool by design | whole seeds, with the mother's share measured in the same test and given to the model |
+| Does diversity follow size and isolation (drift baseline)? | the 14 populations (§ 6.7) | baseline for the departures | other drivers (history, lineage) examined |
+| Do mate-limited populations sit on or above the baseline, and over-producing ones below (H2, H3)? | residuals, outcrossing, inbreeding (§ 6.7) | the breeding system shapes diversity as predicted | other drivers of diversity examined |
 | Is inheritance disomic? | a separate dataset | diploid model per subgenome | tetrasomic model (extension of § 6.3) |
 
-**Full study.** If the pilot answers yes to the first three questions,
-the design keeps all 14 typed populations with 12 mothers per season,
-then adds P26 and P28 and the one-season populations as they gain a
-second season. More populations give the across-population tests of
-H1 – H3 their power. Results
-feed the traffic light of [`Seed_bulking.md`](Seed_bulking.md) and the
-EO ranks it recommends amending with genetics (§ 8 of that document).
+**Full study.** If the pilot answers yes to the lab and sequencing
+questions, the design keeps all 14 typed populations with 12 mothers
+per season, then adds P26 and P28 and the one-season populations as
+they gain a second season. Each new population gets its status
+confirmed by genetics; together, they give the across-population tests
+of H1 – H3 their power. The confirmed statuses feed the traffic light
+of [`Seed_bulking.md`](Seed_bulking.md) and the EO ranks it recommends
+amending with genetics (§ 8 of that document).
 
 ---
 

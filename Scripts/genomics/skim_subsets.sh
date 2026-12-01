@@ -6,7 +6,7 @@
 #   -> 10x subset, then nested 6x, 4x, 2x subsets drawn from it
 #   -> jellyfish 2.3.0 count -C -m 21 + histo (as in 04_Jellyfish/code.txt)
 #   -> GenomeScope 2 (-k 21 -p 4)
-# Depth D = nuclear coverage per sub-pool as in Population_genomics.md:
+# Depth D = nuclear coverage per sub-pool as in Status_genomics.md:
 # Gbp of reads = 0.62 x D (1C = 596 Mbp). Run in the lepa_kmers env:
 #   mamba run -n lepa_kmers bash Scripts/genomics/skim_subsets.sh [sample ...]
 set -euo pipefail
