@@ -10,6 +10,8 @@ options (key=value):
                 THETA_GRID on a random subset of markers (all mothers), then the
                 full fit at the best value (column theta_hat)
   bal=0         1 = give the model each marker's allele balance (saved with the data)
+  motherF=0     1 = fit each mother's own inbreeding F (pool_fit f_grid), so that
+                theta describes only the fathers' relatedness to her
   q=pop         allele frequencies for mother j: other mothers' pools (pop), or the
                 other mothers of her deme where >= 2, shrunk to the population (deme)
 """
@@ -27,9 +29,10 @@ import pandas as pd
 import pool_fit as pf
 import sim_mothers as sm
 
-OPT = dict(c="0.10", theta="0", bal="0", q="pop")
+OPT = dict(c="0.10", theta="0", bal="0", q="pop", motherF="0")
 THETA_GRID = (0.0, 0.02, 0.05, 0.10, 0.20)
 PROFILE_MARKERS = 5000
+F_GRID = (0.0, 0.1, 0.2, 0.3, 0.45, 0.6, 0.8)    # mother's own inbreeding (motherF=1)
 
 
 def _init(opt):
@@ -66,7 +69,8 @@ def fit_file(path):
             keep &= sub
         return pf.fit_family(alt[j, 0][keep], tot[j, 0][keep], alt[j, 1][keep], tot[j, 1][keep],
                              qhs[j][keep], n, c=float(OPT["c"]), cache=cache, theta=theta,
-                             bal=None if bal is None else bal[keep])
+                             bal=None if bal is None else bal[keep],
+                             f_grid=F_GRID if OPT["motherF"] == "1" else None)
 
     if OPT["theta"] == "ml":
         L = alt.shape[2]

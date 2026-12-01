@@ -1,14 +1,15 @@
-"""pool_spectrum.py — the model behind the seed pools, drawn: expected allele shares
-in the two sub-pools (A, B; 10 embryos each, seed coats removed) of one mother, for
-the three reproductive statuses. No read sampling: these are the levels the family
-model (pool_fit.py) fits from read counts summed over markers.
+"""pool_spectrum.py — Figure G1: the three hypotheses inside one mother's pools.
+One simulated family per status: 20 seeds split at random into sub-pools A and B
+(10 embryos each, seed coats removed), no read sampling.
 
-  top    allele shares in sub-pool A: the mother's backbone (markers where she is
-         heterozygous, around 25 - 75 %) and the fathers' foreign alleles (markers
-         where she is homozygous, in steps of 5 % = one seed)
-  bottom foreign-allele share in A against B at the same markers (darker = more
-         markers); r = correlation of A and B beyond what the population allele
-         frequency predicts: shared fathers put the same foreign alleles in both
+  top     who fathered the 20 seeds (numbers = fathers; "self" = selfed seed): the truth,
+          not seen in the data
+  bottom  what the pools show:
+    left  outcrossing read from the AMOUNT of foreign alleles (alleles the mother lacks):
+          t = 2 x mean share of the foreign allele / mean population frequency, at the
+          markers where the mother is homozygous (separates H3)
+    right rare foreign alleles (population frequency < 5 %, almost always from one
+          father) found in BOTH sub-pools, % of those found (separates H2)
 Output: ../../figures_genomics/pool_spectrum.png (run from Scripts/genomics).
 """
 import matplotlib.pyplot as plt
@@ -16,17 +17,17 @@ import numpy as np
 
 L = 30_000
 N = 10                                   # seeds per sub-pool
+RARE = 0.05
 RNG = np.random.default_rng(2026)
 COL = {"intact": "#2E7D32", "mate-limited": "#F57C00", "over-producing": "#C62828"}
-BACKBONE = "#9E9E9E"
 FAMILIES = {                             # status: (selfing rate, fathers; None = one per seed)
     "intact": (0.0, None),
     "mate-limited": (0.0, 2),
     "over-producing": (0.7, None),
 }
-TITLE = {"intact": "Intact\nall seeds outcrossed, 20 fathers",
-         "mate-limited": "Mate-limited\nall seeds outcrossed, 2 fathers",
-         "over-producing": "Over-producing\n70 % of seeds selfed"}
+TITLE = {"intact": "H1: intact\nall seeds outcrossed, 20 fathers",
+         "mate-limited": "H2: mate-limited\nall seeds outcrossed, 2 fathers",
+         "over-producing": "H3: over-producing\n70 % of seeds selfed"}
 
 
 def sfs_q(n, two_n=100):
@@ -47,63 +48,64 @@ def family(s, k):
     pat_out = RNG.random((2 * N, L)) < g_f[father] / 2              # pollen: one of dad's copies
     pat = np.where(selfed[:, None], pat_self, pat_out)
     y = mat.astype(int) + pat                                       # Y copies per embryo
-    share = np.stack([y[:N].sum(0), y[N:].sum(0)]) / (2 * N)        # A, B: share of allele Y
-    return g_m, share, q
+    seeds_y = np.stack([(y[:N] > 0).sum(0), (y[N:] > 0).sum(0)])     # seeds carrying Y, A and B
+    share = np.stack([y[:N].sum(0), y[N:].sum(0)]) / (2 * N)        # share of Y, A and B
+    return g_m, q, seeds_y, share, np.where(selfed, -1, father)
 
 
-fig, axes = plt.subplots(2, 3, figsize=(10.5, 6.4), gridspec_kw=dict(height_ratios=[1, 1.15]))
-for ax in axes[0, 1:]:
-    ax.sharey(axes[0, 0])
-edges = np.arange(-0.025, 1.026, 0.05)
+fig = plt.figure(figsize=(10.5, 6.0))
+gs = fig.add_gridspec(2, 6, height_ratios=[0.45, 1], hspace=0.35, wspace=0.9)
+t_hat, t_true, both = {}, {}, {}
 for j, (st, (s, k)) in enumerate(FAMILIES.items()):
-    g_m, share, q = family(s, k)
-    hom = g_m != 1
-    foreign = np.where(g_m == 0, share, 1 - share)                  # allele mum lacks
-    ax = axes[0, j]
-    het_a = share[0][~hom]
-    for_a = foreign[0][hom]
-    fa = for_a[for_a > 0]
-    ax.hist([fa, het_a], bins=edges, stacked=True, color=[COL[st], BACKBONE], rwidth=0.85,
-            weights=[np.full(fa.size, 100 / L), np.full(het_a.size, 100 / L)],
-            label=["mother homozygous: fathers' foreign alleles",
-                   "mother heterozygous: her alleles + fathers'"])
-    ax.text(0.98, 0.95, f"no foreign allele:\n{100 * (for_a == 0).sum() / L:.0f} % of markers",
-            transform=ax.transAxes, ha="right", va="top", fontsize=8, color="#555")
+    g_m, q, seeds_y, share, who = family(s, k)
+    xx = g_m == 0                                                   # Y is foreign
+    t_hat[st] = 2 * share[:, xx].mean() / q[xx].mean()
+    t_true[st] = (who >= 0).mean()
+    rare = xx & (q < RARE)
+    a, b = seeds_y[0][rare], seeds_y[1][rare]
+    seen = (a > 0) | (b > 0)
+    both[st] = 100 * ((a > 0) & (b > 0)).sum() / max(seen.sum(), 1)
+
+    ax = fig.add_subplot(gs[0, 2 * j:2 * j + 2])
+    for r, row in enumerate((who[:N], who[N:])):
+        for i, f in enumerate(row):
+            face = "#EEEEEE" if f < 0 else COL[st]
+            ax.scatter(i, 1 - r, s=250, color=face, edgecolor="#555", lw=0.8,
+                       alpha=1 if f < 0 else 0.35)
+            ax.text(i, 1 - r, "self" if f < 0 else str(f + 1),
+                    ha="center", va="center", fontsize=5.5 if f < 0 else 7, color="#222")
+    ax.text(-0.9, 1, "A", ha="right", va="center", fontsize=9, weight="bold")
+    ax.text(-0.9, 0, "B", ha="right", va="center", fontsize=9, weight="bold")
+    ax.set_xlim(-1.6, 9.6)
+    ax.set_ylim(-0.6, 1.6)
+    ax.axis("off")
     ax.set_title(TITLE[st], fontsize=10)
-    ax.set_xlim(0, 1)
-    ax.set_xticks([0, 0.25, 0.5, 0.75, 1], ["0", "25", "50", "75", "100"])
-    ax.set_xlabel("Share of the allele in sub-pool A (%)", fontsize=9)
-    ax.spines[["top", "right"]].set_visible(False)
-    if j == 0:
-        ax.set_ylabel("Markers (%)", fontsize=9)
 
-    ax = axes[1, j]
-    fa_ab = foreign[:, hom]
-    seen = (fa_ab > 0).any(0)
-    lev = np.arange(0, 0.551, 0.05)
-    h, _, _ = np.histogram2d(fa_ab[0][seen], fa_ab[1][seen], bins=[lev - 0.025, lev - 0.025])
-    h = 100 * h / max(seen.sum(), 1)
-    ax.imshow(np.ma.masked_equal(h.T, 0), origin="lower", cmap="Greys",
-              extent=(-0.025, 0.525, -0.025, 0.525), vmin=0, vmax=max(h.max(), 1e-9) * 0.6)
-    ax.plot([0, 0.5], [0, 0.5], color=COL[st], lw=1, ls="--")
-    ax.set_xlim(-0.025, 0.525)
-    ax.set_ylim(-0.025, 0.525)
-    ax.set_xticks([0, 0.25, 0.5], ["0", "25", "50"])
-    ax.set_yticks([0, 0.25, 0.5], ["0", "25", "50"])
-    ax.set_xlabel("Foreign allele in A (%)", fontsize=9)
-    if j == 0:
-        ax.set_ylabel("Foreign allele in B (%)", fontsize=9)
-    qf = np.where(g_m == 0, q, 1 - q)[hom]                            # foreign allele's frequency
-    X = np.stack([np.ones(qf.size), qf], 1)
-    res = [v - X @ np.linalg.lstsq(X, v, rcond=None)[0] for v in fa_ab]
-    r = np.corrcoef(res[0], res[1])[0, 1]                           # beyond allele frequency
-    ax.set_title(f"shared fathers: r = {r:.2f}", fontsize=9, color="#333")
-    ax.set_aspect("equal")
+names = ["H1\nintact", "H2\nmate-limited", "H3\nover-producing"]
+cols = [COL[st] for st in FAMILIES]
+ax = fig.add_subplot(gs[1, 0:3])
+v = [t_hat[st] for st in FAMILIES]
+ax.bar(names, v, color=cols, width=0.55)
+for x, (st, val) in enumerate(zip(FAMILIES, v)):
+    ax.text(x, val + 0.03, f"{val:.2f}", ha="center", fontsize=9)
+    ax.plot([x - 0.32, x + 0.32], [t_true[st]] * 2, color="#222", lw=1.5, ls=":")
+ax.plot([], [], color="#222", lw=1.5, ls=":", label="true: share of\nseeds outcrossed")
+ax.legend(frameon=False, fontsize=8, loc="center right", bbox_to_anchor=(1.02, 0.5))
+ax.set_ylim(0, 1.15)
+ax.set_ylabel("Outcrossing", fontsize=9)
+ax.set_title("How much foreign DNA the pools hold\n→ outcrossing (separates H3)", fontsize=10)
+ax.spines[["top", "right"]].set_visible(False)
 
-h1, l1 = axes[0, 0].get_legend_handles_labels()
-fig.legend([h1[1]], [l1[1]], loc="upper left", bbox_to_anchor=(0.06, 1.0), frameon=False, fontsize=9)
-fig.legend([h1[0]], ["mother homozygous: fathers' foreign alleles (colored by status)"],
-           loc="upper right", bbox_to_anchor=(0.98, 1.0), frameon=False, fontsize=9)
-fig.tight_layout(rect=(0, 0, 1, 0.95))
-fig.savefig("../../figures_genomics/pool_spectrum.png", dpi=200)
-print("wrote ../../figures_genomics/pool_spectrum.png")
+ax = fig.add_subplot(gs[1, 3:6])
+v = [both[st] for st in FAMILIES]
+ax.bar(names, v, color=cols, width=0.55)
+for x, val in enumerate(v):
+    ax.text(x, val + 2, f"{val:.0f} %", ha="center", fontsize=9)
+ax.set_ylim(0, 110)
+ax.set_ylabel("Rare foreign alleles found\nin both A and B (%)", fontsize=9)
+ax.set_title("Whether A and B share foreign alleles\n→ correlated paternity (separates H2)", fontsize=10)
+ax.spines[["top", "right"]].set_visible(False)
+
+fig.savefig("../../figures_genomics/pool_spectrum.png", dpi=200, bbox_inches="tight")
+print("wrote ../../figures_genomics/pool_spectrum.png", {k: round(v, 2) for k, v in t_hat.items()},
+      {k: round(v) for k, v in both.items()})

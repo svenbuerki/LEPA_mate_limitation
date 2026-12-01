@@ -23,6 +23,11 @@ Options (defaults reproduce the original model):
          and sire genotypes carry inbreeding theta around q_g.
   bal    per-marker capture share of the alt allele (allele imbalance, from the
          catalog plant); read fraction f -> f b / (f b + (1 - f)(1 - b)).
+  f_grid the mother's own inbreeding F (e.g. from past selfing), fitted per mother
+         over these values: mother prior (1-q)^2 + F q(1-q), 2q(1-q)(1-F), q^2 + F q(1-q).
+         Without it, an inbred mother's excess homozygosity is absorbed by theta,
+         which then expects too few foreign alleles and overestimates outcrossing.
+         Returned as F_hat. None (default) = outbred mother (F = 0).
 Sites are grouped by frequency bin, so each configuration costs small matrix products.
 """
 from __future__ import annotations
@@ -76,7 +81,8 @@ def prior_tables(n, cfg, qbins, sire_f=0.0):
     return out
 
 
-def fit_family(aA, tA, aB, tB, q, n, c=0.10, err=5e-4, cache=None, theta=0.0, bal=None):
+def fit_family(aA, tA, aB, tB, q, n, c=0.10, err=5e-4, cache=None, theta=0.0, bal=None,
+               f_grid=None):
     qc = np.clip(q, 0.01, 0.99)
     edges = np.linspace(0.01, 0.99, N_BINS + 1)
     qbins = (edges[:-1] + edges[1:]) / 2
@@ -86,7 +92,9 @@ def fit_family(aA, tA, aB, tB, q, n, c=0.10, err=5e-4, cache=None, theta=0.0, ba
 
     S = 2 * n + 1
     i = np.arange(S)
-    hw_site = np.stack([(1 - qc) ** 2, 2 * qc * (1 - qc), qc ** 2], 1)       # mother prior (L, 3)
+    pq = qc * (1 - qc)
+    priors = [(F, np.stack([(1 - qc) ** 2 + F * pq, 2 * pq * (1 - F), qc ** 2 + F * pq], 1))
+              for F in (f_grid if f_grid is not None else (0.0,))]            # mother prior (L, 3)
     em, groups = {}, {}
     for g in range(3):
         f = np.broadcast_to(c * g / 2 + (1 - c) * i / (2 * n), (len(q), S))
@@ -113,12 +121,13 @@ def fit_family(aA, tA, aB, tB, q, n, c=0.10, err=5e-4, cache=None, theta=0.0, ba
             eA, eB = em[("A", g)], em[("B", g)]
             for b, idx in groups[g]:
                 site_g[idx, g] = ((eA[idx] @ P[b, g]) * eB[idx]).sum(1)
-        site_g *= hw_site
-        lik = site_g.sum(1)
-        ll = np.log(np.maximum(lik, 1e-300)).sum()
-        if best is None or ll > best[0]:
-            best = (ll, cfg, site_g / np.maximum(lik[:, None], 1e-300))
-    ll, (sA, sB, sires, rp, K), post = best
+        for F, hw_site in priors:
+            sg = site_g * hw_site
+            lik = sg.sum(1)
+            ll = np.log(np.maximum(lik, 1e-300)).sum()
+            if best is None or ll > best[0]:
+                best = (ll, cfg, sg / np.maximum(lik[:, None], 1e-300), F)
+    ll, (sA, sB, sires, rp, K), post, F_hat = best
     t_hat = 1 - (sA + sB) / (2 * n)
     return dict(t_hat=t_hat, rp_hat=rp if t_hat > 0 else np.nan, K_hat=K,
-                g_post=post, ll=ll)
+                g_post=post, ll=ll, F_hat=F_hat)

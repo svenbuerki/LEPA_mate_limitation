@@ -96,7 +96,9 @@ carry the mother and her mates, so one material gives the mother's
 genotype and her pollen pool, with no return to the field. Genome
 skims analyzed with k-mers need no reference genome
 ([Buerki et al., 2026](#ref-buerki2026)), which keeps costs low enough
-to sample many populations and mothers.
+to sample many populations and mothers. The fathers are read from
+biallelic k-mer markers: at sites where the mother is homozygous, any
+copy of the other allele in her seeds came from pollen (§ 2.2).
 
 ---
 
@@ -118,6 +120,74 @@ in that population, and each predicts a **genomic pattern** in the
 seeds.
 
 ### 2.2 Hypotheses and the genomic patterns they predict (primary goal)
+
+**How a mother's seeds are read: two sub-pools.** Each phenotyped
+mother gives 20 seeds, split **at random** into two sub-pools of 10,
+**A** and **B**. Each sub-pool is extracted (embryos only, § 4.1) and
+sequenced as one library:
+
+```
+ mother's seed lot
+        │  20 seeds, split at random
+   ┌────┴────┐
+ sub-pool A  sub-pool B
+ 10 embryos  10 embryos
+   │            │
+ 1 library    1 library
+```
+
+Every embryo is half mother, half father. In each sub-pool:
+- the **mother's alleles** are in every seed, so they are always
+  present, in both A and B;
+- **foreign alleles**, alleles the mother does not carry, can only come
+  from fathers. Each outcrossed seed adds one copy from its father,
+  about 5 % of the sub-pool's DNA.
+
+**Which k-mers are read.** The pools are read at **biallelic
+markers:** pairs of 21-base k-mers identical except at their central
+base, the two alleles (X and Y) of one SNP within a subgenome. Only
+sites that vary in the population enter the catalog
+([§ 6.2](#62-reference-free-markers-the-k-mer-catalog)). Two different
+frequencies then tell the fathers' alleles apart from the mother's:
+- **the allele's share of the pool: low for fathers.** The mother's
+  alleles are in every seed: an allele she carries is at least 25 % of
+  the pool (heterozygous mother: 25 – 75 %; homozygous: 50 – 100 %).
+  A father's allele adds only 5 % for each seed that carries it, in
+  steps of 5, 10, 15 % … The fathers are therefore read at the markers
+  where the **mother is homozygous**, from the allele she lacks.
+  Markers where she is heterozygous give her genotype, not her
+  fathers: her own copy of each allele is already in every seed;
+- **the allele's frequency in the population (*q*): all are used, the
+  rare ones count fathers.** For **outcrossing**, every foreign
+  allele counts, common or rare: the model expects common ones more
+  often (share *t* × *q* / 2), so keeping only rare alleles would
+  discard most of the signal. For **correlated paternity**, rare
+  foreign alleles (*q* below 5 %) are the clearest: each is almost
+  always carried by a single father, so finding the same one in both
+  sub-pools means that father sired seeds in both.
+
+Markers are not picked one by one from their counts: at skim depth
+(about 2.4 reads per marker) no single marker shows its share. The
+model reads both frequencies summed over hundreds of thousands of
+markers ([§ 6.3](#63-mother-fathers-breeding-system-and-status-primary-objective)).
+A misread base also looks like a foreign allele, but at about 0.05 %
+of reads, a hundred times below one seed's 5 %. The model includes it,
+and a rare allele enters the catalog only if it is seen in the pools of
+at least two mothers.
+
+The two estimates that test the hypotheses come from these pools:
+- **outcrossing:** the share of seeds with a father other than the
+  mother, read from **how many foreign alleles** the pools hold. A
+  selfed seed carries only the mother's alleles;
+- **correlated paternity:** the chance that two seeds share a father,
+  read from **whether A and B hold the same foreign alleles**. Because
+  the seeds were split at random, a mother with few fathers has the
+  same fathers in both sub-pools, and so the same foreign alleles; a
+  mother with many fathers has mostly different ones. Its inverse is
+  her effective number of fathers.
+
+A single pool would show that fathers exist, but not how many; the
+split is what counts them. Details are in § 4.1.
 
 **H1: Reproductively intact populations still have enough compatible
 mates.**
@@ -167,11 +237,11 @@ remain self-incompatible.**
 - **Prediction:** mean outcrossing **below** the outcrossing threshold;
   in each mother's pools, few foreign alleles.
 
-| Hypothesis (status from phenotyping) | Outcrossing | Correlated paternity (fathers per mother) | Mothers' inbreeding | Breeding Ne for size |
+| Hypothesis (status from phenotyping) | Outcrossing (share of seeds with a father other than the mother: 1 = all outcrossed, 0 = all selfed) | Correlated paternity (chance two seeds share a father: near 0 = many fathers, 1 = a single father) | Mothers' inbreeding | Breeding Ne for size |
 |---|---|---|---|---|
-| 🟢 **H1: intact** | about 1 | low (many) | low | high |
-| 🟠 **H2: mate-limited** | about 1 | **high (few)** | low, or raised by mating among relatives | low |
-| 🔴 **H3: escape from self-incompatibility** | **well below 1** | (few seeds outcrossed) | **high, as selfing predicts** | low |
+| 🟢 **H1: intact** | about 1: all seeds outcrossed | low: many fathers | low | high |
+| 🟠 **H2: mate-limited** | about 1: all seeds outcrossed | **high: few fathers** | low, or raised by mating among relatives | low |
+| 🔴 **H3: escape from self-incompatibility** | **well below 1:** many seeds selfed | (few seeds outcrossed) | **high, as selfing predicts** | low |
 
 Two estimates carry the test: **outcrossing** separates H3 from H1 and
 H2, and **correlated paternity** separates H2 from H1. Inbreeding and
@@ -199,31 +269,39 @@ predictions before any data are collected: one family per hypothesis
 (Figure G1), and whole simulated populations (Figure G2, simulations
 described in § 7.1).
 
-**Inside one mother's pools** ([Figure G1](#fig-g1)): the mother's
-alleles form a backbone present in every seed, and the fathers' alleles
-(foreign alleles, which she does not carry) sit on top of it:
-- **H1:** many foreign alleles, each at one seed's share (about 5 %),
-  in sub-pool A or in B independently;
-- **H2:** foreign alleles at higher shares (several seeds per father),
-  and the **same** ones in A and B;
-- **H3:** few foreign alleles: most seeds carry only the mother's.
+**Inside one mother's pools** ([Figure G1](#fig-g1)). The pools do not
+show who the fathers are. They show two things, and each separates one
+hypothesis from the others:
+- **how much foreign DNA they hold** (alleles the mother does not
+  carry) gives **outcrossing**. It is about 1 in H1 and H2, where every
+  seed has a father other than the mother, and low in **H3**, where
+  selfed seeds carry only the mother's alleles;
+- **whether sub-pools A and B share their foreign alleles** gives
+  **correlated paternity**. Rare foreign alleles, carried by a single
+  father, are the clearest tags: they turn up in both A and B in **H2**,
+  where the same few fathers sired seeds in both, but rarely in H1 or
+  H3, where each outcrossed seed has its own father.
+
+Neither measure alone separates all three: sharing cannot tell H1 from
+H3, and the amount of foreign DNA cannot tell H1 from H2. Together they
+do.
 
 <a id="fig-g1"></a>
 ![Figure G1](figures_genomics/pool_spectrum.png)
 
-**Figure G1.** The hypotheses inside one mother's pools: expected
-allele shares in the two sub-pools of one mother (10 embryos each, seed
-coats removed, no read sampling), for one simulated family per
-hypothesis (H1: 20 fathers; H2: 2 fathers; H3: 70 % of seeds selfed).
-**Top:** share of alleles in sub-pool A, as stacked bars. Colored
-(bottom of each bar) = the fathers' foreign alleles, at markers where
-the mother is homozygous (steps of 5 %, one seed each); gray (top) =
-markers where the mother is heterozygous (her backbone, 25 – 75 %). The share of markers with no
-foreign allele is given in each panel. **Bottom:** foreign-allele share
-in A against B (darker = more markers); *r* = correlation of A and B
-beyond what the population allele frequency predicts. Shared fathers
-put the same foreign alleles in both sub-pools (*r* = 0.82 with 2
-fathers; about 0 with 20 fathers or with selfing). Script:
+**Figure G1.** The hypotheses inside one mother's pools: one simulated
+family per hypothesis, 20 seeds split at random into sub-pools A and B
+(10 embryos each, seed coats removed, no read sampling). **Top:** who
+fathered each seed (numbers = fathers; "self" = selfed seed); this is
+the truth, not seen in the data. **Bottom left:** outcrossing read from
+the amount of foreign alleles in the two sub-pools (2 × mean share of
+the foreign allele / its population frequency, at markers where the
+mother is homozygous; § 6.3); dotted lines = the share of seeds
+actually outcrossed. **Bottom right:** rare foreign alleles found in
+both A and B, as % of those found. **Rare foreign alleles** are alleles
+the mother does not carry, so they can only come from a father, and
+that are rare in the population (below 5 %), so each is almost always
+carried by a single father. Script:
 [`pool_spectrum.py`](Scripts/genomics/pool_spectrum.py).
 
 **Across populations** ([Figure G2](#fig-g2)): each population is a
@@ -550,8 +628,9 @@ random. Two limits:
   reads per marker, even the mother's alleles are read about once each.
   Her genotype emerges from hundreds of thousands of markers combined.
 
-The spectrum of these levels, mother's backbone plus the dads' foreign
-alleles, is what the family model reads ([Figure G1](#fig-g1), § 2.2 and § 6.3).
+These levels, mother's backbone plus the dads' foreign alleles, are
+what the family model reads (§ 6.3); [Figure G1](#fig-g1) (§ 2.2) shows
+how the dads' alleles differ between the three hypotheses.
 
 **Why two pools: counting the dads.** A foreign allele proves that a
 dad exists. It does not say **how many dads** there were. The split
@@ -668,8 +747,8 @@ one deme (P6) to 1 442 plants in 29 demes (P16). They show:
    to their fertile plants, at least one per deme of 20 or more plants,
    and **2 – 3 mothers in the largest demes**. These separate
    differences within and between demes, and inform the relatedness
-   between mothers and their mates that the family model estimates
-   (θ, § 6.3).
+   between mothers and their mates that the family model uses
+   (θ, set from the differentiation between demes, § 6.3).
 
 The pilot takes 8 mothers per population, 4 per season (§ 7.2). It
 also measures the two unknowns that set the final numbers: how
@@ -1021,18 +1100,105 @@ sub-pool of *n* = 10 embryos is
 - **reads** sample this share: the Y reads at a marker follow a
   binomial draw from its reads, with a small k-mer error.
 
-The three statuses leave different **spectra** in the pools
-([Figure G1](#fig-g1), § 2.2):
-- **intact:** many foreign alleles, each at low share (one seed, about
-  5 %), in A or in B independently;
-- **mate-limited:** foreign alleles at higher shares (several seeds per
-  father, in steps of 5 %), and the **same** ones in A and B;
+The three statuses leave different patterns of foreign alleles in the
+pools ([Figure G1](#fig-g1), § 2.2):
+- **intact:** many foreign alleles, each from one seed (about 5 % of a
+  sub-pool), in A or in B independently;
+- **mate-limited:** foreign alleles from several seeds per father (in
+  steps of 5 %), and the **same** ones in A and B;
 - **over-producing:** few foreign alleles: most markers show only the
   mother.
 
 At skim depth (about 2.4 reads per marker), no single marker shows its
-level. The model reads the spectrum from read counts summed over all
+level. The model reads these patterns from read counts summed over all
 markers.
+
+**How outcrossing is inferred.** Outcrossing is read from the
+**foreign alleles** in a mother's pools, alleles she does not carry,
+against what full outcrossing would put there.
+
+Two quantities, both between 0 and 1:
+- ***t*, the outcrossing rate** (what is estimated): the share of her
+  seeds with a father other than herself. *t* = 1: every seed
+  outcrossed; *t* = 0: every seed selfed;
+- ***q*, the population allele frequency** (known): at a marker with
+  alleles X and Y, the share of the population's gene copies that carry
+  Y, and so the chance that a pollen grain carries Y. It is measured
+  separately at every marker, from the pools of the **other** mothers of
+  her population, so her own seeds do not inflate it.
+
+**Expectation.** At a marker where the mother is **XX**, a Y can only
+come from a father. A seed is half mother, half father; only outcrossed
+seeds have a father other than her; and a father brings Y with
+probability *q*. With embryos only, the expected share of Y in her pool
+is
+
+> E[share of Y | mother XX] = *t* × *q* / 2
+
+For *q* = 0.10: 5 % of the pool if *t* = 1, 1.25 % if *t* = 0.25.
+Selfing does not change allele frequencies, only genotype frequencies,
+so this signal exists only where the mother lacks the allele: at her
+heterozygous markers, selfed and outcrossed seeds give the same allele
+shares.
+
+**Estimator.** Over the markers *i* where she is XX, with *n*ᵢ reads
+(sub-pools A and B together), *y*ᵢ of them Y, and *e* the k-mer error
+rate (about 0.05 %, § 6.2):
+
+> E[*y*ᵢ] = *n*ᵢ × (*t* × *q*ᵢ / 2 + *e*)
+>
+> *t̂* = 2 × Σ *w*ᵢ (*y*ᵢ − *e* *n*ᵢ) / Σ *w*ᵢ *n*ᵢ *q*ᵢ
+
+where *w*ᵢ is the probability that the mother is XX at marker *i*. Her
+genotype is not known marker by marker at skim depth, so *w*ᵢ comes
+from her reads in both sub-pools (her own alleles appear at 25 – 50 % of
+the reads in both) and from *q*ᵢ (she carries a rare Y only about
+2 *q*ᵢ of the time). Where her genotype is known independently, *w*ᵢ is
+0 or 1: in the pilot mothers whose **seed coats** are sequenced
+(§ 7.2), or with deeper sequencing.
+
+**Worked example** (round numbers):
+
+| | |
+|---|---|
+| Markers where she is XX | 100 000, mean *q* = 0.10 |
+| Reads at those markers (A + B) | 480 000 |
+| Y reads expected if *t* = 1 | 480 000 × 0.10 / 2 = **24 000** |
+| Y reads expected if *t* = 0.25 | **6 000** |
+| Y reads from errors (0.05 %) | about 240 |
+| **Y reads observed** | **18 000** |
+| *t̂* | (18 000 − 240) / 24 000 ≈ **0.74** |
+
+No single marker carries the signal, since each has a Y read only now
+and then. The estimate comes from tens of thousands of foreign-allele
+reads summed over hundreds of thousands of markers, which is why it
+works at skim depth. On simulated families with the mother's genotype
+known, *t̂* matches the share of seeds actually outcrossed (40 families
+per status: 1.00, 1.00 and 0.31 for a true 1.00, 1.00 and 0.31; one
+family per status is drawn in Figure G1).
+
+**From mothers to status.** The population's outcrossing is the mean
+*t̂* of its 8 mothers, compared with the outcrossing threshold set by
+simulation (§ 7.1).
+
+**What *t̂* depends on:**
+- **the mother's share of the pool DNA:** with seed coats kept, the
+  expectation becomes (1 − *c*) × *t* × *q* / 2, so *c* must be known;
+  with embryos only, *c* = 0 (§ 4.1);
+- **related mates:** a father related to the mother carries her alleles
+  more often than *q* implies, so fewer foreign alleles appear and *t̂*
+  comes out too low. *q* is then taken from her deme, or corrected by θ
+  (below);
+- **a reliable *q*:** from the other mothers' pools of her population;
+- **the error rate *e*:** small, but subtracted.
+
+**In the family model.** The model below estimates *t* in the same way,
+but jointly: it weighs the mother's three possible genotypes at every
+marker instead of weighting markers by *w*ᵢ, and fits *t* together with
+the number of fathers and their sharing between A and B (correlated
+paternity). The simple estimator *t̂* is kept as a **cross-check**: it
+uses no family configuration, so a disagreement between the two points
+to the model rather than to the data.
 
 A **joint family model** is fitted to the two sub-pools of each mother:
 
@@ -1064,14 +1230,17 @@ A **joint family model** is fitted to the two sub-pools of each mother:
   mothers. The model therefore lets the fathers be related to the
   mother: their allele frequencies are drawn closer to hers by a
   relatedness coefficient θ (the Balding–Nichols correction; θ is
-  the deme differentiation). **θ is estimated from the pools
-  themselves:** all mothers of a population are fitted at θ = 0, 0.02,
-  0.05, 0.10 and 0.20 on a random subset of 5 000 markers, and the
-  value with the highest total likelihood is kept for the full fit. In
-  one-deme populations θ comes out at 0, as it should. The remaining
-  bias is calibrated with in-silico pools of known parents (§ 7.3). The
-  estimated θ is itself a measure of mating among relatives, which
-  matters for H2.
+  the deme differentiation). **θ is set from FST between demes, not
+  estimated in the family fit.** FST comes from allele frequencies
+  alone (§ 6.5), so it does not depend on the breeding system. θ
+  estimated in the fit, by choosing the value with the highest total
+  likelihood, is confounded with selfing: selfed seeds also carry
+  more of the mother's alleles, so in self-compatible populations the
+  fitted θ climbs to its upper limit (0.20) and its bias changes
+  direction with selfing. With θ fixed, the bias of outcrossing is
+  the same in every population, low by 0.1 – 0.3, and is removed by
+  the calibration below (§ 7.1). Fitting the mother's own inbreeding
+  instead is confounded in the same way and is not used.
 - **The mother's share of the pool DNA must be known** (why: § 4.1). The fit needs
   the share of pool DNA that comes from the mother (embryo half plus
   seed coat). Told the right share, it gives the same results at 55 %
@@ -1105,12 +1274,26 @@ the project:
      threshold;
    - otherwise **intact**.
 
-   The thresholds are set by simulation, not read from the raw
-   estimates, because both estimates carry a consistent bias at skim
-   depth. They come from populations simulated with the measured
-   inputs (depth, error, mother's share of the pool DNA) and are checked
-   on other simulated populations (§ 7.1). Resampling the mothers of
-   each population gives the confidence of its call.
+   Both estimates carry a consistent bias at skim depth, so the
+   raw values are not compared with fixed thresholds. Two steps are
+   learned from populations simulated with the measured inputs
+   (depth, error, mother's share of the pool DNA, θ from FST):
+   - **outcrossing is calibrated with correlated paternity.** The raw
+     estimate reads lower when a mother has few fathers (0.73 with
+     one father, 0.89 with 19, for a true 1.0), so the two estimates
+     are combined:
+     *t*<sub>cal</sub> = *a* + *b t̂* + *c r̂*<sub>p</sub> + *d t̂ r̂*<sub>p</sub>,
+     with *a* – *d* fitted by least squares against the simulated
+     truth;
+   - **the thresholds** on calibrated outcrossing and correlated
+     paternity are chosen to call the most simulated populations
+     correctly.
+
+   Both are checked on other simulated populations, never the ones
+   they were fitted on (§ 7.1, [Figure G4](#fig-g4)). Resampling the
+   mothers of each population gives the confidence of its call.
+   Populations whose calibrated outcrossing falls near the threshold
+   are reported as borderline (§ 7.1).
 2. **Agreement with the phenotyping.** The genetic status is set
    against the predicted status, population by population (14 in the
    pilot), and season by season where both seasons are sampled. The
@@ -1323,7 +1506,8 @@ In each population, 20 mothers (or all plants, if fewer) were
 - the mother at 55 % of the pool DNA (embryo half plus 10 % seed coat).
 
 Each mother was fitted with the family model of § 6.3, with θ estimated
-from the pools. The mothers were then subsampled by computer to 4 – 20
+from the pools (the first version of the fit; the grid below shows why θ
+is now fixed from FST). The mothers were then subsampled by computer to 4 – 20
 per population. The pilot runs the same analysis on real data.
 
 **Calling status.** A population is called over-producing if its mean
@@ -1383,8 +1567,9 @@ populations sit about 0.1 above zero).
   apart.
 - **θ estimated from the pools** comes out at 0 in one-deme populations
   and raises outcrossing by about 0.05 in multi-deme populations,
-  against a fit without it. Single estimates of θ are noisy; they serve
-  the fit, while deme differentiation itself comes from FST (§ 6.5).
+  against a fit without it. But across the whole range of selfing it is
+  confounded with selfing (next section), so θ is now set from FST
+  (§ 6.3, § 6.5).
 - **More sequencing does not help:** at 3.4 Gbp per sub-pool, the
   ranges and status calls are the same as at 2.5 Gbp (compared in fits
   without θ). Precision is limited by seeds and mothers, not reads.
@@ -1414,11 +1599,77 @@ DNA:
   the proposed method extracts embryos only** (mother at 50 % by
   design, § 4.1); the pilot extraction test checks it (§ 7.2).
 
+**Across the whole range from intact to self-compatible.** The three
+statuses above are three points. Real populations can sit anywhere
+between them, so a second set of populations covers the whole range
+on a grid:
+- **mean selfing** of 0, 10, 20, 30, 40, 50, 70 and 90 % of seeds;
+- **fathers per mother** from 1 to about 20 (1 + a Poisson number
+  with mean 0, 1, 2, 4, 9 or 19);
+- each plant draws its own selfing rate and number of fathers around
+  these means; deme structure of P42 2026 (334 plants, 3 demes), deme
+  differentiation 0.02;
+- 8 mothers per population, 2 × 10 **embryos** (seed coats removed,
+  mother at 50 %), the measured inputs of § 7.3;
+- 3 replicate populations per cell, 144 populations in all.
+
+The true status of each population is read from its simulated truth:
+**self-compatible (H3)** if at least 25 % of seeds are selfed (true
+outcrossing below 0.75); otherwise **mate-limited (H2)** if correlated
+paternity is above 0.30 (about 3 or fewer effective fathers);
+otherwise **intact (H1)**. Calibration and thresholds (§ 6.3) were
+learned on two replicates and scored on the third, in turn.
+
+| Fit | Status called correctly (144 populations) |
+|---|:-:|
+| θ estimated in the fit | 88 % |
+| θ fixed from deme differentiation (0.02) | 90 % |
+| **θ fixed + outcrossing calibrated with correlated paternity** | **94 %** |
+
+<a id="fig-g4"></a>
+![Figure G4](figures_genomics/grid_calls.png)
+
+**Figure G4.** Status calls across the whole range from intact to
+self-compatible: 144 simulated populations, 8 mothers each, 2 × 10
+embryos, θ fixed at the deme differentiation. Rows = mean share of
+seeds selfed; columns = effective fathers per mother (1 / true
+correlated paternity). Each cell is the mean of 3 replicate
+populations. **Left:** calibrated outcrossing, estimate (truth in
+brackets). **Middle:** correlated paternity, estimate (truth). At high
+selfing few seeds are outcrossed, so correlated paternity is noisy
+there; it is not used for those populations, which are called
+self-compatible from outcrossing alone. **Right:** true status (I =
+intact, ML = mate-limited, SC = self-compatible) and the share of
+replicate populations called correctly (darker = more correct).
+
+**What the grid shows:**
+- **Calibrated outcrossing tracks the truth** across the range (left
+  panel), within about 0.05 – 0.10. Before calibration it read 0.73
+  with one father and 0.89 with 19 for a true 1.0, which made some
+  mate-limited populations look self-compatible.
+- **Mate-limited and intact populations are always told apart**
+  where selfing is clearly low: 27 of 27 mate-limited populations were
+  called correctly.
+- **Errors sit only at the boundary.** Populations with 20 or 30 %
+  selfing straddle the 25 % line and are called correctly 72 – 83 % of
+  the time; everywhere else, **99 %** are called correctly.
+
+| Seeds selfed | 0 % | 10 % | 20 % | 30 % | 40 – 90 % |
+|---|:-:|:-:|:-:|:-:|:-:|
+| Called correctly | 100 % | 94 % | 83 % | 72 % | 100 % |
+
+- **The cut-off between H1/H2 and H3 is a biological choice,** not a
+  property of the method. 25 % selfing is used here; the report states
+  the cut-off and flags populations whose calibrated outcrossing lies
+  within about 0.1 of it as borderline.
+
 Scripts in [`Scripts/genomics/`](Scripts/genomics/):
 [`pool_sim.py`](Scripts/genomics/pool_sim.py) (reads from a pool),
 [`sim_mothers.py`](Scripts/genomics/sim_mothers.py) (populations and
 pools), [`pool_fit.py`](Scripts/genomics/pool_fit.py) (family model),
-[`refit.py`](Scripts/genomics/refit.py) (fits with θ estimated),
+[`refit.py`](Scripts/genomics/refit.py) (fits with θ estimated or fixed),
+[`sim_grid.py`](Scripts/genomics/sim_grid.py) and
+[`grid_calls.py`](Scripts/genomics/grid_calls.py) (the grid, Figure G4),
 [`status_calls.py`](Scripts/genomics/status_calls.py) (thresholds and
 status calls),
 [`sim_mothers_summary.py`](Scripts/genomics/sim_mothers_summary.py)
