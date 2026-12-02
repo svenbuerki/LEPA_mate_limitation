@@ -8,14 +8,14 @@ framework of [`Project_outline.md`](Project_outline.md). All figures are
 in [`figures_seed_bulking/`](figures_seed_bulking/); the population table is
 [`tables/step32_seed_bulking_populations.tsv`](tables/step32_seed_bulking_populations.tsv).
 
-> **Main result.** Of 44 populations, only **5 are reproductively intact
-> over two seasons** — their seed set is significantly within half –
-> twice what their plants' size predicts in both seasons — and qualify
-> as sources for seed bulking: **P34** (EO18) and **P35** (EO25-A) in
-> BL3, **P43** (EO68-3) in BL5, **P13** (EO27-1) in BL1 and **P39**
-> (EO118) in BL4, covering four of the five lineages. Ten more look
-> intact but have a single season of data, so a second season could add
-> sources, including the first for BL2 (§ 7.3.2, § 7.5.2). All five still need the
+> **Main result.** Of 44 populations, only **6 are reproductively intact
+> over two seasons** — their seed set is within half – twice what their
+> plants' size predicts — and qualify as sources for seed bulking:
+> **P34** (EO18), **P35** (EO25-A) and **P29** (EO32) in BL3, **P43**
+> (EO68-3) in BL5, **P13** (EO27-1) in BL1 and **P39** (EO118) in BL4,
+> covering four of the five lineages. Seven more look intact but have a
+> single season of data, so a second season could add sources,
+> including the first for BL2 (§ 7.3.2, § 7.5.2). All six still need the
 > genetic filters (S-allele diversity, no self-compatible plants) before
 > bulking. **Where SRK genotypes already exist, they mostly back the
 > seed-set call:** P34 (32 genotyped plants) carries a balanced set of
@@ -285,7 +285,7 @@ Part 2 uses the plants measured for size and seed yield.
 | Locations (survey sites) | 39 | 43 | 52 |
 | Slick spots surveyed (events) | 237 | 486 | 723 |
 | Reproductive plants counted | 5 687 | 10 344 | 16 031 |
-| Plants measured for size and seed yield | 741 | 871 | 1 612 |
+| Plants measured for size and seed yield | 741 | 1 134 | 1 875 |
 
 An EO can hold several locations; a slick spot surveyed in both seasons
 counts once per season. Source:
@@ -449,7 +449,7 @@ reproduction; SRK genotypes, where they exist, are the genetic check.
 photographed against a whiteboard with rulers to measure its crown and
 height, and its seeds are cleaned, weighed and converted to a seed count
 ([Figure 9](#fig-9)). Larger plants set
-more seed. Across all **1 612 plants measured in 2025 and 2026** (§ 5.1), seed
+more seed. Across all **1 875 plants measured in 2025 and 2026** (§ 5.1), seed
 count rises with crown size along one curve shared by all populations,
 so each plant has an expected seed set for its size
 ([Figure 10](#fig-10)).
@@ -462,12 +462,12 @@ so each plant has an expected seed set for its size
 <a id="fig-10"></a>
 ![Figure 10](figures_seed_bulking/seed_by_size_plants.png)
 
-**Figure 10.** Seeds per plant against plant size (crown diameter), 1 612 plants, both seasons; log scales. Green line = the seed a plant of that size is expected to set (the relationship shared by all populations); green band = as expected, between half (orange line) and twice (red line) that seed — the colors of the three reproductive types used in the rest of the talk. Icons: over-producing (red — a flower pollinating itself, extra fruit) above the red line; mate-limited (orange — two flowers of the same S-type, pollen rejected, empty fruit) below the orange line.
+**Figure 10.** Seeds per plant against plant size (crown diameter), 1 875 plants, both seasons; log scales. Green line = the seed a plant of that size is expected to set (the relationship shared by all populations); green band = as expected, between half (orange line) and twice (red line) that seed — the colors of the three reproductive types used in the rest of the talk. Icons: over-producing (red — a flower pollinating itself, extra fruit) above the red line; mate-limited (orange — two flowers of the same S-type, pollen rejected, empty fruit) below the orange line.
 
 **Only populations with two seasons of data are typed.** All plants
 shape the curve, but a population is typed only if at least 3 of its
 plants were measured in **both** 2025 and 2026, so that no call rests on
-a single good or bad season. Seed set was 11 % lower in 2026 across
+a single good or bad season. Seed set was 21 % lower in 2026 across
 populations; the types allow for that shared drop. Each season is
 tested twice, with a false-discovery correction (q < 0.05): does seed
 set **differ** from expectation (below = mate-limited, above =
@@ -493,54 +493,63 @@ seed-set type.
 
 #### 7.3.1 Reproductive type of every population
 
-**44 populations** in all: **14 have two seasons of seed data and are
-typed** ([Figure 12](#fig-12)); the other **30 have one season of data** — 24 with seed data
-from that season and 6 seen only in 2026 whose seed has no data yet.
+**44 populations** in all: **17 have two seasons of seed data and are
+typed** ([Figure 12](#fig-12)); the other **27 have one season of data** — 22 with seed data
+from that season and 5 seen only in 2026 whose seed has no data yet.
 One season gives a **candidate** type only, to be confirmed by a second
 season; one-season populations stay on every figure in light gray.
 
 | Type | Two seasons (typed) | One season (candidates) | Total |
 |---|---|---|:-:|
-| **Reproductively intact** | 5: **P13** EO27-1 (BL1), **P34** EO18-7 + EO18-8 (BL3), **P35** EO25-A (BL3), **P39** EO118 (BL4), **P43** EO68-3 (BL5) | 10: **P26\*** EO29 (BL2), **P28\*** EO32 (BL3); P5 EO30-2 (BL1), P9 EO27 (BL1), P21 EO26 + EO26-3 (BL2), P22 EO26 + EO26-4 (BL2), P27 EO48 (BL3), P30 EO24-7 (BL3), P38 EO52 (BL4), P41 EO76 (BL4) | 15 |
-| **Mate-limited** | 6: P8 EO27 (BL1), P10 EO27-3 (BL1), P16 EO27-1 + EO27RT (BL1), P42 EO70 (BL5); candidates P6 EO67 (BL1), P36 EO25-B (BL3) | 5: P1 EO112 (BL1), P4 EO30-3 (BL1), P32 EO24 (BL3); not significant: P3 EO30-4 (BL1), P20 EO26-2 (BL2) | 11 |
-| **Over-producing** | 2: P2 EO30-1 (BL1), P37 EO38 (BL4) | 5: P18 EO8, P23 EO26-3, P24 EO26-1, P25 EO61 (all BL2), P40 EO76 (BL4) | 7 |
-| Not yet clear | 1: P19 EO8 (BL2) — significantly above expectation in 2025, below in 2026 | — | 1 |
-| Not typed yet | — | 10: P7 EO72-2 (BL1), P29 EO32 (BL3), P31 EO24-1 (BL3), P33 EO24-2 (BL3) — too few plants or not conclusive; no seed data yet: P11, P12, P14, P15, P17 (EO27, BL1), P44 EO69 (BL5) | 10 |
-| **Total** | **14** | **30** | **44** |
+| **Reproductively intact** | 6: **P13** EO27-1 (BL1), **P29** EO32 (BL3), **P34** EO18-7 + EO18-8 (BL3), **P35** EO25-A (BL3), **P39** EO118 (BL4), **P43** EO68-3 (BL5) | 7: P5 EO30-2 (BL1), P21 EO26 + EO26-3 (BL2), P22 EO26 + EO26-4 (BL2), P27 EO48 (BL3), P30 EO24-7 (BL3), P38 EO52 (BL4), P41 EO76 (BL4) | 13 |
+| **Mate-limited** | 7: P8 EO27 (BL1), P10 EO27-3 (BL1), P26 EO29 (BL2), P28 EO32 (BL3), P42 EO70 (BL5); candidates P6 EO67 (BL1), P36 EO25-B (BL3) | 6: P1 EO112 (BL1), P4 EO30-3 (BL1), P32 EO24 (BL3); not significant: P3 EO30-4 (BL1), P17 EO27 (BL1), P20 EO26-2 (BL2) | 13 |
+| **Over-producing** | 2: P2 EO30-1 (BL1), P37 EO38 (BL4) | 6: P9 EO27 (BL1); P18 EO8, P23 EO26-3, P24 EO26-1, P25 EO61 (all BL2); P40 EO76 (BL4) | 8 |
+| Not yet clear | 2: P16 EO27-1 + EO27RT (BL1) — significantly below expectation in 2025, above in 2026; P19 EO8 (BL2) — above in 2025, below in 2026 | — | 2 |
+| Not typed yet | — | 8: P7 EO72-2 (BL1), P31 EO24-1 (BL3), P33 EO24-2 (BL3) — too few plants; no seed data yet: P11, P12, P14, P15 (EO27, BL1), P44 EO69 (BL5) | 8 |
+| **Total** | **17** | **27** | **44** |
 
-\* 2026 seed being cleaned, and 2025 seed set significantly within half –
-twice the expectation: these two can be confirmed as sources first
-(green rings in [Figure 13](#fig-13); hollow green chips in
-[Figure 12](#fig-12); § 7.5.3). P39 (EO118, BL4), the first of this
-group, was confirmed on 2026-11-10 once its 2026 seed was cleaned. Among the one-season
-mate-limited candidates, P1, P4 and P32 show a strong seed shortfall
-and should be measured again before they are typed
-([Figure 11](#fig-11), [Figure 13](#fig-13)).
+The 2026 seed of the two candidate sources, P26 (EO29, BL2) and P28
+(EO32, BL3), has been cleaned, and **neither is a source**: after a
+2025 seed set as expected or above, both set significantly too little
+seed in 2026 (0.22 and 0.50 of expected), so over two seasons both are
+mate-limited. The same location gave **P29** (EO32, BL3) its second
+season, and P29 is reproductively intact — BL3's third source. No
+one-season population is now a candidate source waiting on cleaning:
+the BL2 populations that looked intact in 2025, P21 and P22, are not
+significant either way. P9 (EO27) moved from intact to over-producing
+(candidate) without new data: its 2026 seed set (1.45 of expected,
+allowing for the 2026 drop) is now significantly above, because the
+2026 drop measured across all populations is larger (21 % instead of
+11 %). Among the one-season mate-limited candidates, P1, P4 and P32
+show a strong seed shortfall and should be measured again before they
+are typed ([Figure 11](#fig-11), [Figure 13](#fig-13)).
 
-**Mate limitation is concentrated in EO27.** Three of the four
-confirmed mate-limited populations — P8, P10 and P16 — lie in one EO,
-EO27 (BL1); the fourth, P42, is in BL5. EO27 also holds P13, BL1's
-only reproductively intact population (§ 7.5.1).
+**EO27 holds much of the mate limitation.** Two of the five confirmed
+mate-limited populations — P8 and P10 — lie in EO27 (BL1), and a third
+EO27 population, P16, set significantly too little seed in 2025 (0.37)
+but more than expected in 2026 (1.29), so its type is not yet clear.
+The other confirmed ones are P26 (BL2), P28 (BL3) and P42 (BL5). EO27
+also holds P13, BL1's only reproductively intact population (§ 7.5.1).
 
 <a id="fig-11"></a>
 ![Figure 11](figures_seed_bulking/population_seed_yield.png)
 
-**Figure 11.** Seed set relative to what plant size predicts, per population and season, allowing for the 2026 drop shared by all populations; 1 = as expected, dashed lines = half and twice. Circle = 2025, square = 2026; **filled = that season differs significantly from expectation** (false-discovery-corrected q < 0.05), open = not significant. P10 and P42 are significantly below expectation in both seasons, P8 and P16 in 2025; P2 and P37 significantly above in 2026 only; the five intact populations (P13, P34, P35, P39, P43) are significantly within half – twice in both seasons (filled green); P6 and P36 (candidates) are not significant either way; P19 is significant in opposite directions. Bottom row: the 24 one-season populations with seed data. Icons above the headers: mate-limited (two flowers of the same S-type, pollen rejected, empty fruit), as expected (two flowers of different S-types, pollen accepted, full fruit) and over-producing (a flower pollinating itself, extra fruit) — the breeding-system logic of [Figure 2](#fig-2).
+**Figure 11.** Seed set relative to what plant size predicts, per population and season, allowing for the 2026 drop shared by all populations; 1 = as expected, dashed lines = half and twice. Circle = 2025, square = 2026; **filled = that season differs significantly from expectation** (false-discovery-corrected q < 0.05), open = not significant. P10 and P42 are significantly below expectation in both seasons, P8 in 2025, P26 and P28 in 2026; P2 and P37 significantly above in 2026 only; the intact populations P13, P34, P35, P39 and P43 are significantly within half – twice in both seasons (filled green), P29 in 2026 (2025 not significant either way); P6 and P36 (candidates) are not significant either way; P16 and P19 are significant in opposite directions. Bottom row: the 22 one-season populations with seed data. Icons above the headers: mate-limited (two flowers of the same S-type, pollen rejected, empty fruit), as expected (two flowers of different S-types, pollen accepted, full fruit) and over-producing (a flower pollinating itself, extra fruit) — the breeding-system logic of [Figure 2](#fig-2).
 
 <a id="fig-12"></a>
 ![Figure 12](figures_seed_bulking/traffic_light_results.png)
 
-**Figure 12.** Our populations under the traffic light of [Figure 1](#fig-1): the 14 populations with two seasons of seed set for plant size (2025, 2026), each as a chip — EO on top, population below; the number of populations under each light is written next to its badge. **Red — avoid** (over-producing): P2 and P37. **Orange — target** (mate-limited): P8, P10 and P16 — all three in EO27 — and P42; hollow chips are candidates, below expectation but not significantly in either season (P6, P36). **Green — intact** (reproductively intact): P13, P34, P35, P39 and P43, the seed sources; hollow chips are the candidate sources of [Figure 13](#fig-13) (green rings), as expected in their one season so far and with their 2026 seed being cleaned (P26, P28; § 7.5.3). Gray box: populations not yet under a light — the 28 other populations with one season of data so far, and P19, which switches between seasons. Badges and symbols as in Figures 1 – 4. Source: `Scripts/traffic_light_results.py` (from `tables/step32_seed_bulking_populations.tsv`, so it follows the data).
+**Figure 12.** Our populations under the traffic light of [Figure 1](#fig-1): the 17 populations (in 12 EOs) with two seasons of seed set for plant size (2025, 2026), each as a chip — EO on top, population below; the number of populations under each light is written next to its badge. **Red — avoid** (over-producing): P2 and P37. **Orange — target** (mate-limited): P8 and P10 (both EO27), P26, P28 and P42; hollow chips are candidates, below expectation but not significantly in either season (P6, P36). **Green — intact** (reproductively intact): P13, P29, P34, P35, P39 and P43, the seed sources. Gray box: populations not yet under a light — the 27 populations with one season of data so far, and P16 and P19, which switch between seasons. Badges and symbols as in Figures 1 – 4. Source: `Scripts/traffic_light_results.py` (from `tables/step32_seed_bulking_populations.tsv`, so it follows the data).
 
 <a id="fig-13"></a>
 ![Figure 13](figures_seed_bulking/seed_bulking_status_map.png)
 
-**Figure 13.** Reproductive type of every population on the Snake River Plain (all 44; one season only = seen or measured in a single season, including 6 seen in 2026 whose seed has no data yet), sized by flowering plants; **green ring = candidate source**: one season so far, its 2025 seed set significantly within half – twice the expectation, and its 2026 seed being cleaned — P28 (BL3), the next location to clean, and P26 (BL2, borderline; § 7.5.3); dashed outlines = Bottleneck Lineages. Inset, top: the reproductive-type icons of [Figures 10](#fig-10) and [11](#fig-11). Inset, right (under the icons): zoom on EO27 (box on the map; dashed outline = the EO) — one EO holding ten populations, each as a polygon (its slick spots, buffered 60 m) colored by its type: BL1's source P13 (green) next to the mate-limited P8, P10 and P16 (orange), and six populations with one season only (gray): P9 and P11, P12, P14, P15, P17, seen in 2026 with no seed data yet; an EO that holds several populations, so restoration works on the populations within it (§ 6.4). Smaller populations are drawn on top, so P13 shows over the larger P16 at EO27-1.
+**Figure 13.** Reproductive type of every population on the Snake River Plain (all 44; one season only = seen or measured in a single season, including 5 seen in 2026 whose seed has no data yet), sized by flowering plants; hollow orange = candidate mate-limited; dashed outlines = Bottleneck Lineages. Inset, top: the reproductive-type icons of [Figures 10](#fig-10) and [11](#fig-11). Inset, right (under the icons): zoom on EO27 (box on the map; dashed outline = the EO) — one EO holding ten populations, each as a polygon (its slick spots, buffered 60 m) colored by its type: BL1's source P13 (green) next to the mate-limited P8 and P10 (orange), P16 (not yet clear, dark gray), and six populations with one season only (light gray): P9 and P17, measured in 2026, and P11, P12, P14, P15, seen in 2026 with no seed data yet; an EO that holds several populations, so restoration works on the populations within it (§ 6.4). Smaller populations are drawn on top, so P13 shows over the larger P16 at EO27-1.
 
 #### 7.3.2 Candidate sources for seed bulking
 
-Of the 44 populations, 38 have seed set measured, 14 in both seasons,
-and 5 of those are reproductively intact ([Figure 14](#fig-14),
+Of the 44 populations, 39 have seed set measured, 17 in both seasons,
+and 6 of those are reproductively intact ([Figure 14](#fig-14),
 [Figure 15](#fig-15)).
 
 <a id="fig-14"></a>
@@ -550,26 +559,30 @@ and 5 of those are reproductively intact ([Figure 14](#fig-14),
 
 | Population | BL | Fertile plants (2025 / 2026) | Plants measured (2025 / 2026) | Seed set for size (2025 / 2026) | Mothers with seed (2025 / 2026) |
 |---|:-:|:-:|:-:|:-:|:-:|
-| **P13** (EO27-1) | BL1 | 395 / 191 | 24 / 38 | 0.81 / 1.14 | 26 / 38 |
-| **P34** (EO18-7 + EO18-8) | BL3 | 523 / 1 150 | 113 / 239 | 1.20 / 0.99 | 115 / 239 |
-| **P35** (EO25-A) | BL3 | 113 / 887 | 29 / 38 | 1.29 / 0.89 | 29 / 98 |
-| **P39** (EO118) | BL4 | 29 / 94 | 12 / 24 | 0.99 / 0.85 | 12 / 25 |
-| **P43** (EO68-3) | BL5 | 48 / 23 | 21 / 10 | 1.18 / 1.04 | 21 / 10 |
+| **P13** (EO27-1) | BL1 | 395 / 191 | 24 / 38 | 0.80 / 1.26 | 26 / 38 |
+| **P29** (EO32) | BL3 | 324 / 425 | 19 / 63 | 1.46 / 1.05 | 19 / 63 |
+| **P34** (EO18-7 + EO18-8) | BL3 | 523 / 1 150 | 113 / 239 | 1.18 / 1.10 | 115 / 239 |
+| **P35** (EO25-A) | BL3 | 113 / 887 | 29 / 98 | 1.27 / 0.96 | 29 / 98 |
+| **P39** (EO118) | BL4 | 29 / 94 | 12 / 24 | 0.98 / 0.95 | 12 / 25 |
+| **P43** (EO68-3) | BL5 | 48 / 23 | 21 / 10 | 1.16 / 1.15 | 21 / 10 |
 
 <a id="fig-15"></a>
 ![Figure 15](figures_seed_bulking/seed_bulking_model_map.png)
 
-**Figure 15.** The five reproductively intact populations (green) — candidate sources for seed bulking; other populations in gray; dashed outlines = Bottleneck Lineages.
+**Figure 15.** The six reproductively intact populations (green) — candidate sources for seed bulking; other populations in gray; dashed outlines = Bottleneck Lineages.
 
 **What to keep in mind.**
-- All five are significantly within half – twice the expected seed set in
-  both seasons. P34, P35 and P43 set slightly more than expected in 2025
-  and the expected amount in 2026; P13 slightly less in 2025 (0.81) and
-  slightly more in 2026; P39 the expected amount in 2025 (0.99) and
-  slightly less in 2026 (0.85). A third season (2027) would confirm them.
-- Two lie in BL3 and one each in BL1, BL4 and BL5; BL2 has no intact
-  two-season population yet. Covering every lineage will need more
-  seasons of data for the one-season populations.
+- Five are significantly within half – twice the expected seed set in
+  both seasons: P34, P35 and P43 set slightly more than expected in
+  2025 and about the expected amount in 2026; P13 slightly less in 2025
+  (0.80) and slightly more in 2026 (1.26); P39 the expected amount in
+  both (0.98, 0.95). **P29** is significantly within in 2026 (1.05);
+  in 2025 it set more (1.46, 19 plants), not significant either way. A
+  third season (2027) would confirm them, P29 first.
+- Three lie in BL3 (P29, P34, P35) and one each in BL1, BL4 and BL5;
+  BL2 has no intact two-season population yet. Its one candidate, P26,
+  turned out mate-limited, so covering BL2 will need more seasons of
+  data for its one-season populations (P21, P22).
 - **P13 is BL1's source; its genetics need a closer look.** Its seed set
   is as expected in both seasons, but its few genotyped plants have the
   lowest compatibility of any genotyped site, so more of its mothers
@@ -674,21 +687,21 @@ too — sources first, because they carry the restoration:
 
 - 🟢 **Sources (intact).** **P34** — SRK genotyping of its 2025 – 2026
   seed is under way ([`Sampling_design.md`](Sampling_design.md));
-  **P35**, **P39** and **P43** — not yet genotyped; **P13** — more of its mothers
+  **P29**, **P35**, **P39** and **P43** — not yet genotyped; **P13** — more of its mothers
   (§ 7.4.2). Each source also needs the genetic filters: enough
   S-allele diversity, no self-compatible plants and, ideally, one
   source per lineage.
-- 🟠 **Targets (mate-limited).** **P8, P10 and P16** in EO27 first, then
-  the candidates **P6** and **P36**: genotyping confirms the shortage
+- 🟠 **Targets (mate-limited).** **P8 and P10** in EO27 first, then
+  **P26** and **P28**, and the candidates **P6** and **P36**; P16
+  (EO27), whose type switches between seasons, with them: genotyping confirms the shortage
   of compatible mates and shows which S-alleles each lacks, so that the
   source pollen brings new ones (P42 is already confirmed).
 - 🔴 **Avoid (over-producing).** **P2** and **P37**: seed–mother
   genotyping tests the selfing call directly — seedlings of a selfing
   mother carry only her own S-alleles.
-- ⚪ **One season so far.** The likely sources **P26 and P28** get
-  their second season first (§ 7.5.3), then their genetics; the other
-  one-season populations keep their place in the table only
-  provisionally.
+- ⚪ **One season so far.** No one-season population is a likely
+  source yet; all keep their place in the table only provisionally
+  until a second season (§ 7.5.3).
 
 ---
 
@@ -702,35 +715,37 @@ one of them — P13 — is reproductively intact:
 
 | Population | EO | Type (two seasons) | Seed set for size, 2025 / 2026 |
 |---|---|---|---|
-| P10 | EO27-3 | **mate-limited** — significant in both seasons | 0.43 / 0.03 |
-| P16 | EO27-1 + EO27RT | **mate-limited** — significant in 2025 | 0.37 / 1.16 |
-| P8 | EO27 | **mate-limited** — significant in 2025 | 0.42 / 0.86 |
-| P13 | EO27-1 | **reproductively intact** — within half – twice in both seasons | 0.81 / 1.14 |
-| P6 | EO67 | mate-limited (candidate) — not significant in either season | 0.52 / 0.56 |
-| P2 | EO30-1 | **over-producing** — significant in 2026 | 0.90 / 1.63 |
+| P10 | EO27-3 | **mate-limited** — significant in both seasons | 0.42 / 0.03 |
+| P8 | EO27 | **mate-limited** — significant in 2025 | 0.42 / 0.96 |
+| P16 | EO27-1 + EO27RT | not yet clear — significantly below in 2025, above in 2026 | 0.37 / 1.29 |
+| P13 | EO27-1 | **reproductively intact** — within half – twice in both seasons | 0.80 / 1.26 |
+| P6 | EO67 | mate-limited (candidate) — not significant in either season | 0.52 / 0.63 |
+| P2 | EO30-1 | **over-producing** — significant in 2026 | 0.88 / 1.82 |
 
-**EO27 stands out.** It holds ten populations; five have seed data so
-far (the other five, seen in 2026, have none yet). Three of these five set significantly
+**EO27 stands out.** It holds ten populations; six have seed data so
+far (the other four, seen in 2026, have none yet). Three of these six set significantly
 less seed than their size predicts: P10 (EO27-3) in both seasons, and
 P16 (EO27-1 + EO27RT) and P8 (EO27) in 2025. P16 and P8 share the same
-pattern — a strong shortfall in 2025 (0.37 and 0.42), then about the
-expected seed in 2026 (1.16 and 0.86) — so their mate limitation may
-vary from year to year. P13 (EO27-1) sets the seed its size predicts in
-both seasons, and P9 (EO27, measured in 2026 only) does so too (1.31).
-**EO27 is a hotspot of mate limitation**: it holds three of the four
-confirmed mate-limited populations (P8, P10, P16), which need
-restoration actions (genetic rescue). It also holds BL1's only
+pattern — a strong shortfall in 2025 (0.37 and 0.42), then the
+expected seed or more in 2026 (1.29 and 0.96) — so their mate limitation may
+vary from year to year; for P16 the 2026 excess is significant, so its
+type is not yet clear. P17 (EO27, measured in 2026 only) trends low
+(0.76, not significant). P13 (EO27-1) sets the seed its size predicts in
+both seasons; P9 (EO27, measured in 2026 only) sets more (1.45,
+significant). **EO27 is a hotspot of mate limitation**: it holds two of
+the five confirmed mate-limited populations (P8, P10) and P16, which
+need restoration actions (genetic rescue). It also holds BL1's only
 reproductively intact population, P13, a local source for that rescue,
 once its genetics are confirmed. EO27 is the first place to confirm
 mate limitation genetically. This is a concentration seen in the data,
-not a statistical test, and five of its ten populations have no seed
+not a statistical test, and four of its ten populations have no seed
 data yet.
 
 **Why populations, not EOs (§ 6).** EO27 holds BL1's only source, P13,
-next to three mate-limited populations (P8, P10, P16) — P13 and P16 even
+next to the mate-limited P8 and P10 and the switching P16 — P13 and P16 even
 share the EO part EO27-1 ([Figure 13](#fig-13), zoom); likewise, EO25
 holds the source P35 (EO25-A) and the candidate mate-limited P36
-(EO25-B). Judged as one unit, EO27 would either hide BL1's only source
+(EO25-B), and EO32 the source P29 next to the mate-limited P28. Judged as one unit, EO27 would either hide BL1's only source
 or mask its mate limitation, and seed collected across the EO would mix
 source seed with seed from mate-limited plants. Seed bulking draws its
 seed from whole populations and restoration targets whole populations,
@@ -739,17 +754,19 @@ level.
 
 **What would complete the picture.**
 
-1. **Measure P5 (EO30-2) and P9 (EO27) again in 2027.** Both set the
-   seed their size predicts in 2026, their only season so far — P5 at
-   1.27 of expected (34 plants), P9 at 1.31 (25 plants), each
-   significantly within half – twice — and their 2026 lots are cleaned.
-   What they need is a second season. They are BL1's most likely
-   candidate sources after P13.
+1. **Measure P5 (EO30-2) again in 2027.** It set the seed its size
+   predicts in 2026, its only season so far — 1.41 of expected
+   (allowing for the 2026 drop; 34 plants), significantly within half –
+   twice — and its 2026 lots are cleaned. What it needs is a second
+   season. It is BL1's most likely candidate source after P13. P9
+   (EO27), listed here before, now reads significantly above
+   expectation in 2026 (1.45) and needs a second season to tell
+   intact from over-producing.
 2. **Genotype more of P13's mothers** as it enters seed bulking (see above).
 
 P8's 2026 seed (locationID 9) was cleaned on 2026-11-03, which gave it
-its second season and its type (mate-limited). With P5 and P9 measured
-a second time, BL1 could hold up to three sources for seed bulking.
+its second season and its type (mate-limited). With P5 measured a
+second time, BL1 could hold a second source for seed bulking.
 
 #### 7.5.2 What this means for seed bulking and restoration
 
@@ -759,9 +776,9 @@ program that produces seed for restoration ([Figure 3](#fig-3),
 
 | Type | What it suggests | Role in the program | Populations — two seasons (firm) | One season (to confirm) |
 |---|---|---|---|---|
-| **Reproductively intact** | Plants find enough compatible mates and outcross normally | **Sources for seed bulking** | **P34** (EO18, BL3), **P35** (EO25-A, BL3), **P43** (EO68-3, BL5), **P13** (EO27-1, BL1), **P39** (EO118, BL4) | P5 (EO30-2, BL1), P9 (EO27, BL1), P21, P22 (EO26, BL2), P26 (EO29, BL2), P27 (EO48, BL3), P28 (EO32, BL3), P30 (EO24-7, BL3), P38 (EO52, BL4), P41 (EO76, BL4) |
-| **Mate-limited** | Too few compatible mates — seed set falls short | **Restoration targets**: receive seed from intact sources | **P8** (EO27), **P10** (EO27-3), **P16** (EO27-1 + EO27RT), **P42** (EO70); candidates P6 (EO67), P36 (EO25-B) | P1 (EO112), P4 (EO30-3), P32 (EO24) |
-| **Over-producing** | Likely escaped self-incompatibility and self-fertilize (self-compatible) | **Excluded** from the breeding program | **P2** (EO30-1, BL1), **P37** (EO38, BL4) | P18 (EO8), P23 (EO26-3), P24 (EO26-1), P25 (EO61), all BL2; P40 (EO76, BL4) |
+| **Reproductively intact** | Plants find enough compatible mates and outcross normally | **Sources for seed bulking** | **P34** (EO18, BL3), **P35** (EO25-A, BL3), **P29** (EO32, BL3), **P43** (EO68-3, BL5), **P13** (EO27-1, BL1), **P39** (EO118, BL4) | P5 (EO30-2, BL1), P21, P22 (EO26, BL2), P27 (EO48, BL3), P30 (EO24-7, BL3), P38 (EO52, BL4), P41 (EO76, BL4) |
+| **Mate-limited** | Too few compatible mates — seed set falls short | **Restoration targets**: receive seed from intact sources | **P8** (EO27), **P10** (EO27-3), **P26** (EO29, BL2), **P28** (EO32, BL3), **P42** (EO70); candidates P6 (EO67), P36 (EO25-B) | P1 (EO112), P4 (EO30-3), P32 (EO24) |
+| **Over-producing** | Likely escaped self-incompatibility and self-fertilize (self-compatible) | **Excluded** from the breeding program | **P2** (EO30-1, BL1), **P37** (EO38, BL4) | P9 (EO27, BL1); P18 (EO8), P23 (EO26-3), P24 (EO26-1), P25 (EO61), all BL2; P40 (EO76, BL4) |
 
 **Reproductively intact populations are the basis for seed bulking.**
 Their seed comes from normal outcrossing among compatible plants, so a
@@ -799,7 +816,11 @@ database. On 2026-11-03, locationID 9 (P8 and P9, EO27) was added: it
 gave P8 its second season and its type (mate-limited) and P9 its first.
 On 2026-11-10, locationID 4 (P39, EO118) was added: it gave P39 its
 second season and its type — reproductively intact, **BL4's first
-source**. **704 plants (seed lots) at 21 locations are still to clean.**
+source**. On 2026-12-01, locationIDs 6 (P28, P29, EO32), 8 (P26,
+EO29), 20 (P35), 50 (P17) and most of 28 (P19) were added: P29 became
+BL3's third source, while the two candidate sources P28 and P26 turned
+out mate-limited (§ 7.3.1). **441 plants (seed lots) at 17 locations
+are still to clean.**
 
 A location is worth cleaning first when it gives a **second season to a
 population that looked intact in 2025** — that can turn a one-season
@@ -810,14 +831,12 @@ half – twice" means significantly so (equivalence test, q < 0.05).
 
 | Order | Population (EO, BL) | locationID (2026 eventIDs) | Lots to clean | 2025 seed set | Why |
 |:-:|---|---|:-:|---|---|
-| **1** | **P28** (EO32, BL3) | **6** (385 – 408) | 74 | 1.19, within half – twice | Second season for a likely source; a backup for BL3 (P34, P35) |
-| **2** | **P26** (EO29, BL2) | 8 (715) | 9 | 1.43, year-sensitive | Could give **BL2 its first source**; tiny job, but the 2025 call is borderline |
-| 3 | P21 (EO26, BL2) | 34 (665 – 671), 48 (672 – 681), 33 (660 – 664), 32 (654 – 656) | 18 + 18 + 11 + 5 | 1.35, not conclusive | BL2; looks intact but 2025 is not significant either way |
-| 4 | P22 (EO26-4, BL2) | 49 (682 – 685) | 7 | 1.21, not conclusive | BL2; small job |
-| 5 | P29 (EO32, BL3) | 6 (373 – 384) | 63 | 1.49, year-sensitive | Same location as P28 — clean together if convenient |
-| 6 | P18 (EO8), P23 (EO26-3), P25 (EO61), all BL2; P40 (EO76, BL4) | 47, 31 + 32, 38, 2 | 94, 39, 25, 8 | 1.8 – 2.2, significantly above | Second season to **confirm over-producing** (exclusion) |
-| 7 | P11, P12, P14, P15, P17 (EO27 cluster, BL1); P44 (EO69, BL5); P33 (EO24-2, BL3) | 44, 43, 45, 46, 50; 41; 23 | 17, 33, 21, 10, 17; 7; 1 | none (P33: 1 plant) | First season only; typed once measured again in 2027 |
-| — | P16 (EO27-1 + EO27RT), P19 (EO8), P35 (EO25-A) | 12, 28, 20 | 126, 41, 60 | already typed | More lots refine a call that is already made; last |
+| **1** | **P21** (EO26, BL2) | 34, 48, 33, 32 | 18 + 18 + 11 + 5 | 1.33, not conclusive | **BL2 has no source**; looks intact but 2025 is not significant either way |
+| **2** | **P22** (EO26-4, BL2) | 49 | 7 | 1.19, not conclusive | BL2; small job |
+| 3 | P16 (EO27-1 + EO27RT, BL1) | 12 | 126 | 0.37, significantly below | Its type switches between seasons; the 2026 call so far rests on 124 plants, so more lots refine it |
+| 4 | P18 (EO8), P23 (EO26-3), P25 (EO61), all BL2; P40 (EO76, BL4) | 47, 31 + 32, 38, 2 | 94, 39, 25, 8 | 1.8 – 2.1, significantly above | Second season to **confirm over-producing** (exclusion) |
+| 5 | P11, P12, P14, P15 (EO27 cluster, BL1); P44 (EO69, BL5); P33 (EO24-2, BL3) | 44, 43, 45, 46; 41; 23 | 17, 33, 21, 10; 7; 1 | none (P33: 1 plant) | First season only; typed once measured again in 2027 |
+| — | P19 (EO8) | 28 | 1 | already typed | Last lot |
 
 No mother on the D1 lab sheet ([`Sampling_design.md`](Sampling_design.md))
 is waiting on cleaning, so this order serves seed bulking only. After
@@ -843,32 +862,33 @@ rerun (`./run_pipeline.sh seedyield`, `sampling`, `design`, `bulking`).
   one-season populations gain the second season they need.
 
 **Part 2 — Prioritize populations for population restoration.**
-- **Outcome.** Seed set for plant size types the 14 two-season
-  populations: **5 reproductively intact** — seed set significantly
-  within half – twice the expectation in both seasons — P34, P35 (BL3),
-  P43 (BL5), P13 (BL1) and P39 (BL4), the sources; 4 mate-limited (P8,
-  P10, P16, P42) plus 2 candidates (P6, P36), the restoration targets; 2
-  over-producing (P2, P37), excluded. **EO27 is a hotspot of mate
-  limitation** (P8, P10, P16), with BL1's only source, P13, in the same
-  EO as a local source for their rescue. Where SRK genotypes exist, they
+- **Outcome.** Seed set for plant size types the 17 two-season
+  populations: **6 reproductively intact** — seed set within half –
+  twice the expectation — P34, P35, P29 (BL3), P43 (BL5), P13 (BL1) and
+  P39 (BL4), the sources; 5 mate-limited (P8, P10, P26, P28, P42) plus
+  2 candidates (P6, P36), the restoration targets; 2 over-producing
+  (P2, P37), excluded; 2 not yet clear (P16, P19). The two candidate
+  sources waiting on their 2026 seed, P26 and P28, turned out
+  mate-limited. **EO27 is a hotspot of mate limitation** (P8, P10, and
+  P16 in 2025), with BL1's only source, P13, in the same EO as a local
+  source for their rescue. Where SRK genotypes exist, they
   back the call for P34 against P42; P13's few genotyped plants have
   low compatibility, so more of its mothers will be genotyped.
 - **Next.**
   - **Genetic filters on the sources** — S-allele diversity and
     self-compatibility status of P34 (SRK genotyping under way,
-    [`Sampling_design.md`](Sampling_design.md)), P35, P39 and P43; for P13,
+    [`Sampling_design.md`](Sampling_design.md)), P29, P35, P39 and P43; for P13,
     genotype more mothers too, since its few genotyped plants have
     low compatibility.
   - **More seasons** — measure the one-season populations again,
-    starting with P5 and P9 (BL1's most likely sources) in 2027.
+    starting with P5 (BL1's most likely second source) in 2027.
   - **Clean the 2026 seed that gives a second season to a likely
-    source** — P39 (EO118, BL4; locationID 4) is done and is BL4's
-    first source; next in the queue: P28 (EO32, BL3; locationID 6), then
-    P26 (EO29, BL2; locationID 8)
-    — the full order is in § 7.5.3.
+    source** — done for P39 (BL4's first source), P29 (BL3's third),
+    and P26 and P28 (mate-limited, not sources); next in the queue: P21
+    and P22 (EO26, BL2) — the full order is in § 7.5.3.
   - **Test the over-producing call** by seed–mother genotyping (P2, P37).
-  - **Cover every lineage** — BL2 still has no source; P26 is its
-    candidate.
+  - **Cover every lineage** — BL2 still has no source; P26 turned out
+    mate-limited, and P21 and P22 need a second season.
 
 **Back to the recovery plan — EO ranks must account for genetics.**
 - **What the ranks measure today.** The EO condition ranks behind
@@ -885,8 +905,8 @@ rerun (`./run_pipeline.sh seedyield`, `sampling`, `design`, `bulking`).
 - **Genetics is relevant for slickspot peppergrass.** The species is
   self-incompatible, so an EO's plants can be abundant on good habitat
   and still fail to reproduce. **Mate-limited** populations set much
-  less seed than their size predicts: EO27 holds three of them, and one
-  (P10) set 2 % of its expected seed in 2026. **Over-producing**
+  less seed than their size predicts: EO27 holds two of them, and one
+  (P10) set 3 % of its expected seed in 2026. **Over-producing**
   populations set plenty of seed, but most likely by selfing, with
   inbreeding depression to follow (EO30, EO38). On habitat and
   abundance alone, such EOs can rank fair or better while their

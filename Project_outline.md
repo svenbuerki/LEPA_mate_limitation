@@ -70,7 +70,7 @@ in model populations will test them.
 
 <span style="color:#777"><strong>Data.</strong></span> LEPA field database
 (Genetic-Rescue-DB): 2025 + 2026 event and occurrence records, per-plant crown
-and height, per-mother seed yield and germplasm records (**1 612
+and height, per-mother seed yield and germplasm records (**1 875
 plants** with crown, height and seed yield). From the SRK
 bioinformatics pipeline: the species-wide frequencies of **32
 functional SRK alleles**, the empirical plant zygosity
@@ -185,8 +185,8 @@ empirical zygosity**, averaged over demes weighted by size
    the complementary question — is the mean seed set significantly
    *within* half – twice the expectation? — so that "as expected" rests
    on evidence, not on a non-significant difference.
-3. **Year check.** Within populations, 2026 plants made 11 % fewer
-   seeds for their size than 2025 plants (fold 0.89, p = 0.03). The
+3. **Year check.** Within populations, 2026 plants made 21 % fewer
+   seeds for their size than 2025 plants (fold 0.79, p = 1 × 10⁻⁶). The
    test is therefore run twice: with the pooled curve, and with this
    year effect as an offset on 2026. Only statuses that agree are
    ranked; the others are flagged **year-sensitive** (they depend on
@@ -209,25 +209,25 @@ empirical zygosity**, averaged over demes weighted by size
 
 | Rank | Status | n | Populations |
 |:-:|---|:-:|---|
-| 1 | **Mate-limited** | **7** | P1 (EO112, new to our sampling in 2026), P4 (EO30-3), P8, P10, P16 (EO27 cluster) (BL1) · P32 (EO24, BL3) · P42 (EO70, BL5) |
-| 2 | **Switching** (over in 2025 → under in 2026) | **1** | P19 (EO8, BL2) |
-| 3 | Candidate mate-limited | 3 | P3 (EO30-4), P6 (EO67) (BL1) · P20 (EO26-2, BL2) |
-| 4 | **SI-escape candidate** | **7** | P2 (BL1) · P18, P23, P24, P25 (BL2) · P37, P40 (BL4) |
-| 5 | Reproduction intact | 12 | P5 (EO30-2), P9 (EO27, new 2026-11-03), P13 (EO27-1) (BL1) · P21, P22 (EO26, BL2) · P27 (EO48), P28 (EO32), P30 (EO24-7) (BL3) · P38 (EO52), P39 (EO118), P41 (EO76) (BL4) · P43 (EO68-3, BL5) |
-| — | **Year-sensitive** | **6** | mate-limited with the pooled curve, candidate with the offset: P36 (EO25-B) · SI-escape with the pooled curve, intact with the offset: P26, P29, P34, P35 · intact with the pooled curve, SI-escape with the offset: P9 (EO27, 2026 only) |
+| 1 | **Mate-limited** | **7** | P1 (EO112, new to our sampling in 2026), P4 (EO30-3), P8, P10 (EO27 cluster) (BL1) · P28 (EO32), P32 (EO24) (BL3) · P42 (EO70, BL5) |
+| 2 | **Switching** | **2** | P16 (EO27-1 + EO27RT, BL1; under in 2025 → over in 2026) · P19 (EO8, BL2; over in 2025 → under in 2026) |
+| 3 | Candidate mate-limited | 4 | P3 (EO30-4), P6 (EO67) (BL1) · P20 (EO26-2, BL2) · P36 (EO25-B, BL3) |
+| 4 | **SI-escape candidate** | **8** | P2, P9 (EO27, 2026 only) (BL1) · P18, P23, P24, P25 (BL2) · P37, P40 (BL4) |
+| 5 | Reproduction intact | 8 | P13 (EO27-1, BL1) · P21, P22 (EO26, BL2) · P27 (EO48), P30 (EO24-7) (BL3) · P38 (EO52), P39 (EO118), P41 (EO76) (BL4) |
+| — | **Year-sensitive** | **7** | SI-escape with the pooled curve, intact with the offset: P29, P34, P35 (BL3), P43 (BL5) · switching with the pooled curve, mate-limited with the offset: P26 (EO29, BL2) · mate-limited with the pooled curve, intact with the offset: P17 (EO27, 2026 only) · intact with the pooled curve, SI-escape with the offset: P5 (EO30-2, 2026 only) |
 | 6 | Insufficient data | 3 | P7, P31, P33 |
 
-The most severe shortfall is P10 EO27-3 (fold 0.44 in 2025, 0.02 in
-2026); the strongest over-production is in BL2 (P18 2.26, P23 2.19)
-and at P37 (2.47 in 2026) and P40 (2.22).
+The most severe shortfall is P10 EO27-3 (fold 0.47 in 2025, 0.03 in
+2026); the strongest over-production is in BL2 (P18 2.41, P23 2.35)
+and at P37 (2.41 in 2026) and P40 (2.35).
 
 <span style="color:#777"><strong>Results — seed yield vs the predictions.</strong></span>
-**Seed yield does not track predicted pollen compatibility** (ρ = 0.17,
-p = 0.23, 49 population-years; 2026 alone ρ = 0.43, p = 0.06; 2025
+**Seed yield does not track predicted pollen compatibility** (ρ = 0.13,
+p = 0.34, 53 population-years; 2026 alone ρ = 0.33, p = 0.11; 2025
 ρ = 0.08, n.s.). Predicted SRK diversity and census do not correlate
-either across both years (ρ = 0.17); in 2026 alone they reach nominal
-significance (ρ = 0.44, p = 0.05 and ρ = 0.47, p = 0.04; 20
-population-years, uncorrected for the nine tests). An earlier version of the drift model, which drew
+either, across both years (ρ = 0.11) or in 2026 alone (ρ = 0.33,
+p = 0.12 and ρ = 0.34, p = 0.10; 24 population-years); the nominal
+2026 correlations seen before the 2026-12-01 germplasm update are gone. An earlier version of the drift model, which drew
 each plant's four allele copies independently, gave ρ = 0.38
 (p = 0.01); simulating plants with the observed zygosity removed that
 signal. **The mate-limited populations sit at the species mean**
@@ -343,11 +343,11 @@ Full `populationID → locationCode` map in
 ### 8. Discussion and next steps
 
 **Mate limitation is concentrated, and it is not where the drift
-model expects it.** The EO27 cluster (P8, P10, P16),
-P42 EO70, P32 EO24 and two small late-season BL1 populations (P4, P1)
+model expects it.** The EO27 cluster (P8, P10, and P16 in 2025),
+P28 EO32, P42 EO70, P32 EO24 and two small late-season BL1 populations (P4, P1)
 under-produce seed, yet most are large and predicted at the
 species-mean compatibility; across all populations seed yield does
-not follow predicted compatibility (ρ = 0.17, n.s.). The
+not follow predicted compatibility (ρ = 0.13, n.s.). The
 genotyped sites point to the reason: local demes have lost far more
 SRK alleles than one draw from the species-wide frequencies
 predicts, and at P42, P34 and P13 that loss has skewed the allele
@@ -360,7 +360,7 @@ normal compatibility to another cause.
 
 **SI escape is a lineage-scale signal.** Five BL2 populations
 over-produce for their size in 2025 (P18, P23, P24, P25 robustly, P26
-year-sensitive) plus the switching P19. BL2 is the mid-area, high-connectivity lineage, so this is not
+year-sensitive, then far below in 2026) plus the switching P19. BL2 is the mid-area, high-connectivity lineage, so this is not
 a small-population artifact. If confirmed, SI escape is a
 conservation concern in its own right: selfing erodes the SI system
 and exposes populations to inbreeding depression.
@@ -1451,21 +1451,23 @@ first; `restoration_action` gives the action):
 | Rank | Status | n (pooled curve / robust) | Rule | Action |
 |:-:|---|:-:|---|---|
 | 1 | **mate_limited** | **8 / 7** | FDR-sig under-producing in ≥ 1 year, never over | Intervene (cross-pollination / founder augmentation) |
-| 2 | **switching** | **1 / 1** | FDR-sig under in one year AND over in the other | Intervene; genotype seed + mothers from both years |
-| 3 | **candidate_mate_limited** | 3 / 3 | fold < 0.8 in ≥ 1 year, not FDR-sig | Watch; sample more mothers |
-| 4 | **si_escape_candidate** | 11 / 7 | FDR-sig over-producing in ≥ 1 year, never under | Genotype seed + mothers to confirm selfing |
-| 5 | **reproduction_intact** | 12 / 11 | every testable year at expectation | No action |
-| — | **year_sensitive** | — / 6 | status differs between the pooled curve and the year-offset curve | Re-test with 2027 data; genotype |
+| 2 | **switching** | **3 / 2** | FDR-sig under in one year AND over in the other | Intervene; genotype seed + mothers from both years |
+| 3 | **candidate_mate_limited** | 4 / 4 | fold < 0.8 in ≥ 1 year, not FDR-sig | Watch; sample more mothers |
+| 4 | **si_escape_candidate** | 12 / 8 | FDR-sig over-producing in ≥ 1 year, never under | Genotype seed + mothers to confirm selfing |
+| 5 | **reproduction_intact** | 9 / 8 | every testable year at expectation | No action |
+| — | **year_sensitive** | — / 7 | status differs between the pooled curve and the year-offset curve | Re-test with 2027 data; genotype |
 | 6 | **insufficient_data** | 3 / 3 | no year with n ≥ 3 plants | Sample more plants |
 
 **The size → seed curve, and the year effect.** The curve is fitted
-on both years pooled (1 612 plants). A year effect estimated *within*
+on both years pooled (1 875 plants). A year effect estimated *within*
 populations (population random intercept) is significant: 2026
-plants made 11 % fewer seeds for their size than 2025 plants in the
-same populations (fold 0.89, p = 0.03;
+plants made 21 % fewer seeds for their size than 2025 plants in the
+same populations (fold 0.79, p = 1 × 10⁻⁶;
 [`step30i_year_effect_check.tsv`](tables/step30i_year_effect_check.tsv);
-it has ranged 0.85 – 0.90 as 2026 germplasm batches were added, the
-latest being P8 and P9 at EO27, 2026-11-03). With two
+it ranged 0.85 – 0.90 as the first 2026 germplasm batches were added,
+and dropped to 0.79 with the 2026-12-01 update — P26, P28, P29 and P17,
+and more lots of P19 and P35 — which added two strongly low 2026
+populations, P26 and P28). With two
 years we cannot tell whether this is a year effect (weather) or a real
 population-wide decline, which is itself a mate-limitation signal. The
 test is therefore run twice — with the pooled curve and with the
@@ -1477,30 +1479,37 @@ A naive year term (without the population structure) is not used: it
 would read the 2025-only BL2 over-producers as a "good 2025" (fold
 0.65) and remove real population differences.
 
-**The 6 robust mate-limited populations** (rank 1):
+**The 7 robust mate-limited populations** (rank 1):
 
 - **P10 EO27-3 (BL1)** — flagged **both 2025 and 2026** (fold
-  0.44 / 0.02) — most severe; the EO27 size-restriction field
+  0.47 / 0.03) — most severe; the EO27 size-restriction field
   note confirmed behaviorally.
-- **P42 EO70 (BL5)** — flagged **both years** (fold 0.58 /
-  0.56) — behavioral reproduction of the predicted
+- **P42 EO70 (BL5)** — flagged **both years** (fold 0.62 /
+  0.59) — behavioral reproduction of the predicted
   pollen-compatibility shortfall at the one clean-overlap
   population where the SRK test flagged a gap. Independent
   corroboration without any SRK data.
-- **P8 EO27 (BL1)** — flagged 2025 (fold 0.44); as expected in 2026
-  (0.81, 54 plants; its 2026 lots were cleaned 2026-11-03) — the same
+- **P8 EO27 (BL1)** — flagged 2025 (fold 0.47); as expected in 2026
+  (0.87, 54 plants; its 2026 lots were cleaned 2026-11-03) — the same
   pattern as P16 next to it.
+- **P28 EO32 (BL3)** — as expected in 2025 (1.34, 19 plants), flagged
+  2026 (0.46, 74 plants; cleaned 2026-12-01). It was a candidate
+  source on its 2025 seed set alone.
 - **P4 EO30-3 (BL1)** and **P1 EO112 (BL1)** — flagged 2026
-  (fold 0.23 and 0.34; 16 and 7 plants). Both are late-season
+  (fold 0.24 and 0.36; 16 and 7 plants). Both are late-season
   populations seen only in 2026.
-- **P32 EO24 (BL3)** — flagged 2026 (fold 0.22, 5 plants).
+- **P32 EO24 (BL3)** — flagged 2026 (fold 0.23, 5 plants).
 
-**The switching population** (rank 2) — over-producing in 2025,
-under-producing in 2026, under both curves:
+**The 2 switching populations** (rank 2) — significant in opposite
+directions in the two years, under both curves:
 
-- **P19 EO8_27+28 (BL2)** — fold 1.74 (2025, n = 37) → 0.60
-  (2026, n = 137); 1.61 → 0.65 with the year offset. The swing is
-  far larger than the within-population year effect (fold 0.85).
+- **P19 EO8_27+28 (BL2)** — fold 1.85 (2025, n = 37) → 0.65
+  (2026, n = 177); 1.61 → 0.71 with the year offset. The swing is
+  far larger than the within-population year effect (fold 0.79).
+- **P16 EO27-1 + EO27RT (BL1)** — fold 0.41 (2025, n = 54) → 1.17
+  (2026, n = 124); 0.37 → 1.29 with the year offset. Mate-limited
+  until the 2026-12-01 update, when the larger year effect made its
+  2026 seed set significantly above expectation.
 
 Over-production followed by under-production could reflect SI
 escape followed by inbred progeny, but the seed bank argues against a
@@ -1514,36 +1523,40 @@ seed lots from both years is the direct test.
 significantly above expectation under both curves):
 
 - **BL2 2025 is surplus-dominant**: **P18 EO8_29+47** (fold
-  2.26), **P23 EO26-3_31+32** (2.19), **P24 EO26-1_30** (1.65) and
-  **P25 EO61_38** (1.91) — plus P19 in 2025 (switching) and P26 EO29
-  (1.49, year-sensitive). BL2 is the mid-area / high-connectivity
+  2.41), **P23 EO26-3_31+32** (2.35), **P24 EO26-1_30** (1.76) and
+  **P25 EO61_38** (2.04) — plus P19 in 2025 (switching) and P26 EO29
+  (1.59, year-sensitive; far below in 2026). BL2 is the mid-area / high-connectivity
   grouping — a lineage-wide over-production signal, the strongest
   SI-escape candidate set and the first place to genotype seed for
   selfing.
-- **BL4**: **P40 EO76_2** 2025 (2.22) and **P37 EO38_1** (1.18 →
-  2.47 in 2026). P40 at EO76 is particularly striking: surviving
+- **BL4**: **P40 EO76_2** 2025 (2.35) and **P37 EO38_1** (1.26 →
+  2.41 in 2026). P40 at EO76 is particularly striking: surviving
   2025 adults over-produced *before* the population collapsed to 23
   plants in 2026 — consistent with selfing in a pool already short
   of compatible mates (EO76 holds 9/32 Fgs, § C.0.a).
-- **BL1**: **P2 EO30-1_13** (0.92 → 1.50 in 2026).
+- **BL1**: **P2 EO30-1_13** (0.99 → 1.61 in 2026) and **P9 EO27**
+  (2026 only, 1.31; 1.45 with the offset), SI-escape under both curves
+  since the 2026-12-01 update.
 
-**The 6 year-sensitive populations** — status depends on whether the
+**The 7 year-sensitive populations** — status depends on whether the
 2026 drop is treated as a year effect:
 
-- Mate-limited with the pooled curve, *candidate* with the offset:
-  **P36 EO25-B** (BL3; 0.51 in 2026), the small side of D1.
 - SI-escape with the pooled curve, intact with the offset (all from
-  their 2025 surplus): **P26 EO29** (1.50), **P29 EO32** (1.57),
-  **P34 EO18-7 + EO18-8** (the big side of D1) and **P35 EO25-A**.
-- Intact with the pooled curve, SI-escape with the offset: **P9 EO27**
-  (2026 only, 1.31 with the offset), since P39 was added (2026-11-10).
+  their 2025 surplus): **P29 EO32** (1.67), **P34 EO18-7 + EO18-8**
+  (1.36; the big side of D1), **P35 EO25-A** (1.52) and **P43 EO68-3**
+  (1.39).
+- Switching with the pooled curve, mate-limited with the offset:
+  **P26 EO29** (1.59 in 2025 → 0.20 in 2026).
+- Mate-limited with the pooled curve, intact with the offset: **P17
+  EO27** (2026 only, 0.70).
+- Intact with the pooled curve, SI-escape with the offset: **P5
+  EO30-2** (2026 only, 1.27).
 
-The smaller 2026 year effect (fold 0.90 since P8 and P9 were added,
-2026-11-03; 0.89 since P39 was added, 2026-11-10) settled three earlier year-sensitive calls: **P16
-EO27-1 + EO27RT** (0.39 in 2025, 1.10 in 2026) is mate-limited under
-both curves, and **P43 EO68-3** and **P27 EO48** (0.85, 2025) are
-intact under both. P13 EO27-1 is intact under both curves since the
-equivalence test (2026-11-01).
+**P36 EO25-B**, the small side of D1, is now a candidate mate-limited
+population under both curves (0.84 / 0.55). P13 EO27-1 is intact under
+both curves since the equivalence test (2026-11-01). The population
+type used in [`Seed_bulking.md`](Seed_bulking.md) is the year-adjusted
+call over two seasons.
 
 **Candidate mate-limited (sub-threshold)** — fold < 0.8 but not
 FDR-sig, worth watching: **P6 EO67_39** (fold 0.54 / 0.54,
@@ -1568,19 +1581,19 @@ candidates.
 (§ 30.2) or fewer SRK alleles (§ 30.1) produce fewer seeds for their
 size?
 
-**Approach.** For every population-year with ≥ 3 plants (45), rank
+**Approach.** For every population-year with ≥ 3 plants (53), rank
 correlation (Spearman) between the fold of expectation (Figure 12b)
 and the predicted pollen compatibility, predicted SRK allele
 diversity and fertile-plant census.
 
 **Result.** Seed yield does not track predicted pollen compatibility
-(ρ = 0.17, p = 0.23, 49 population-years). The only hint is in 2026
-(ρ = 0.43, p = 0.06, 20 population-years); in 2025 there is none
+(ρ = 0.13, p = 0.34, 53 population-years). The only hint is in 2026
+(ρ = 0.33, p = 0.11, 24 population-years); in 2025 there is none
 (ρ = 0.08, p = 0.68). Across both years, predicted SRK diversity
-(ρ = 0.17, p = 0.25) and census (ρ = 0.17, p = 0.26) do not correlate
-either; in 2026 alone both reach nominal significance (ρ = 0.44,
-p = 0.05; ρ = 0.47, p = 0.04), uncorrected for the nine tests and
-driven by the 2026 population-years only
+(ρ = 0.11, p = 0.45) and census (ρ = 0.11, p = 0.46) do not correlate
+either, nor in 2026 alone (ρ = 0.33, p = 0.12; ρ = 0.34, p = 0.10);
+the nominal 2026 correlations reported before the 2026-12-01
+germplasm update did not hold
 ([`step30i_seed_yield_vs_predictions_tests.tsv`](tables/step30i_seed_yield_vs_predictions_tests.tsv)).
 An earlier version of the drift model, which drew each plant's four
 SRK copies independently, gave ρ = 0.38 (p = 0.01); simulating plants
@@ -2130,7 +2143,7 @@ independent).
   largely chance, so compatibility falls inside the predicted range at
   three sites only (P42 and P13 are lower, P16 higher).
 - Seed yield still does not follow the calibrated predictions
-  (ρ = 0.22, p = 0.14): the model predicts nearly the same for every
+  (ρ = 0.19 – 0.20, p = 0.15 – 0.18, 53 population-years): the model predicts nearly the same for every
   population. **Census does not predict SRK diversity; it must be
   measured.**
 

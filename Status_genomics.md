@@ -399,7 +399,7 @@ Summary of [`Seed_bulking.md`](Seed_bulking.md) (§ 6 – 7):
   500 m apart over all seasons form a **population**. The 2025 and 2026
   surveys give **44 populations** in 21 EOs and five BLs. No population
   crosses an EO boundary, and 13 EOs hold exactly one population.
-- **Typed populations.** **14 populations** (in 10 EOs) have two seasons
+- **Typed populations.** **17 populations** (in 12 EOs) have two seasons
   of seed set for plant size and a predicted reproductive status
   ([Figure 12](Seed_bulking.md#fig-12)). They are the frame of this
   project. Their sizes span two orders of magnitude, and **status is not
@@ -415,24 +415,27 @@ Summary of [`Seed_bulking.md`](Seed_bulking.md) (§ 6 – 7):
 | P37 (EO38, BL4) | 67 / 254 | 🔴 over-producing |
 | P42 (EO70, BL5) | 161 / 334 | 🟠 mate-limited |
 | P8 (EO27, BL1) | 305 / 198 | 🟠 mate-limited |
+| P26 (EO29, BL2) | 417 / 167 | 🟠 mate-limited |
 | P13 (EO27-1, BL1) | 395 / 191 | 🟢 intact |
 | P2 (EO30-1, BL1) | 487 / 154 | 🔴 over-producing |
+| P29 (EO32, BL3) | 324 / 425 | 🟢 intact |
 | P19 (EO8, BL2) | 156 / 720 | not yet clear (switches between seasons) |
+| P28 (EO32, BL3) | 97 / 861 | 🟠 mate-limited |
 | P35 (EO25-A, BL3) | 113 / 887 | 🟢 intact |
 | P34 (EO18-7 + EO18-8, BL3) | 523 / 1 150 | 🟢 intact |
-| P16 (EO27-1 + EO27RT, BL1) | 549 / 1 442 | 🟠 mate-limited |
+| P16 (EO27-1 + EO27RT, BL1) | 549 / 1 442 | not yet clear (switches between seasons) |
 
   The table is sorted by mean size. **Every status is represented
-  several times** (5 intact, 6 mate-limited including two candidates,
-  2 over-producing, 1 not yet clear), which is what the confirmation
+  several times** (6 intact, 7 mate-limited including two candidates,
+  2 over-producing, 2 not yet clear), which is what the confirmation
   needs. It also holds small intact populations (P43, P39), large
-  mate-limited ones (P16, P8, P42) and a large over-producing one (P2),
+  mate-limited ones (P28, P8, P42) and a large over-producing one (P2),
   the contrasts H1 – H3 need.
   Sizes vary between seasons (P35: 113 against 887), so size is taken
   as the two-season mean, and its variation is tested as well.
-- **Mothers and demes.** These 14 populations hold **1 177 mothers
-  measured for size and seed yield** (401 in 2025, 776 in 2026), in 60
-  demes in 2025 and 116 in 2026. Each mother is one occurrence with a
+- **Mothers and demes.** These 17 populations hold **1 480 mothers
+  measured for size and seed yield** (458 in 2025, 1 022 in 2026), in 66
+  demes in 2025 and 135 in 2026. Each mother is one occurrence with a
   germplasmID, a deme and a seed set for her size.
 - **SRK genotypes.** P34 (32 plants), P42 (74) and P13 (12) already
   have SRK genotypes, so their S-allele diversity can be compared with
@@ -441,9 +444,11 @@ Summary of [`Seed_bulking.md`](Seed_bulking.md) (§ 6 – 7):
   neighbors, and the number of populations within pollinator and seed
   dispersal range, are computed from the LEPA database. Only distances
   are reported, never coordinates.
-- **Candidate sources.** P26 (EO29, BL2) and P28 (EO32, BL3) join the
-  frame once their 2026 seed is cleaned
-  ([`Seed_bulking.md` § 7.5.3](Seed_bulking.md#753-which-seed-to-clean-next)).
+- **Added on 2026-12-01.** P26 (EO29, BL2), P28 and P29 (EO32, BL3)
+  gained their second season when their 2026 seed was cleaned: P26 and
+  P28, the former candidate sources, are mate-limited, P29 is intact.
+  The pilot below was sized on the 14 populations typed before then
+  ([`Seed_bulking.md` § 7.3.1](Seed_bulking.md#731-reproductive-type-of-every-population)).
 
 ---
 

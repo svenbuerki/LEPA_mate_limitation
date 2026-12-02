@@ -1,39 +1,40 @@
 populationID	BL	population_label	conservation_priority	priority_rank	restoration_action	years_observed	years_sig_below	years_sig_above	fold_2025	fold_2026	n_plants_2025	n_plants_2026	priority_year_adjusted	year_sensitive	robust_priority
-1	BL1	EO112_53	mate_limited	1	intervene (cross-pollination / founder augmentation)	[2026]	[2026]	[]		0.3378692989006057	0	7	mate_limited	False	mate_limited
-4	BL1	EO30-3_51	mate_limited	1	intervene (cross-pollination / founder augmentation)	[2026]	[2026]	[]		0.22759129503527706	0	16	mate_limited	False	mate_limited
-8	BL1	EO27_9	mate_limited	1	intervene (cross-pollination / founder augmentation)	[2025, 2026]	[2025]	[]	0.44682173416420745	0.817051229135791	13	54	mate_limited	False	mate_limited
-10	BL1	EO27-3_10	mate_limited	1	intervene (cross-pollination / founder augmentation)	[2025, 2026]	[2025, 2026]	[]	0.4491553710638302	0.02420553308930378	13	7	mate_limited	False	mate_limited
-16	BL1	EO27-1_11, EO27RT_12	mate_limited	1	intervene (cross-pollination / founder augmentation)	[2025, 2026]	[2025]	[]	0.3945180412026005	1.0996671736239714	54	124	mate_limited	False	mate_limited
-32	BL3	EO24_24	mate_limited	1	intervene (cross-pollination / founder augmentation)	[2025, 2026]	[2026]	[]	0.4553839705999327	0.21438333940484533	1	5	mate_limited	False	mate_limited
-36	BL3	EO25-B_21	mate_limited	1	intervene (cross-pollination / founder augmentation)	[2025, 2026]	[2026]	[]	0.7837931990428252	0.507513756608909	7	8	candidate_mate_limited	True	year_sensitive
-42	BL5	EO70_26	mate_limited	1	intervene (cross-pollination / founder augmentation)	[2025, 2026]	[2025, 2026]	[]	0.5919865251133203	0.552166063572995	25	42	mate_limited	False	mate_limited
-19	BL2	EO8_27, EO8_28	switching	2	intervene; genotype seed + mothers from both years	[2025, 2026]	[2026]	[2025]	1.737867123429798	0.5942257014335137	37	137	switching	False	switching
-3	BL1	EO30-4_52	candidate_mate_limited	3	watch; sample more mothers to confirm	[2026]	[]	[]		0.5412543095617606	0	7	candidate_mate_limited	False	candidate_mate_limited
-6	BL1	EO67_39	candidate_mate_limited	3	watch; sample more mothers to confirm	[2025, 2026]	[]	[]	0.5517052112786945	0.5346236996335526	4	6	candidate_mate_limited	False	candidate_mate_limited
-20	BL2	EO26-2_35	candidate_mate_limited	3	watch; sample more mothers to confirm	[2025]	[]	[]	0.7133728048413246		8	0	candidate_mate_limited	False	candidate_mate_limited
-2	BL1	EO30-1_13	si_escape_candidate	4	genotype seed + mothers to confirm selfing	[2025, 2026]	[]	[2026]	0.9459468284007623	1.5308571429075275	20	16	si_escape_candidate	False	si_escape_candidate
-18	BL2	EO8_29, EO8_47	si_escape_candidate	4	genotype seed + mothers to confirm selfing	[2025]	[]	[2025]	2.2810285442850513		25	0	si_escape_candidate	False	si_escape_candidate
-23	BL2	EO26-3_31, EO26-3_32	si_escape_candidate	4	genotype seed + mothers to confirm selfing	[2025]	[]	[2025]	2.2369049010755395		47	0	si_escape_candidate	False	si_escape_candidate
-24	BL2	EO26-1_30	si_escape_candidate	4	genotype seed + mothers to confirm selfing	[2025]	[]	[2025]	1.6607120526483774		22	0	si_escape_candidate	False	si_escape_candidate
-25	BL2	EO61_38	si_escape_candidate	4	genotype seed + mothers to confirm selfing	[2025]	[]	[2025]	1.9166705261340098		54	0	si_escape_candidate	False	si_escape_candidate
-26	BL2	EO29_8	si_escape_candidate	4	genotype seed + mothers to confirm selfing	[2025]	[]	[2025]	1.5089753188044734		19	0	reproduction_intact	True	year_sensitive
-29	BL3	EO32_6	si_escape_candidate	4	genotype seed + mothers to confirm selfing	[2025]	[]	[2025]	1.5758548552853917		19	0	reproduction_intact	True	year_sensitive
-34	BL3	EO18-7_15, EO18-7_16, EO18-7_17, EO18-7_19, EO18-8_18	si_escape_candidate	4	genotype seed + mothers to confirm selfing	[2025, 2026]	[]	[2025]	1.2773893669362868	0.9382408472819225	113	239	reproduction_intact	True	year_sensitive
-35	BL3	EO25-A_20	si_escape_candidate	4	genotype seed + mothers to confirm selfing	[2025, 2026]	[]	[2025]	1.393972869951313	0.8556878017061842	29	38	reproduction_intact	True	year_sensitive
-37	BL4	EO38_1	si_escape_candidate	4	genotype seed + mothers to confirm selfing	[2025, 2026]	[]	[2026]	1.1807986875073062	2.254194537674425	29	33	si_escape_candidate	False	si_escape_candidate
-40	BL4	EO76_2	si_escape_candidate	4	genotype seed + mothers to confirm selfing	[2025]	[]	[2025]	2.1841351280108547		58	0	si_escape_candidate	False	si_escape_candidate
-5	BL1	EO30-2_42	reproduction_intact	5	no action	[2026]	[]	[]		1.196419972600011	0	34	reproduction_intact	False	reproduction_intact
-9	BL1	EO27_9	reproduction_intact	5	no action	[2026]	[]	[]		1.2355948288068368	0	25	si_escape_candidate	True	year_sensitive
-13	BL1	EO27-1_37	reproduction_intact	5	no action	[2025, 2026]	[]	[]	0.8516240845958007	1.074902302655845	24	38	reproduction_intact	False	reproduction_intact
-21	BL2	EO26-3_32, EO26-3_33, EO26-3_34, EO26_48	reproduction_intact	5	no action	[2025]	[]	[]	1.4277136020817716		18	0	reproduction_intact	False	reproduction_intact
-22	BL2	EO26-4_36, EO26_49	reproduction_intact	5	no action	[2025]	[]	[]	1.286016385470469		11	0	reproduction_intact	False	reproduction_intact
-27	BL3	EO48_7	reproduction_intact	5	no action	[2025]	[]	[]	0.854541751300349		9	0	reproduction_intact	False	reproduction_intact
-28	BL3	EO32_6	reproduction_intact	5	no action	[2025]	[]	[]	1.2608142434082679		19	0	reproduction_intact	False	reproduction_intact
-30	BL3	EO24-7_25	reproduction_intact	5	no action	[2025]	[]	[]	2.4920086164987554		3	0	reproduction_intact	False	reproduction_intact
-38	BL4	EO52_3	reproduction_intact	5	no action	[2025, 2026]	[]	[]	0.9375294069307681	0.7960798198814946	18	1	reproduction_intact	False	reproduction_intact
-39	BL4	EO118_4	reproduction_intact	5	no action	[2025, 2026]	[]	[]	1.0487333717905836	0.8110753141396914	12	24	reproduction_intact	False	reproduction_intact
-41	BL4	EO76_2	reproduction_intact	5	no action	[2025]	[]	[]	2.4080118831325508		4	0	reproduction_intact	False	reproduction_intact
-43	BL5	EO68-3_5	reproduction_intact	5	no action	[2025, 2026]	[]	[]	1.2755776166172839	0.988100832160076	21	10	reproduction_intact	False	reproduction_intact
-7	BL1	EO72-2_40	insufficient_data	6	sample more plants (n < 3 per year)	[2025]	[]	[]	0.9762119702409375		2	0	insufficient_data	False	insufficient_data
-31	BL3	EO24-1_22	insufficient_data	6	sample more plants (n < 3 per year)	[2025]	[]	[]	0.33186536328529453		2	0	insufficient_data	False	insufficient_data
-33	BL3	EO24-2_23	insufficient_data	6	sample more plants (n < 3 per year)	[2025]	[]	[]	0.694637542128632		1	0	insufficient_data	False	insufficient_data
+1	BL1	EO112_53	mate_limited	1	intervene (cross-pollination / founder augmentation)	[2026]	[2026]	[]		0.363743278981547	0	7	mate_limited	False	mate_limited
+4	BL1	EO30-3_51	mate_limited	1	intervene (cross-pollination / founder augmentation)	[2026]	[2026]	[]		0.24230363320890652	0	16	mate_limited	False	mate_limited
+8	BL1	EO27_9	mate_limited	1	intervene (cross-pollination / founder augmentation)	[2025, 2026]	[2025]	[]	0.46988351159829206	0.871545734126199	13	54	mate_limited	False	mate_limited
+10	BL1	EO27-3_10	mate_limited	1	intervene (cross-pollination / founder augmentation)	[2025, 2026]	[2025, 2026]	[]	0.46990987976778825	0.02573698246694084	13	7	mate_limited	False	mate_limited
+17	BL1	EO27_50	mate_limited	1	intervene (cross-pollination / founder augmentation)	[2026]	[2026]	[]		0.7041497712490363	0	17	reproduction_intact	True	year_sensitive
+28	BL3	EO32_6	mate_limited	1	intervene (cross-pollination / founder augmentation)	[2025, 2026]	[2026]	[]	1.3352082291898364	0.45640587737535476	19	74	mate_limited	False	mate_limited
+32	BL3	EO24_24	mate_limited	1	intervene (cross-pollination / founder augmentation)	[2025, 2026]	[2026]	[]	0.485986002195167	0.22954556121812592	1	5	mate_limited	False	mate_limited
+42	BL5	EO70_26	mate_limited	1	intervene (cross-pollination / founder augmentation)	[2025, 2026]	[2025, 2026]	[]	0.6217623116180605	0.5943850438365854	25	42	mate_limited	False	mate_limited
+16	BL1	EO27-1_11, EO27RT_12	switching	2	intervene; genotype seed + mothers from both years	[2025, 2026]	[2025]	[2026]	0.41374425066590326	1.1709207523301164	54	124	switching	False	switching
+19	BL2	EO8_27, EO8_28	switching	2	intervene; genotype seed + mothers from both years	[2025, 2026]	[2026]	[2025]	1.8500519670120565	0.6518853356277448	37	177	switching	False	switching
+26	BL2	EO29_8	switching	2	intervene; genotype seed + mothers from both years	[2025, 2026]	[2026]	[2025]	1.5924794406567904	0.19747534698339145	19	9	mate_limited	True	year_sensitive
+3	BL1	EO30-4_52	candidate_mate_limited	3	watch; sample more mothers to confirm	[2026]	[]	[]		0.579528716478676	0	7	candidate_mate_limited	False	candidate_mate_limited
+6	BL1	EO67_39	candidate_mate_limited	3	watch; sample more mothers to confirm	[2025, 2026]	[]	[]	0.576793568866355	0.5706008970289098	4	6	candidate_mate_limited	False	candidate_mate_limited
+20	BL2	EO26-2_35	candidate_mate_limited	3	watch; sample more mothers to confirm	[2025]	[]	[]	0.7466682333452443		8	0	candidate_mate_limited	False	candidate_mate_limited
+36	BL3	EO25-B_21	candidate_mate_limited	3	watch; sample more mothers to confirm	[2025, 2026]	[]	[]	0.8432978493658697	0.5466367967449722	7	8	candidate_mate_limited	False	candidate_mate_limited
+2	BL1	EO30-1_13	si_escape_candidate	4	genotype seed + mothers to confirm selfing	[2025, 2026]	[]	[2026]	0.9916883643874042	1.6079416385618865	20	16	si_escape_candidate	False	si_escape_candidate
+9	BL1	EO27_9	si_escape_candidate	4	genotype seed + mothers to confirm selfing	[2026]	[]	[2026]		1.3124903684201914	0	25	si_escape_candidate	False	si_escape_candidate
+18	BL2	EO8_29, EO8_47	si_escape_candidate	4	genotype seed + mothers to confirm selfing	[2025]	[]	[2025]	2.4147688464364747		25	0	si_escape_candidate	False	si_escape_candidate
+23	BL2	EO26-3_31, EO26-3_32	si_escape_candidate	4	genotype seed + mothers to confirm selfing	[2025]	[]	[2025]	2.3519502403953796		47	0	si_escape_candidate	False	si_escape_candidate
+24	BL2	EO26-1_30	si_escape_candidate	4	genotype seed + mothers to confirm selfing	[2025]	[]	[2025]	1.7591707189654455		22	0	si_escape_candidate	False	si_escape_candidate
+25	BL2	EO61_38	si_escape_candidate	4	genotype seed + mothers to confirm selfing	[2025]	[]	[2025]	2.039193243426109		54	0	si_escape_candidate	False	si_escape_candidate
+29	BL3	EO32_6	si_escape_candidate	4	genotype seed + mothers to confirm selfing	[2025, 2026]	[]	[2025]	1.6684262244700039	0.956050569708053	19	63	reproduction_intact	True	year_sensitive
+34	BL3	EO18-7_15, EO18-7_16, EO18-7_17, EO18-7_19, EO18-8_18	si_escape_candidate	4	genotype seed + mothers to confirm selfing	[2025, 2026]	[]	[2025]	1.3605473373544266	1.005324039424985	113	239	reproduction_intact	True	year_sensitive
+35	BL3	EO25-A_20	si_escape_candidate	4	genotype seed + mothers to confirm selfing	[2025, 2026]	[]	[2025]	1.5160763800288304	0.9035371979823204	29	98	reproduction_intact	True	year_sensitive
+37	BL4	EO38_1	si_escape_candidate	4	genotype seed + mothers to confirm selfing	[2025, 2026]	[]	[2026]	1.2588722321559211	2.4113483524391612	29	33	si_escape_candidate	False	si_escape_candidate
+40	BL4	EO76_2	si_escape_candidate	4	genotype seed + mothers to confirm selfing	[2025]	[]	[2025]	2.349933753205487		58	0	si_escape_candidate	False	si_escape_candidate
+43	BL5	EO68-3_5	si_escape_candidate	4	genotype seed + mothers to confirm selfing	[2025, 2026]	[]	[2025]	1.387149492584346	1.0616981631523377	21	10	reproduction_intact	True	year_sensitive
+5	BL1	EO30-2_42	reproduction_intact	5	no action	[2026]	[]	[]		1.268585765626647	0	34	si_escape_candidate	True	year_sensitive
+13	BL1	EO27-1_37	reproduction_intact	5	no action	[2025, 2026]	[]	[]	0.8931890019649711	1.1420256983697876	24	38	reproduction_intact	False	reproduction_intact
+21	BL2	EO26-3_32, EO26-3_33, EO26-3_34, EO26_48	reproduction_intact	5	no action	[2025]	[]	[]	1.5031844343636234		18	0	reproduction_intact	False	reproduction_intact
+22	BL2	EO26-4_36, EO26_49	reproduction_intact	5	no action	[2025]	[]	[]	1.3588082945687288		11	0	reproduction_intact	False	reproduction_intact
+27	BL3	EO48_7	reproduction_intact	5	no action	[2025]	[]	[]	0.8918667165555231		9	0	reproduction_intact	False	reproduction_intact
+30	BL3	EO24-7_25	reproduction_intact	5	no action	[2025]	[]	[]	2.6660633196297834		3	0	reproduction_intact	False	reproduction_intact
+38	BL4	EO52_3	reproduction_intact	5	no action	[2025, 2026]	[]	[]	1.0069883314535515	0.8645959588004124	18	1	reproduction_intact	False	reproduction_intact
+39	BL4	EO118_4	reproduction_intact	5	no action	[2025, 2026]	[]	[]	1.1022111612617187	0.8649333960808855	12	24	reproduction_intact	False	reproduction_intact
+41	BL4	EO76_2	reproduction_intact	5	no action	[2025]	[]	[]	2.5778364980740425		4	0	reproduction_intact	False	reproduction_intact
+7	BL1	EO72-2_40	insufficient_data	6	sample more plants (n < 3 per year)	[2025]	[]	[]	1.015568909313572		2	0	insufficient_data	False	insufficient_data
+31	BL3	EO24-1_22	insufficient_data	6	sample more plants (n < 3 per year)	[2025]	[]	[]	0.35085753674705167		2	0	insufficient_data	False	insufficient_data
+33	BL3	EO24-2_23	insufficient_data	6	sample more plants (n < 3 per year)	[2025]	[]	[]	0.738523926466818		1	0	insufficient_data	False	insufficient_data

@@ -75,8 +75,10 @@ def draw() -> None:
     ax.set_xlim(0, 160), ax.set_ylim(0, 90), ax.set_aspect("equal"), ax.axis("off")
     ax.text(80, 86.5, "Our populations under the traffic light", ha="center", va="center",
             fontsize=27, fontweight="bold")
-    ax.text(80, 81.3, f"the {n_two} populations with two seasons of seed set for plant size "
-            "(2025, 2026)", ha="center", va="center", fontsize=15.5, color="#444",
+    two = st[st["type"] != "One season only"]
+    n_eo = len({e for c in two["locationCodes"] for e in eo_label(c).split(" + ")})
+    ax.text(80, 81.3, f"the {n_two} populations ({n_eo} EOs) with two seasons of seed set for "
+            "plant size (2025, 2026)", ha="center", va="center", fontsize=15.5, color="#444",
             style="italic")
     # the traffic light of Figure 1
     ax.add_patch(FancyBboxPatch((16.3, 1), 3.4, 10, boxstyle="square,pad=0", fc="#455A64",
@@ -114,8 +116,9 @@ def draw() -> None:
     shield(ax, SYM_X, 23.5, s=0.52)
     # hollow chips, then the populations not yet under a light
     unclear = st[st["type"] == "Not yet clear"]
-    lines = ["hollow chip = candidate — orange: below expectation, not yet significant; "
-             "green: as expected, one season so far (2026 seed being cleaned)",
+    lines = ["hollow chip = candidate — orange: below expectation, not yet significant"
+             + ("; green: as expected, one season so far (2026 seed being cleaned)"
+                if len(cand_src) else ""),
              f"Not yet under a light: {n_one - len(cand_src)} other populations with one season "
              "of data so far"]
     if len(unclear):
