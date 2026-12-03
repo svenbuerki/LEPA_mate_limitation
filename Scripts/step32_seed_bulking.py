@@ -434,6 +434,12 @@ def plant_size_panel(m: pd.DataFrame) -> None:
     for ext in ("png", "pdf"):
         fig.savefig(OUT / f"plant_size_examples_slide1.{ext}", dpi=200)
     plt.close(fig)
+    # the top row alone: expected seed yield by plant size (no title or caption)
+    fig = plt.figure(figsize=(16, 5.6))
+    size_row(fig, [fig.add_axes([0.005 + k * 0.333, 0.2, 0.323, 0.72]) for k in range(3)])
+    for ext in ("png", "pdf"):
+        fig.savefig(OUT / f"plant_size_examples_row.{ext}", dpi=200, bbox_inches="tight")
+    plt.close(fig)
     fig = plt.figure(figsize=(16, 9))
     fig.text(0.03, 0.95, "Plant phenotyping: seed yield (lab)", **title)
     seed_cleaning_panel(fig, out, bottom=0.08, height=0.62)
