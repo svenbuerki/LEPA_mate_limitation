@@ -32,11 +32,15 @@ Sites are grouped by frequency bin, so each configuration costs small matrix pro
 """
 from __future__ import annotations
 
+import os
+
 import numpy as np
 from scipy.signal import convolve2d
 from scipy.stats import binom
 
 N_BINS = 40
+SEARCH = os.environ.get("POOLFIT_SEARCH", "fast")    # fast (coarse-to-fine, same optimum in tests) | exact
+STEP = 4
 K_CAND = (1, 2, 3, 4, 5, 6, 8, 10, 14, 20)
 
 
@@ -81,6 +85,40 @@ def prior_tables(n, cfg, qbins, sire_f=0.0):
     return out
 
 
+SHARED = {}          # (n, theta) -> (row index by configuration key, memmapped tables)
+
+
+def _table_key(n, cfg, theta):
+    return (n, cfg[0], cfg[1], tuple((int(a), int(b)) for a, b in cfg[2]), float(theta))
+
+
+def _one_table(args):
+    n, cfg, theta = args
+    edges = np.linspace(0.01, 0.99, N_BINS + 1)
+    qbins = (edges[:-1] + edges[1:]) / 2
+    return prior_tables(n, cfg, qbins, sire_f=max(theta, 0.0)).astype(np.float32)
+
+
+def build_shared(n, theta, folder, workers=8):
+    """Prior tables for every configuration at (n, theta), built once (in parallel) and
+    saved as one .npy; load_shared memory-maps it read-only, so worker processes share
+    one copy instead of rebuilding the tables for every population file."""
+    path = os.path.join(folder, f"pool_fit_tables_n{n}_th{theta:g}_b{N_BINS}.npy")
+    if not os.path.exists(path):
+        from multiprocessing import Pool
+        cfgs = configs(n)
+        with Pool(workers) as pool:
+            tabs = pool.map(_one_table, [(n, c, theta) for c in cfgs])
+        np.save(path + ".tmp.npy", np.stack(tabs))
+        os.replace(path + ".tmp.npy", path)
+    return path
+
+
+def load_shared(n, theta, path):
+    keys = {_table_key(n, c, theta): r for r, c in enumerate(configs(n))}
+    SHARED[(n, float(theta))] = (keys, np.load(path, mmap_mode="r"))
+
+
 def fit_family(aA, tA, aB, tB, q, n, c=0.10, err=5e-4, cache=None, theta=0.0, bal=None,
                f_grid=None):
     qc = np.clip(q, 0.01, 0.99)
@@ -108,9 +146,14 @@ def fit_family(aA, tA, aB, tB, q, n, c=0.10, err=5e-4, cache=None, theta=0.0, ba
         bi = binof(qg)                                                     # sire-frequency bin
         groups[g] = [(b, np.flatnonzero(bi == b)) for b in np.unique(bi)]
     best = None
-    for cfg in configs(n):
+
+    def evaluate(cfg):
+        nonlocal best
         key = (n, cfg[0], cfg[1], tuple(cfg[2]), theta)
-        if cache is not None and key in cache:
+        shared = SHARED.get((n, float(theta)))
+        if shared is not None:
+            P = shared[1][shared[0][_table_key(n, cfg, theta)]]
+        elif cache is not None and key in cache:
             P = cache[key]
         else:
             P = prior_tables(n, cfg, qbins, sire_f=max(theta, 0.0))
@@ -127,6 +170,26 @@ def fit_family(aA, tA, aB, tB, q, n, c=0.10, err=5e-4, cache=None, theta=0.0, ba
             ll = np.log(np.maximum(lik, 1e-300)).sum()
             if best is None or ll > best[0]:
                 best = (ll, cfg, sg / np.maximum(lik[:, None], 1e-300), F)
+
+    cfgs = configs(n)
+    if SEARCH == "fast":
+        # coarse-to-fine over the number of selfed seeds S (all sire configurations at
+        # each S): every STEP-th S, then every S within STEP - 1 of the best
+        by_s = {}
+        for cfg in cfgs:
+            by_s.setdefault(cfg[0] + cfg[1], []).append(cfg)
+        coarse = sorted(set(range(0, 2 * n + 1, STEP)) | {2 * n})
+        for S in coarse:
+            for cfg in by_s[S]:
+                evaluate(cfg)
+        s0 = best[1][0] + best[1][1]
+        for S in range(max(0, s0 - STEP + 1), min(2 * n, s0 + STEP - 1) + 1):
+            if S not in coarse:
+                for cfg in by_s[S]:
+                    evaluate(cfg)
+    else:
+        for cfg in cfgs:
+            evaluate(cfg)
     ll, (sA, sB, sires, rp, K), post, F_hat = best
     t_hat = 1 - (sA + sB) / (2 * n)
     return dict(t_hat=t_hat, rp_hat=rp if t_hat > 0 else np.nan, K_hat=K,

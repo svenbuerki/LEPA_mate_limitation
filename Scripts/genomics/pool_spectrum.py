@@ -1,8 +1,8 @@
 """pool_spectrum.py — Figure G1: the three hypotheses inside one mother's pools.
-One simulated family per status: 20 seeds split at random into sub-pools A and B
-(10 embryos each, seed coats removed), no read sampling.
+One simulated family per status: 50 seeds split at random into sub-pools A and B
+(25 embryos each, seed coats removed), no read sampling.
 
-  top     who fathered the 20 seeds (numbers = fathers; "self" = selfed seed): the truth,
+  top     who fathered the 50 seeds (numbers = fathers; "self" = selfed seed): the truth,
           not seen in the data
   bottom  what the pools show:
     left  outcrossing read from the AMOUNT of foreign alleles (alleles the mother lacks):
@@ -16,7 +16,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 
 L = 30_000
-N = 10                                   # seeds per sub-pool
+N = 25                                   # seeds per sub-pool
 RARE = 0.05
 RNG = np.random.default_rng(2026)
 COL = {"intact": "#2E7D32", "mate-limited": "#F57C00", "over-producing": "#C62828"}
@@ -25,7 +25,7 @@ FAMILIES = {                             # status: (selfing rate, fathers; None 
     "mate-limited": (0.0, 2),
     "over-producing": (0.7, None),
 }
-TITLE = {"intact": "H1: intact\nall seeds outcrossed, 20 fathers",
+TITLE = {"intact": "H1: intact\nall seeds outcrossed, 50 fathers",
          "mate-limited": "H2: mate-limited\nall seeds outcrossed, 2 fathers",
          "over-producing": "H3: over-producing\n70 % of seeds selfed"}
 
@@ -53,8 +53,8 @@ def family(s, k):
     return g_m, q, seeds_y, share, np.where(selfed, -1, father)
 
 
-fig = plt.figure(figsize=(10.5, 6.0))
-gs = fig.add_gridspec(2, 6, height_ratios=[0.45, 1], hspace=0.35, wspace=0.9)
+fig = plt.figure(figsize=(10.5, 6.6))
+gs = fig.add_gridspec(2, 6, height_ratios=[0.5, 1], hspace=0.28, wspace=0.9)
 t_hat, t_true, both = {}, {}, {}
 for j, (st, (s, k)) in enumerate(FAMILIES.items()):
     g_m, q, seeds_y, share, who = family(s, k)
@@ -67,17 +67,18 @@ for j, (st, (s, k)) in enumerate(FAMILIES.items()):
     both[st] = 100 * ((a > 0) & (b > 0)).sum() / max(seen.sum(), 1)
 
     ax = fig.add_subplot(gs[0, 2 * j:2 * j + 2])
-    for r, row in enumerate((who[:N], who[N:])):
+    for r, row in enumerate((who[:N], who[N:])):                   # each sub-pool: 5 x 5 block
         for i, f in enumerate(row):
+            x, y = (i % 5) + 6 * r, -(i // 5)
             face = "#EEEEEE" if f < 0 else COL[st]
-            ax.scatter(i, 1 - r, s=250, color=face, edgecolor="#555", lw=0.8,
+            ax.scatter(x, y, s=95, color=face, edgecolor="#555", lw=0.6,
                        alpha=1 if f < 0 else 0.35)
-            ax.text(i, 1 - r, "self" if f < 0 else str(f + 1),
-                    ha="center", va="center", fontsize=5.5 if f < 0 else 7, color="#222")
-    ax.text(-0.9, 1, "A", ha="right", va="center", fontsize=9, weight="bold")
-    ax.text(-0.9, 0, "B", ha="right", va="center", fontsize=9, weight="bold")
-    ax.set_xlim(-1.6, 9.6)
-    ax.set_ylim(-0.6, 1.6)
+            ax.text(x, y, "self" if f < 0 else str(f + 1),
+                    ha="center", va="center", fontsize=3.6 if f < 0 else 5, color="#222")
+        ax.text(2 + 6 * r, 0.85, "AB"[r], ha="center", va="center", fontsize=9, weight="bold")
+    ax.set_xlim(-0.7, 10.7)
+    ax.set_ylim(-4.6, 1.3)
+    ax.set_aspect("equal")
     ax.axis("off")
     ax.set_title(TITLE[st], fontsize=10)
 

@@ -26,7 +26,7 @@ import numpy as np
 import pandas as pd
 
 IN = sys.argv[1] if len(sys.argv) > 1 else os.path.expanduser(
-    "~/Documents/Current_projects/LEPA_genomics_skims/sims/results/grid_embryo_th0.02.tsv")
+    "~/Documents/Current_projects/LEPA_genomics_skims/sims/results/grid_embryo_s25_th0.02.tsv")
 FIG = sys.argv[2] if len(sys.argv) > 2 else "../../figures_genomics/grid_calls.png"
 T_TRUE_T, T_TRUE_RP = 0.75, 0.30
 COL = {"intact": "#2E7D32", "mate-limited": "#F57C00", "over-producing": "#C62828"}

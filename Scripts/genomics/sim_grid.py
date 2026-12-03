@@ -1,6 +1,6 @@
 """sim_grid.py — the whole range from intact to self-compatible: populations simulated
 on a grid of mean selfing (0 - 90 %) x number of fathers per mother (1 - 20), with the
-pilot design (8 mothers, 2 x 10 embryos, seed coats removed, measured depth, error,
+pilot design (8 mothers, 2 x 25 embryos, seed coats removed, measured depth, error,
 allele imbalance and coverage noise). Pools are saved (npz) for refit.py; calls and
 the figure come from grid_calls.py.
 
@@ -13,7 +13,7 @@ File names: P42_2026_s<selfing %>-k<k>_<f_deme>_<rep>.npz (status field = grid c
 import os
 import sys
 
-os.environ.setdefault("SEEDS", "10")
+os.environ.setdefault("SEEDS", "25")
 os.environ.setdefault("READS", "2.4")
 os.environ.setdefault("C_TRUE", "0.0")          # embryos only: mother 50 %
 os.environ.setdefault("IMBAL", "1")

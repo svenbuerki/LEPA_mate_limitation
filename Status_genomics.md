@@ -122,16 +122,16 @@ seeds.
 ### 2.2 Hypotheses and the genomic patterns they predict (primary goal)
 
 **How a mother's seeds are read: two sub-pools.** Each phenotyped
-mother gives 20 seeds, split **at random** into two sub-pools of 10,
+mother gives 50 seeds, split **at random** into two sub-pools of 25,
 **A** and **B**. Each sub-pool is extracted (embryos only, § 4.1) and
 sequenced as one library:
 
 ```
  mother's seed lot
-        │  20 seeds, split at random
+        │  50 seeds, split at random
    ┌────┴────┐
  sub-pool A  sub-pool B
- 10 embryos  10 embryos
+ 25 embryos  25 embryos
    │            │
  1 library    1 library
 ```
@@ -141,7 +141,7 @@ Every embryo is half mother, half father. In each sub-pool:
   present, in both A and B;
 - **foreign alleles**, alleles the mother does not carry, can only come
   from fathers. Each outcrossed seed adds one copy from its father,
-  about 5 % of the sub-pool's DNA.
+  about 2 % of the sub-pool's DNA.
 
 **Which k-mers are read.** The pools are read at **biallelic
 markers:** pairs of 21-base k-mers identical except at their central
@@ -152,8 +152,8 @@ frequencies then tell the fathers' alleles apart from the mother's:
 - **the allele's share of the pool: low for fathers.** The mother's
   alleles are in every seed: an allele she carries is at least 25 % of
   the pool (heterozygous mother: 25 – 75 %; homozygous: 50 – 100 %).
-  A father's allele adds only 5 % for each seed that carries it, in
-  steps of 5, 10, 15 % … The fathers are therefore read at the markers
+  A father's allele adds only 2 % for each seed that carries it, in
+  steps of 2, 4, 6 % … The fathers are therefore read at the markers
   where the **mother is homozygous**, from the allele she lacks.
   Markers where she is heterozygous give her genotype, not her
   fathers: her own copy of each allele is already in every seed;
@@ -171,7 +171,7 @@ Markers are not picked one by one from their counts: at skim depth
 model reads both frequencies summed over hundreds of thousands of
 markers ([§ 6.3](#63-mother-fathers-breeding-system-and-status-primary-objective)).
 A misread base also looks like a foreign allele, but at about 0.05 %
-of reads, a hundred times below one seed's 5 %. The model includes it,
+of reads, forty times below one seed's 2 %. The model includes it,
 and a rare allele enters the catalog only if it is seen in the pools of
 at least two mothers.
 
@@ -290,8 +290,8 @@ do.
 ![Figure G1](figures_genomics/pool_spectrum.png)
 
 **Figure G1.** The hypotheses inside one mother's pools: one simulated
-family per hypothesis, 20 seeds split at random into sub-pools A and B
-(10 embryos each, seed coats removed, no read sampling). **Top:** who
+family per hypothesis, 50 seeds split at random into sub-pools A and B
+(25 embryos each, seed coats removed, no read sampling). **Top:** who
 fathered each seed (numbers = fathers; "self" = selfed seed); this is
 the truth, not seen in the data. **Bottom left:** outcrossing read from
 the amount of foreign alleles in the two sub-pools (2 × mean share of
@@ -315,18 +315,20 @@ genetics (§ 6.3).
 
 **Figure G2.** The hypotheses across populations: 288 simulated
 populations (six real deme structures, § 7.1), each estimated from 8
-mothers (2 × 10 seeds, about 2.4 reads per marker). Small symbols =
+mothers (2 × 25 embryos, mother 50 % of the pool DNA, about 2.4 reads
+per marker, θ fixed at the deme differentiation). Small symbols =
 estimates; large open symbols = true mean values; dashed lines = status
-thresholds set by simulation (outcrossing 0.60, correlated paternity
-0.35); shading = the status each region is called. Status is called
-correctly in 98 – 99 % of populations. The estimates sit below and to
-the right of the truth: outcrossing is underestimated and correlated
-paternity overestimated, consistently, which is why status is called
-from thresholds and not from raw values. The two clusters of intact
-populations are weak and strong deme differentiation: related mates
-lower apparent outcrossing. Simulated with whole seeds (mother 55 % of
-the pool DNA); with embryos only (§ 4.1), the thresholds are set again
-at 50 %. Script: [`status_space.py`](Scripts/genomics/status_space.py).
+thresholds set by simulation (calibrated outcrossing 0.73, correlated
+paternity 0.30); shading = the status each region is called. Every
+population is scored with a calibration and thresholds fitted on the
+other replicates only. Status is called correctly in 98 % of
+populations (99.7 % with weak and 96.5 % with strong deme
+differentiation); the few errors are mate-limited populations called
+intact. Raw outcrossing reads 0.06 – 0.14 too low; calibrated with
+correlated paternity (§ 6.3), it sits within 0.02 of the truth.
+Correlated paternity in intact populations still reads about 0.08 too
+high, which is why status is called from thresholds and not from raw
+values. Script: [`status_space.py`](Scripts/genomics/status_space.py).
 
 **From predictions to design.** Reading these patterns needs: each
 mother's seeds split into two sub-pools (to see shared fathers), the
@@ -462,24 +464,26 @@ is used.** Her genotype is recovered from her seeds, because every seed
 carries one of her two copies of each gene, and the seed coat is her
 own tissue.
 
-**Design A: 20 seeds per mother, split into two sub-pools.** Each
-mother's 20 seeds are split at random into two sub-pools of 10 seeds, A
+**Design A: 50 seeds per mother, split into two sub-pools.** Each
+mother's 50 seeds are split at random into two sub-pools of 25 seeds, A
 and B. Each sub-pool is ground, extracted and sequenced as one library
 (about 4×, § 5.3), so each mother costs two libraries.
 
-**Why 10 seeds per sub-pool.** The preliminary extractions (§ 5.3)
-give about 20 ng of DNA per seed in small pools. Ten seeds give about
-200 ng, safely above the 100 ng at which Illumina DNA Prep normalizes
-library yield, with margin for losses, cleanup or a repeat. DNA per
-seed is the lab limit that sets the sub-pool size.
+**Why 25 seeds per sub-pool.** The extraction kit needs **10 – 40 mg
+of tissue**. A cleaned seed weighs about 0.43 mg (the LEPA DB's
+seed-count model), so 25 seeds hold about 11 mg: the smallest pool
+inside the kit's range (10 seeds, about 4 mg, are below it). At about
+20 ng of DNA per seed (§ 5.3), 25 seeds give about 500 ng, well above
+the 100 ng at which Illumina DNA Prep normalizes library yield. The
+kit's input range is the lab limit that sets the sub-pool size.
 
 ```
  Mother's seed lot (germplasmID; known deme and seed set for size)
                      │
-          take 20 seeds at random
+          take 50 seeds at random
           ┌──────────┴──────────┐
      sub-pool A            sub-pool B
-      10 seeds              10 seeds
+      25 seeds              25 seeds
           │                     │
    one DNA extraction    one DNA extraction
    one library, ~4×      one library, ~4×
@@ -509,26 +513,26 @@ has 2 copies of each gene.
 | Embryo | 1 | **dad**: one of his 2 copies, or mum again if the seed is selfed |
 | Seed coat | 2 | **mum**: her full genotype (a small share of the DNA; removed in the proposed method, below) |
 
-**What one sub-pool of 10 seeds holds.**
+**What one sub-pool of 25 seeds holds.**
 
 | | Mum | Dads |
 |---|---|---|
-| Gene copies in 10 embryos | 10, all drawn from her 2 | 10, drawn from 1 to 10 fathers |
+| Gene copies in 25 embryos | 25, all drawn from her 2 | 25, drawn from 1 to 25 fathers |
 | Plus seed coats | her genotype again | — |
 | **Share of the DNA** | **about 55 %** | **about 45 %** |
 
-- **Mum is sampled over and over.** Ten draws from her 2 copies in each
-  sub-pool (20 over both), plus the seed coats, show her full genotype.
+- **Mum is sampled over and over.** 25 draws from her 2 copies in each
+  sub-pool (50 over both), plus the seed coats, show her full genotype.
   This is why **no mother tissue is needed**.
 - **Dads are sampled thinly.** Each seed adds a single copy from its
-  father, and there are 1 to 10 fathers per sub-pool (up to 20 over
+  father, and there are 1 to 25 fathers per sub-pool (up to 50 over
   both).
 - **The shares do not depend on the number of seeds.** With more seeds,
   each father's copy is a thinner slice of the paternal 45 %: about
-  4.5 % of the pool per seed with 10 seeds. These are approximate,
+  1.8 % of the pool per seed with 25 seeds. These are approximate,
   assuming 10 % seed coat and equal DNA per seed.
 
-**Why the mother's share of the pool DNA matters.** When 10 seeds are
+**Why the mother's share of the pool DNA matters.** When 25 seeds are
 ground together, the DNA in the tube is a mix of embryo DNA (half
 mother, half father) and seed-coat DNA (all mother). How much of the
 pool is mother and how much is father therefore depends on how much
@@ -547,7 +551,7 @@ DNA.
 The family model (§ 6.3) decides how outcrossed a mother is by counting
 the **fathers' alleles** (alleles she does not carry) in her pools,
 against what it expects. Take a marker where the mother is XX and all
-10 seeds are outcrossed to fathers carrying Y:
+25 seeds are outcrossed to fathers carrying Y:
 - if the seed coat holds **10 %** of the DNA, Y makes up about **45 %**
   of the pool, as the model expects: fully outcrossed;
 - if it really holds **40 %**, Y makes up only about **30 %**. A model
@@ -591,10 +595,11 @@ the seed coats off removes the problem at the source:
   sequenced to check the mother's genotype inferred from her embryo
   pools.
 
-The cost is bench time: about 20 seeds per mother, roughly 30 seconds
-each. Whether 10 peeled embryos still give enough DNA for a library is
-the one open question; the pilot extraction test answers it before any
-library is made (§ 7.2).
+The cost is bench time: 50 seeds per mother, roughly 30 seconds each
+(about 25 minutes per mother). The embryos weigh less than whole seeds,
+so whether 25 peeled embryos still reach the kit's 10 mg is the one
+open question; the pilot extraction test weighs them and answers it
+before any library is made (§ 7.2).
 
 **Mum against dad at one gene.** Take a gene with two alleles, X and Y,
 read as a pair of k-mers (§ 6.2):
@@ -622,7 +627,7 @@ same mother, her k-mers get depth from **every seed**, at every marker,
 in both sub-pools: a stable, predictable level (50 % of the reads where
 she is homozygous, 25 % per allele where she is heterozygous). The
 dads' half is shared among different fathers. A dad's k-mers get depth
-only from the seeds he sired, about 5 % per seed, so with many dads no
+only from the seeds he sired, about 2 % per seed, so with many dads no
 single dad builds up, and they turn up in A or B more or less at
 random. Two limits:
 - **one or two dads can build up too.** A dad who sired most seeds
@@ -667,24 +672,25 @@ Mum and dads are estimated together, not one after the other: calling
 mum first lets a single dad's alleles pass as hers. The joint model is
 described in § 6.3.
 
-**Why 2 × 10 seeds and not another split.**
+**Why 2 × 25 seeds and not another split.**
 
 | Option | Libraries per mother | What it gives | What it loses |
 |---|:-:|---|---|
-| 1 pool of 20 seeds | 1 | mum's genotype; foreign alleles (outcrossing) | cannot tell one dad from many at 4× |
-| **2 pools of 10 seeds (design A)** | **2** | mum's genotype, outcrossing, **number of dads**, up to about 20 dads per mother; about 200 ng per pool | 30 seeds per mother with the 10 kept; each seed is a thinner slice of the DNA |
+| 1 pool of 50 seeds | 1 | mum's genotype; foreign alleles (outcrossing) | cannot tell one dad from many at 4× |
+| **2 pools of 25 seeds (design A)** | **2** | mum's genotype, outcrossing, **number of dads**, up to about 50 dads per mother; about 11 mg and 500 ng per pool, inside the kit's range | 60 seeds per mother with the 10 kept; each seed is a thinner slice of the DNA |
 | Single seeds | 1 per seed | each seed's dad: full paternity | many times the cost: a fraction of the mothers |
 
-**More seeds, thinner slices.** In a sub-pool of 10 seeds, each dad's
-copy is about 4.5 % of the DNA. At about 2.3 reads per marker
-(§ 7.3), a given seed's paternal copy is read about once in ten markers.
+**More seeds, thinner slices.** In a sub-pool of 25 embryos, each dad's
+copy is about 2 % of the DNA. At about 2.4 reads per marker
+(§ 7.3), a given seed's paternal copy is read about once in twenty
+markers.
 The signal never comes from a single read: it comes from combining
-hundreds of thousands of markers in the model. In exchange, 2 × 10
+hundreds of thousands of markers in the model. In exchange, 2 × 25
 seeds give:
-- **20 paternal gametes per mother,** for the pollen pool, the
+- **50 paternal gametes per mother,** for the pollen pool, the
   population's allele frequencies (§ 6.4) and the effective number of
   pollen donors (§ 6.6);
-- **100 seed pairs between A and B,** from which correlated paternity
+- **625 seed pairs between A and B,** from which correlated paternity
   is estimated.
 
 Simulations of whole populations with this design and the measured
@@ -706,12 +712,14 @@ and a sample of her population's pollen. Across mothers, these build:
   (§ 6.3 – 6.5).
 
 **Seed available.** Seeds are taken only from cleaned lots, keeping
-**at least 10 seeds in every envelope**, so a mother qualifies with 30
-seeds or more (20 used, 10 kept). Mothers whose seed is already
+**at least 10 seeds in every envelope**, so a mother qualifies with 60
+seeds or more (50 used, 10 kept). Mothers whose seed is already
 reserved for SRK genotyping are not used, so this project draws on no
-other project's seed. In the 14 typed populations and P26 and P28,
-**1 166 of the 1 215 mothers qualify**. **P10 is the only tight
-population.** The pilot needs only 4 mothers per population and season
+other project's seed. In the 17 typed populations (LEPA DB of 2026-12-01),
+**1 251 of the 1 415 mothers with cleaned seed qualify** (1 355 would
+at 30 seeds). **P10 is the only population short of seed:** 6 of its 22
+mothers qualify, none in 2026; there, the 10 seeds kept can be reduced
+or the sub-pools made smaller, with the fit told the number of seeds. The pilot needs only 4 mothers per population and season
 (§ 7.2).
 
 ### 4.2 Mothers across demes and populations
@@ -741,7 +749,7 @@ one deme (P6) to 1 442 plants in 29 demes (P16). They show:
 | Estimate | Mothers needed | Depends on population size? |
 |---|---|---|
 | Diversity (He, within ± 5 %) | **4** | no |
-| Reproductive status (intact, mate-limited, over-producing), 98 – 99 % correct | **8** | no |
+| Reproductive status (intact, mate-limited, over-producing), 97 – 99.7 % correct | **8** | no |
 | Outcrossing and correlated paternity (within ± 0.10, once their bias is calibrated) | **4 – 8** in intact populations; **8 – 20** in mate-limited and over-producing ones, where the number of fathers and selfing vary among mothers | partly: some large populations with many demes need more than 20 |
 | Breeding Ne, pollen movement between demes | about 12 per season | through the number of demes |
 
@@ -829,7 +837,7 @@ preparation, not sequencing, is most of the cost** (§ 7.4), so the
 choice of library protocol matters most.
 
 - **DNA extraction from embryos** (preliminary data on whole seeds
-  below; method and test in § 4.1 and § 7.2). The 10 embryos of a
+  below; method and test in § 4.1 and § 7.2). The 25 embryos of a
   sub-pool are peeled from their seed coats and ground **together**,
   so every seed is represented.
 - **Libraries.** Illumina DNA Prep (bead-linked Tn5). At **≥ 100 ng of
@@ -875,22 +883,26 @@ and measured by Qubit (double-stranded DNA only):
   lyse less efficiently, so small pools are tested directly rather than
   extrapolated.
 
-**What this means for the sub-pools.** At about 20 ng per seed (the
-yield of small pools), a sub-pool of 10 seeds gives **about 200 ng**,
-about 8 ng/µL when eluted in 25 µL. That is **twice the 100 ng** at
-which DNA Prep normalizes library yield, leaving margin for losses, a
-cleanup to improve purity, or a repeat.
+**What this means for the sub-pools.** The kit is specified for 10 –
+40 mg of tissue, and the preliminary pools agree with it: 100 seeds
+(about 43 mg) saturated the column, 50 seeds (about 21 mg) gave the
+best yield per seed, and 20 seeds (about 8.5 mg, below the range) gave
+less per seed. A sub-pool of 25 seeds (about 11 mg) is the smallest
+inside the range; at about 20 ng per seed it gives **about 500 ng**,
+five times the 100 ng at which DNA Prep normalizes library yield,
+leaving margin for losses, a cleanup to improve purity, or a repeat.
 
-**Design: 2 × 10 seeds per mother** (20 seeds, 30 with the 10 kept in
-the envelope). The sub-pool size is set by DNA per seed, a lab limit:
-below 100 ng, each library would need its own quantification and more
-PCR cycles, which brings more duplicates and uneven yields across about
-300 libraries. The design fits 1 166 of the 1 215 mothers of the typed
-populations and P26 and P28; P10 is tight. Sequencing cost is one
-library per sub-pool.
+**Design: 2 × 25 seeds per mother** (50 seeds, 60 with the 10 kept in
+the envelope). The sub-pool size is set by the kit's input range, a lab
+limit: below it, yield per seed drops and libraries below 100 ng would
+need their own quantification and more PCR cycles, which brings more
+duplicates and uneven yields across about 300 libraries. The design
+fits 1 251 of the 1 415 mothers of the 17 typed populations; P10 is
+short of seed (§ 4.1). Sequencing cost is one library per sub-pool,
+whatever the number of seeds in it.
 
-**One nanogram is enough to represent the 10 seeds:** it holds about
-400 genome copies, about 40 per seed, while 4× reads only a few copies
+**One nanogram is enough to represent the 25 seeds:** it holds about
+400 genome copies, about 16 per seed, while 4× reads only a few copies
 at any site. Representation depends on grinding the seeds evenly, not on
 the amount of DNA. One seed is likewise enough for a library, so the
 single seeds could be sequenced directly if ever needed.
@@ -1086,7 +1098,7 @@ in one run.
 ### 6.3 Mother, fathers, breeding system and status (primary objective)
 
 **The model.** For one marker with alleles X and Y, the share of Y in a
-sub-pool of *n* = 10 embryos is
+sub-pool of *n* = 25 embryos is
 
 > share of Y = (1 / 2*n*) × Σ over the *n* seeds of (Y copies in the egg + Y copies in the pollen)
 
@@ -1318,8 +1330,8 @@ carry her own genotype and the pollen gametes of her fathers. Per
 population in the pilot:
 - **mothers:** 8 genotypes, well measured because each mother is in
   every seed of her pools (§ 6.3);
-- **the paternal gamete pool:** about 160 pollen gametes (8 mothers ×
-  20 seeds), from more plants than the mothers themselves. The fathers'
+- **the paternal gamete pool:** about 400 pollen gametes (8 mothers ×
+  50 seeds), from more plants than the mothers themselves. The fathers'
   allele counts are what remains after the mother's share is removed.
   They are discounted for correlated paternity, since seeds sharing a
   father are not independent.
@@ -1504,87 +1516,97 @@ plants in 29 demes. Each structure was run:
 
 In each population, 20 mothers (or all plants, if fewer) were
 "sequenced" with design A as specified in § 4.1 and § 5.3:
-- two sub-pools of 10 seeds per mother;
+- two sub-pools of 25 embryos per mother;
 - 2.5 Gbp per sub-pool, about 2.4 reads per marker;
 - the inputs measured in § 7.3: k-mer error of 0.05 %, uneven coverage
   across markers and the measured allele imbalance;
-- the mother at 55 % of the pool DNA (embryo half plus 10 % seed coat).
+- the mother at 50 % of the pool DNA (embryos only, seed coats removed).
 
-Each mother was fitted with the family model of § 6.3, with θ estimated
-from the pools (the first version of the fit; the grid below shows why θ
-is now fixed from FST). The mothers were then subsampled by computer to 4 – 20
+Each mother was fitted with the family model of § 6.3, with θ fixed at
+the population's deme differentiation (in practice, FST among demes;
+§ 6.5). The mothers were then subsampled by computer to 4 – 20
 per population. The pilot runs the same analysis on real data.
 
 **Calling status.** A population is called over-producing if its mean
 outcrossing is below a threshold, otherwise mate-limited if its mean
-correlated paternity is above a threshold, otherwise intact. The
-thresholds were set at 8 mothers on half of the replicate populations,
-midway between the median estimates of the two statuses each threshold
-separates: **outcrossing 0.60 and correlated paternity 0.35**. They
-were scored on the other half only.
+correlated paternity is above a threshold, otherwise intact.
+Outcrossing is first calibrated with correlated paternity (§ 6.3). The
+calibration and the thresholds were set on all replicate populations
+but one, and scored on the one left out, in turn; the thresholds sit
+midway between the median estimates (8 mothers) of the two statuses
+each separates: **calibrated outcrossing 0.73 and correlated paternity
+0.30** (0.73 – 0.74 and 0.30 – 0.31 across replicates).
 
 | At 8 mothers (90 % range) | Outcrossing | Correlated paternity |
 |---|---|---|
 | Intact: truth | 0.98 | 0.07 – 0.10 |
-| Intact: estimate | 0.68 – 0.97 | 0.11 – 0.27 |
-| Mate-limited: truth | 0.98 | 0.36 – 0.49 |
-| Mate-limited: estimate | 0.64 – 0.96 | 0.36 – 0.67 |
-| Over-producing: truth | 0.43 – 0.57 | 0.15 – 0.20 |
-| Over-producing: estimate | 0.21 – 0.56 | 0.02 – 0.24 |
+| Intact: estimate, raw / calibrated | 0.85 – 1.00 / 0.91 – 1.02 | 0.09 – 0.20 |
+| Mate-limited: truth | 0.98 | 0.38 – 0.51 |
+| Mate-limited: estimate, raw / calibrated | 0.78 – 0.97 / 0.90 – 1.06 | 0.30 – 0.62 |
+| Over-producing: truth | 0.44 – 0.53 | 0.16 – 0.19 |
+| Over-producing: estimate, raw / calibrated | 0.23 – 0.50 / 0.42 – 0.62 | 0.03 – 0.22 |
 
 | Mothers | Status called correctly (deme differentiation 0.02 / 0.10) |
 |:-:|:-:|
-| 4 | 92 % / 98 % |
-| **8** | **98 % / 99 %** |
-| 12 | 99.6 % / 99.6 % |
+| 4 | 98 % / 95 % |
+| **8** | **99.7 % / 97 %** |
+| 12 | 99.9 % / 99 % |
 | 20 | 100 % / 100 % |
 
 <a id="fig-g3"></a>
-![Figure G3](figures_genomics/sim_mothers_2x10.png)
+![Figure G3](figures_genomics/sim_mothers_2x25.png)
 
 **Figure G3.** Error of the population estimate against the number of
 mothers sampled, for six real deme structures (columns, from 12 plants
 in one deme to 1 442 plants in 29 demes; deme differentiation 0.10).
-Design A: 2 × 10 seeds, 2.5 Gbp per sub-pool, mother 55 % of the pool
-DNA, θ estimated from the pools. Lines and bands = 90 % range over
+Design A: 2 × 25 embryos, 2.5 Gbp per sub-pool, mother 50 % of the
+pool DNA, θ fixed at the deme differentiation. Lines and bands = 90 % range over
 replicate populations and subsamples; green circles = intact, orange
 squares = mate-limited, red triangles = over-producing; gray zone =
 target precision. **Top:** diversity (He), % of the true value.
 **Middle:** outcrossing, after removing the mean bias (estimated at 20
 mothers). **Bottom:** correlated paternity (bias not removed: intact
-populations sit about 0.1 above zero).
+populations sit about 0.1 above zero). The P6-like structure stops at 12
+mothers (all its plants).
 
 **What they show:**
-- **Status is called correctly in 98 – 99 % of populations with 8
-  mothers,** whatever the population size. The few errors are
-  mate-limited populations called intact.
+- **Status is called correctly in 97 – 99.7 % of populations with 8
+  mothers,** whatever the population size. The few errors (5 % of
+  mate-limited populations) are mate-limited populations called intact,
+  mostly with strong deme differentiation.
 - **Diversity (He)** is within ± 5 % with 4 mothers in every structure,
   with a bias of about 1 %.
-- **Outcrossing and correlated paternity are biased, consistently:**
-  outcrossing reads about 0.1 – 0.2 too low, and correlated paternity
-  in intact populations about 0.1 too high. The bias is the same across
-  population sizes, so status calls hold, but raw estimates are not
-  read at face value: they are calibrated with in-silico pools of known
-  parents (§ 7.3).
-- **They are least precise in large populations with many demes**
-  (P34-, P16-like), where mate-limited outcrossing does not narrow to
-  ± 0.10 even with 20 mothers (Figure G3). The statuses still stay
-  apart.
-- **θ estimated from the pools** comes out at 0 in one-deme populations
-  and raises outcrossing by about 0.05 in multi-deme populations,
-  against a fit without it. But across the whole range of selfing it is
-  confounded with selfing (next section), so θ is now set from FST
+- **Raw outcrossing is biased, consistently, and the calibration
+  removes it:** raw outcrossing reads 0.06 (intact), 0.11
+  (mate-limited) and 0.14 (over-producing) too low; calibrated with
+  correlated paternity, the bias is under 0.02 for all three.
+  Correlated paternity in intact populations reads about 0.08 too high
+  (0.1 – 0.15 in multi-deme structures). The bias is the same across
+  population sizes, so status calls hold; on real data, the calibration
+  is checked with in-silico pools of known parents (§ 7.3).
+- **Over-producing outcrossing is the least precise:** about ± 0.15 –
+  0.2 at 4 – 8 mothers, narrowing to about ± 0.05 – 0.1 at 20 mothers
+  (Figure G3). Intact and mate-limited outcrossing stay within ± 0.1
+  from 4 mothers. The statuses stay apart because the gap between them
+  (about 0.5 against 0.98) is wide.
+- **θ fixed at the deme differentiation:** an earlier version of the
+  fit estimated θ from the pools; across the whole range of selfing it
+  was confounded with selfing (next section), so θ is now set from FST
   (§ 6.3, § 6.5).
-- **More sequencing does not help:** at 3.4 Gbp per sub-pool, the
-  ranges and status calls are the same as at 2.5 Gbp (compared in fits
-  without θ). Precision is limited by seeds and mothers, not reads.
+- **More sequencing does not help:** on the grid below, 6.0 reads per
+  marker (2.5 times the design) call status no better than 2.4 reads
+  (94 % against 96 % of 144 populations, within replicate noise).
+  Precision is limited by seeds and mothers, not reads.
 - **Allele imbalance** has no visible effect on the estimates.
 
-**Sensitivity: the mother's share of the pool DNA.** With whole seeds,
-the share depends on how much DNA the seed coat holds, which is not yet
-measured (with embryos only, it is 50 % by design, § 4.1). The
-same populations were simulated with the mother at 70 % of the pool
-DNA:
+**Sensitivity: the mother's share of the pool DNA (earlier whole-seed
+runs).** With whole seeds, the share depends on how much DNA the seed
+coat holds, which is not yet measured (with embryos only, it is 50 % by
+design, § 4.1). These runs were made with the earlier design (2 × 10
+whole seeds, θ estimated from the pools, uncalibrated thresholds), with
+the mother at 55 % or 70 % of the pool DNA. They are kept for the
+fallback to whole seeds; the conclusion does not depend on seed
+number:
 
 | At 8 mothers | Intact: outcrossing / corr. paternity | Mate-limited | Over-producing | Status correct |
 |---|---|---|---|:-:|
@@ -1614,7 +1636,7 @@ on a grid:
 - each plant draws its own selfing rate and number of fathers around
   these means; deme structure of P42 2026 (334 plants, 3 demes), deme
   differentiation 0.02;
-- 8 mothers per population, 2 × 10 **embryos** (seed coats removed,
+- 8 mothers per population, 2 × 25 **embryos** (seed coats removed,
   mother at 50 %), the measured inputs of § 7.3;
 - 3 replicate populations per cell, 144 populations in all.
 
@@ -1625,17 +1647,20 @@ paternity is above 0.30 (about 3 or fewer effective fathers);
 otherwise **intact (H1)**. Calibration and thresholds (§ 6.3) were
 learned on two replicates and scored on the third, in turn.
 
-| Fit | Status called correctly (144 populations) |
+| Fit (θ fixed from deme differentiation, 0.02) | Status called correctly (144 populations) |
 |---|:-:|
-| θ estimated in the fit | 88 % |
-| θ fixed from deme differentiation (0.02) | 90 % |
-| **θ fixed + outcrossing calibrated with correlated paternity** | **94 %** |
+| Raw outcrossing | 93 % |
+| **Outcrossing calibrated with correlated paternity** | **96 %** |
+
+With θ estimated in the fit instead, accuracy was lower (88 % in the
+earlier 2 × 10 runs, against 90 % with θ fixed), because the fitted θ
+is confounded with selfing; it is therefore fixed from FST (§ 6.3).
 
 <a id="fig-g4"></a>
 ![Figure G4](figures_genomics/grid_calls.png)
 
 **Figure G4.** Status calls across the whole range from intact to
-self-compatible: 144 simulated populations, 8 mothers each, 2 × 10
+self-compatible: 144 simulated populations, 8 mothers each, 2 × 25
 embryos, θ fixed at the deme differentiation. Rows = mean share of
 seeds selfed; columns = effective fathers per mother (1 / true
 correlated paternity). Each cell is the mean of 3 replicate
@@ -1649,19 +1674,26 @@ replicate populations called correctly (darker = more correct).
 
 **What the grid shows:**
 - **Calibrated outcrossing tracks the truth** across the range (left
-  panel), within about 0.05 – 0.10. Before calibration it read 0.73
-  with one father and 0.89 with 19 for a true 1.0, which made some
+  panel), within about 0.05 – 0.10. Before calibration it read 0.70
+  with one father and 0.90 with 19 for a true 1.0, which can make
   mate-limited populations look self-compatible.
-- **Mate-limited and intact populations are always told apart**
-  where selfing is clearly low: 27 of 27 mate-limited populations were
+- **Mate-limited and intact populations are told apart** where
+  selfing is clearly low: 26 of 27 mate-limited populations were
   called correctly.
-- **Errors sit only at the boundary.** Populations with 20 or 30 %
-  selfing straddle the 25 % line and are called correctly 72 – 83 % of
-  the time; everywhere else, **99 %** are called correctly.
+- **Errors sit mostly at the boundary.** Populations with 20 or 30 %
+  selfing straddle the 25 % line; at 20 % selfing, intact populations
+  with many fathers are called correctly 67 % of the time. Away from
+  the 20 – 30 % band, **98 %** are called correctly.
 
 | Seeds selfed | 0 % | 10 % | 20 % | 30 % | 40 – 90 % |
 |---|:-:|:-:|:-:|:-:|:-:|
-| Called correctly | 100 % | 94 % | 83 % | 72 % | 100 % |
+| Called correctly | 94 % | 94 % | 83 % | 94 % | 100 % |
+
+- **25 seeds per sub-pool call status at least as well as 10.** The
+  same grid with 2 × 10 embryos gave 90 % raw and 94 % calibrated; with
+  2 × 25, 93 % and 96 %, at the same sequencing depth (2.5 Gbp per
+  sub-pool). Each seed is a thinner slice of the pool (2 % instead of
+  5 %), but there are more seeds and more seed pairs between A and B.
 
 - **The cut-off between H1/H2 and H3 is a biological choice,** not a
   property of the method. 25 % selfing is used here; the report states
@@ -1672,7 +1704,9 @@ Scripts in [`Scripts/genomics/`](Scripts/genomics/):
 [`pool_sim.py`](Scripts/genomics/pool_sim.py) (reads from a pool),
 [`sim_mothers.py`](Scripts/genomics/sim_mothers.py) (populations and
 pools), [`pool_fit.py`](Scripts/genomics/pool_fit.py) (family model),
-[`refit.py`](Scripts/genomics/refit.py) (fits with θ estimated or fixed),
+[`refit.py`](Scripts/genomics/refit.py) (fits with θ estimated or fixed;
+it builds the model's prior tables once per design and shares them
+across workers),
 [`sim_grid.py`](Scripts/genomics/sim_grid.py) and
 [`grid_calls.py`](Scripts/genomics/grid_calls.py) (the grid, Figure G4),
 [`status_calls.py`](Scripts/genomics/status_calls.py) (thresholds and
@@ -1693,8 +1727,9 @@ status calls),
   rather than a few in depth, is also what lets diversity be related to
   size, isolation and status (secondary goal). The 14 span 11 to about
   1 000 fertile plants and all five lineages.
-- **Why 8 mothers:** 8 mothers call status correctly in 98 – 99 % of
-  simulated populations, whatever their size (§ 7.1).
+- **Why 8 mothers:** 8 mothers call status correctly in 97 – 99.7 % of
+  simulated populations, whatever their size (§ 7.1); 4 mothers give
+  95 – 98 %.
 - **Small populations:** P6 (4 mothers measured in 2025) and P36 take
   what they have. P10's tight seed lots still give 4 mothers per
   season.
@@ -1714,22 +1749,24 @@ status calls),
     diversity.
 
 **Pilot extraction test: embryos vs whole seeds.** Run first, before
-any library, on **4 mothers** with large seed lots (at least 70 seeds,
+any library, on **4 mothers** with large seed lots (at least 160 seeds,
 so 10 stay in the envelope), one from each status where possible:
 
 | Per mother | Seeds | Extracted | Gives |
 |---|:-:|---|---|
-| Embryos (the proposed method) | 2 × 10 | the 10 peeled embryos of each sub-pool | DNA yield, purity and fragment size per 10 embryos: is 10 enough? |
-| Their seed coats | the same 20 | the 20 coats, pooled | the seed coat's DNA, and so the mother's share in whole seeds; the mother's own genotype if sequenced |
-| Whole seeds (the alternative) | 2 × 10 | 10 intact seeds per sub-pool | the yield of the alternative, on the same mother |
+| Embryos (the proposed method) | 2 × 25 | the 25 peeled embryos of each sub-pool, weighed | tissue weight against the kit's 10 mg; DNA yield, purity and fragment size per 25 embryos |
+| Their seed coats | the same 50 | the 50 coats, pooled | the seed coat's DNA, and so the mother's share in whole seeds; the mother's own genotype if sequenced |
+| Whole seeds (the alternative) | 2 × 25 | 25 intact seeds per sub-pool | the yield of the alternative, on the same mother |
 
 Recorded for every seed: empty or shriveled embryo, and time to peel.
 
 **Decision rule:**
-- **10 embryos give ≥ 100 ng of clean DNA** (target about 200 ng):
+- **25 embryos give ≥ 100 ng of clean DNA** (expected about 500 ng):
   embryos only for all mothers. The family model and status thresholds
-  are set with the mother at 50 % (the simulations of § 7.1 are rerun
-  at 50 %).
+  are set with the mother at 50 %, as in the simulations of § 7.1. If
+  25 embryos weigh well under 10 mg, the sub-pool grows to the number
+  of embryos that reaches it, and the simulations are rerun at that
+  number.
 - **Otherwise:** whole seeds, with the mother's share measured from the
   same test (coat DNA against embryo DNA) and given to the model.
 
@@ -1881,10 +1918,10 @@ The rest of the $20k buys more mothers:
 | Question | Decided by | If yes | If no |
 |---|---|---|---|
 | **Does genetics confirm the predicted statuses?** (primary goal) | status from genetics vs phenotyping, population by population (§ 6.3) | statuses used with confidence for seed sources and EO ranks ([`Seed_bulking.md`](Seed_bulking.md)) | each disagreement examined: other causes of low seed set (resources, pollinators), or selfing missed by seed counts; status revised |
-| Do the 10-seed sub-pools give ≥ 100 ng of clean DNA every time? | the pilot's first extractions; preliminary extractions give about 20 ng per seed (§ 5.3) | 2 × 10 seeds per mother (fits 1 166 of 1 215 mothers; P10 is tight) | smaller elution volume, more seeds where lots allow, or a low-input library protocol |
+| Do the 25-seed sub-pools give ≥ 100 ng of clean DNA every time? | the pilot's first extractions; the kit needs 10 – 40 mg, about 25 seeds; preliminary extractions give about 20 ng per seed (§ 5.3) | 2 × 25 seeds per mother (fits 1 251 of 1 415 mothers; P10 is short) | smaller elution volume, more seeds where lots allow, or a low-input library protocol |
 | Do seed pools recover the mother? | agreement of sub-pools A and B; allele balance (§ 7.2) | seeds only, no mother tissue | more seeds per sub-pool |
 | Is 4× enough? | calibration (§ 7.3); duplicate rates | 4× in the full study | 6×, fewer mothers |
-| Do 10 peeled embryos give enough DNA? | pilot extraction test on 4 mothers (§ 7.2) | embryos only: the mother is 50 % of every pool by design | whole seeds, with the mother's share measured in the same test and given to the model |
+| Do 25 peeled embryos give enough tissue and DNA? | pilot extraction test on 4 mothers (§ 7.2) | embryos only: the mother is 50 % of every pool by design | whole seeds, with the mother's share measured in the same test and given to the model |
 | Does diversity follow size and isolation (drift baseline)? | the 14 populations (§ 6.7) | baseline for the departures | other drivers (history, lineage) examined |
 | Do mate-limited populations sit on or above the baseline, and over-producing ones below (H2, H3)? | residuals, outcrossing, inbreeding (§ 6.7) | the breeding system shapes diversity as predicted | other drivers of diversity examined |
 | Is inheritance disomic? | a separate dataset | diploid model per subgenome | tetrasomic model (extension of § 6.3) |

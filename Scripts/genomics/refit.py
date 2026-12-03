@@ -35,8 +35,10 @@ PROFILE_MARKERS = 5000
 F_GRID = (0.0, 0.1, 0.2, 0.3, 0.45, 0.6, 0.8)    # mother's own inbreeding (motherF=1)
 
 
-def _init(opt):
+def _init(opt, tables=()):
     OPT.update(opt)                       # module-level OPT in each worker process
+    for n, theta, path in tables:         # shared prior tables (pool_fit.build_shared)
+        pf.load_shared(n, theta, path)
 
 
 def fit_file(path):
@@ -104,8 +106,20 @@ def main():
         k, v = kv.split("=")
         OPT[k] = v
     files = sorted(os.path.join(d, f) for f in os.listdir(d) if f.endswith(".npz"))
+    # theta fixed (a number or each file's true deme differentiation): build the prior
+    # tables once and share them; theta=ml profiles a grid, so tables stay per file
+    tables = []
+    if OPT["theta"] != "ml":
+        combos = set()
+        for f in files:
+            st = json.loads(str(np.load(f)["settings"]))
+            th = st["f_deme"] if OPT["theta"] == "true" else float(OPT["theta"])
+            combos.add((int(st["seeds"]), float(th)))
+        for n, th in sorted(combos):
+            tables.append((n, th, pf.build_shared(n, th, d, workers)))
+            print("tables ready", n, th, flush=True)
     rows = []
-    with Pool(workers, initializer=_init, initargs=(dict(OPT),)) as pool:
+    with Pool(workers, initializer=_init, initargs=(dict(OPT), tables)) as pool:
         for i, r in enumerate(pool.imap_unordered(fit_file, files)):
             rows += r
             print(f"{i + 1}/{len(files)}", flush=True)

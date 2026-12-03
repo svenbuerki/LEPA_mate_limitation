@@ -8,7 +8,7 @@ brings it within the target:
   rp (correlated paternity): within +/- 0.10 (half the intact / mate-limited gap)
   python sim_mothers_summary.py [results.tsv] [figure.png] [needed.tsv]
 Defaults: sim_mothers.tsv -> sim_mothers.png, sim_mothers_needed.tsv (run from
-Scripts/genomics). For the 2 x 10-seed refits (refit.py), pass the results file.
+Scripts/genomics). For the 2 x 25-seed refits (refit.py), pass the results file.
 """
 import matplotlib.pyplot as plt
 import numpy as np

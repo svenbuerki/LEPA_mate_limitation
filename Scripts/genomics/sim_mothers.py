@@ -27,7 +27,7 @@ Scenario settings (environment; defaults = the original run, output sim_mothers.
           0.40 -> mother 70 %);  C_FIT  the share the family model assumes
   IMBAL   1 = per-marker allele imbalance drawn from the sample-34 catalog (model unaware)
   FDEME   deme differentiation values, comma-separated (default 0.02,0.10)
-  SEEDS   seeds per sub-pool (default 5; 10 = the 2 x 10 design)
+  SEEDS   seeds per sub-pool (default 5; 25 = the 2 x 25 design)
   OVERDISP  squared CV of per-marker coverage, fixed across libraries (measured 0.04 in
             sample 34 at 10x; default 0 = Poisson only)
   SAVE    directory: each replicate's simulated pools are saved there (npz), so a changed
