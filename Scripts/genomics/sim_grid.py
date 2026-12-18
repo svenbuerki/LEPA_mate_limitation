@@ -16,6 +16,7 @@ import sys
 os.environ.setdefault("SEEDS", "25")
 os.environ.setdefault("READS", "2.4")
 os.environ.setdefault("C_TRUE", "0.0")          # embryos only: mother 50 %
+#   whole seeds: C_TRUE=0.33 (seed coat a third of the DNA, mother 67 %), C_SD per mother
 os.environ.setdefault("IMBAL", "1")
 os.environ.setdefault("OVERDISP", "0.04")
 os.environ.setdefault("FDEME", "0.02")

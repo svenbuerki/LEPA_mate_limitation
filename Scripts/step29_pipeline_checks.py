@@ -26,6 +26,7 @@ them, so a stale table or a legacy helper cannot slip through:
 from __future__ import annotations
 
 import re
+from urllib.parse import unquote
 import subprocess
 from pathlib import Path
 
@@ -39,7 +40,9 @@ TABLES = Path("tables")
 SCRIPTS = Path("Scripts")
 # Copied from SRK_bioinformatics at the repo split; kept for reference,
 # not produced here. Only step26i_L1_carrier_inventory is an input.
-EXTERNAL_PREFIXES = ("step26", "step27_Sdomain", "SRK_allele_")
+# external inputs no script reads (lab sheets kept for the record)
+EXTERNAL_PREFIXES = ("step26", "step27_Sdomain", "SRK_allele_",
+                     "Seed coat_DNA quantity experiment")
 COORD_COL = re.compile(r"(^|_)(lat|lon|latitude|longitude)($|_)|Latitude|Longitude",
                        re.IGNORECASE)
 
@@ -139,7 +142,9 @@ def main() -> None:
     check("code: no hard-coded BL order lists", not hard, str(hard))
 
     # 8. Tables
-    text = "\n".join(src.values())
+    # tables may also be used by the genomics scripts (Scripts/genomics/)
+    text = "\n".join(list(src.values())
+                     + [p.read_text() for p in (SCRIPTS / "genomics").glob("*.py")])
     orphans = []
     for f in sorted(TABLES.glob("*.*")):
         stem = re.sub(r"_(2025|2026)$", "", f.stem)
@@ -152,7 +157,7 @@ def main() -> None:
     check("tables: every table is written or read by a script", not orphans,
           ", ".join(orphans))
     tracked = subprocess.run(["git", "ls-files", "tables"], capture_output=True,
-                             text=True).stdout.split()
+                             text=True).stdout.splitlines()  # names may hold spaces
     with_coords = []
     for t in tracked:
         p = Path(t)
@@ -168,12 +173,12 @@ def main() -> None:
     # Documents: every relative link points to a file in the repository, so
     # nothing renders broken on GitHub (local-only figures must not be linked)
     all_tracked = set(subprocess.run(["git", "ls-files"], capture_output=True,
-                                     text=True).stdout.split())
+                                     text=True).stdout.splitlines())
     broken = []
     for md in [p for p in all_tracked if p.endswith(".md")]:
         base = Path(md).parent
         for m in re.finditer(r"\]\(([^)#\s]+)\)", Path(md).read_text(encoding="utf-8")):
-            link = m.group(1)
+            link = unquote(m.group(1))   # %20 = space in file names
             if link.startswith(("http", "mailto:")):
                 continue
             q = str(Path(base, link)).replace("\\", "/")

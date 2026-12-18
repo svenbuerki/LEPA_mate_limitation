@@ -12,8 +12,8 @@ Every population is scored with nothing fitted on itself (leave-one-replicate-ou
 The lines drawn are the mean of the per-replicate thresholds.
 
   python status_space.py [results.tsv]
-Default: the current design run (2 x 25 embryos, measured depth, theta fixed at the
-deme differentiation): s25_embryo_th.tsv.
+Default: the current design run (2 x 25 whole seeds, measured depth, theta fixed at the
+deme differentiation, whole seeds with the mother at 67 %): s25_whole67_th.tsv.
 Output: ../../figures_genomics/status_space.png (run from Scripts/genomics).
 """
 import os
@@ -24,7 +24,7 @@ import numpy as np
 import pandas as pd
 
 IN = sys.argv[1] if len(sys.argv) > 1 else os.path.expanduser(
-    "~/Documents/Current_projects/LEPA_genomics_skims/sims/results/s25_embryo_th.tsv")
+    "~/Documents/Current_projects/LEPA_genomics_skims/sims/results/s25_whole67_th.tsv")
 COL = {"intact": "#2E7D32", "mate-limited": "#F57C00", "over-producing": "#C62828"}
 MK = {"intact": "o", "mate-limited": "s", "over-producing": "^"}
 LAB = {"intact": "H1: intact", "mate-limited": "H2: mate-limited",

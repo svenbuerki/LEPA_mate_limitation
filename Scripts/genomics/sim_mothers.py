@@ -25,6 +25,8 @@ Scenario settings (environment; defaults = the original run, output sim_mothers.
   READS   k-mer reads per marker per sub-pool (measured: 2.4 at 2.5 Gbp; 3.3 at 3.4 Gbp)
   C_TRUE  seed-coat (maternal) share of pool DNA in the simulation (0.10 -> mother 55 %;
           0.40 -> mother 70 %);  C_FIT  the share the family model assumes
+  C_SD    each mother draws her own seed-coat share, normal(C_TRUE, C_SD) clipped to
+          0 - 0.6 (default 0 = the same share for every mother); the model is told C_FIT
   IMBAL   1 = per-marker allele imbalance drawn from the sample-34 catalog (model unaware)
   FDEME   deme differentiation values, comma-separated (default 0.02,0.10)
   SEEDS   seeds per sub-pool (default 5; 25 = the 2 x 25 design)
@@ -59,6 +61,7 @@ if "READS" in os.environ:
 N_SEEDS = int(os.environ.get("SEEDS", N_SEEDS))
 C_TRUE = float(os.environ.get("C_TRUE", 0.10))
 C_FIT = float(os.environ.get("C_FIT", C_TRUE))
+C_SD = float(os.environ.get("C_SD", 0.0))
 ps.C = C_TRUE
 FDEME = tuple(float(v) for v in os.environ.get("FDEME", "0.02,0.10").split(","))
 # minor-allele share of AB markers in the sample-34 catalog (vigintiles, 773 489 markers)
@@ -181,14 +184,17 @@ def replicate(args):
     alloc = allocate(M_MAX, sizes)
     mothers = np.concatenate([rng.choice(np.flatnonzero(deme_of == d), a, replace=False)
                               for d, a in enumerate(alloc) if a])
-    libs, fams = [], []
+    libs, fams, c_m = [], [], []
     for i in mothers:
         fathers = G[pick_fathers(rng, i, K_i[i], deme_of, sizes)]
+        ps.C = float(np.clip(rng.normal(C_TRUE, C_SD), 0, 0.6)) if C_SD > 0 else C_TRUE
+        c_m.append(ps.C)
         pools = []
         for _ in range(2):
             f, _, _ = ps.subpool(rng, G[i], fathers, K_i[i], N_SEEDS, s_i[i])
             pools.append(ps.reads(rng, f, DEPTH))
         fams.append(pools)
+    ps.C = C_TRUE
     if SAVE:
         import json
         os.makedirs(SAVE, exist_ok=True)
@@ -198,9 +204,10 @@ def replicate(args):
             tot=np.minimum([[t for _, t in fam] for fam in fams], 255).astype(np.uint8),
             mother_deme=deme_of[mothers], deme_sizes=np.asarray(sizes),
             mother_G=G[mothers].astype(np.int8), mother_s=s_i[mothers], mother_K=K_i[mothers],
+            mother_c=np.array(c_m),
             bal=ps.BAL if ps.BAL is not None else np.array([]),
             truth=json.dumps(truth), settings=json.dumps(dict(
-                seeds=N_SEEDS, reads=ps.KCOV * DEPTH, c_true=C_TRUE, c_fit=C_FIT,
+                seeds=N_SEEDS, reads=ps.KCOV * DEPTH, c_true=C_TRUE, c_sd=C_SD, c_fit=C_FIT,
                 imbal=ps.BAL is not None, overdisp=_od, mig=MIG, f_deme=f_deme)))
     if not FIT:
         return []
