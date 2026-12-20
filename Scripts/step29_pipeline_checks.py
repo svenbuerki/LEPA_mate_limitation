@@ -174,7 +174,7 @@ def main() -> None:
     # nothing renders broken on GitHub (local-only figures must not be linked)
     all_tracked = set(subprocess.run(["git", "ls-files"], capture_output=True,
                                      text=True).stdout.splitlines())
-    broken = []
+    broken, sibling = [], []
     for md in [p for p in all_tracked if p.endswith(".md")]:
         base = Path(md).parent
         for m in re.finditer(r"\]\(([^)#\s]+)\)", Path(md).read_text(encoding="utf-8")):
@@ -182,7 +182,14 @@ def main() -> None:
             if link.startswith(("http", "mailto:")):
                 continue
             q = str(Path(base, link)).replace("\\", "/")
-            q = str(Path(q).resolve().relative_to(Path.cwd().resolve())) if Path(q).exists() else q
+            if Path(q).exists():
+                r = Path(q).resolve()
+                if not r.is_relative_to(Path.cwd().resolve()):
+                    # companion project (e.g. ../LEPA_bet-hedging): local folder,
+                    # not on GitHub; allowed if it exists, listed as a warning
+                    sibling.append(f"{md} → {link}")
+                    continue
+                q = str(r.relative_to(Path.cwd().resolve()))
             if q not in all_tracked and not any(x.startswith(q.rstrip("/") + "/") for x in all_tracked):
                 broken.append(f"{md} → {link}")
     live = [b for b in broken if not b.startswith("archive/")]
@@ -190,6 +197,8 @@ def main() -> None:
     check("docs: every link points to a file in the repository", not live, "; ".join(live))
     check("docs: archived documents (not maintained) — dead links", not old,
           f"{len(old)} dead links in archive/", warn=True)
+    check("docs: links to companion projects (local only, broken on GitHub)", not sibling,
+          f"{len(sibling)} links to sibling folders, e.g. ../LEPA_bet-hedging", warn=True)
 
     n_fail = sum(r[0] == "FAIL" for r in results)
     for status, name, detail in results:

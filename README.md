@@ -40,6 +40,8 @@ Three repositories together carry the LEPA SRK conservation-genomics pipeline. E
 
 The three repositories are intentionally **cross-linked by README reference only** — no git submodules, no DOI coupling. Each repository tracks its own publication timeline.
 
+**Companion project: LEPA_bet-hedging** (local folder `../LEPA_bet-hedging`, not yet on GitHub). It tests whether the erosion of seed-dormancy bet-hedging is a plastic maternal effect, the result of genetic drift, or the result of selection imposed by invasive annuals ([`Rationale.md`](../LEPA_bet-hedging/Rationale.md)). It uses this repository's populations, demes and Bottleneck Lineages as analysis units and their sizes and SRK diversity as the drift predictors. The D1 germinations (`Sampling_design.md` § 6) give its first mother-level dormancy data, and the seed-pool versus seedling comparison (`Status_genomics.md` § 7.2, step 3) tests whether germination is selective with respect to the father. Its long-term theory links inflorescence architecture, seed dormancy and mating ([`Theory_inflorescence_bet-hedging.md`](../LEPA_bet-hedging/Theory_inflorescence_bet-hedging.md)). Its raceme counts from the mother-plant photos meet the seed pools' fathers per mother in a shared test: whether mothers with more racemes are sired by more fathers, more so in intact than in mate-limited populations (`Status_genomics.md` § 7.5).
+
 ---
 
 ## What's in here

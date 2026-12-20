@@ -1830,16 +1830,21 @@ worked:
 with backups; script: `Scripts/genomics/select_pilot_d1.py`, fixed
 random seed):
 
-| Model | Season | Deme (fertile plants) | Germplasm IDs (seedlings, of 25) |
-|---|---|---|---|
-| Intact (P34) | 2025 | largest (158) | **300** (22), **298** (19) |
-| | | 2nd (81) | **367** (23) |
-| | | 3rd (42) | **280** (18) |
-| | 2026 | largest (270) | **1706** (23), **1681** (21) |
-| | | 2nd (188) | **1576** (16) |
-| | | 3rd (114) | **1496** (23) |
-| Mate-limited (P36) | 2025 | 2 demes (6, 4) | **387** (17), **393** (16), **392** (8), **389** (12) |
-| | 2026 | 2 demes (12, 4) | **1315** (5), **1310** (1), **1314** (0) |
+| Model | Season | Deme (fertile plants) | Germplasm IDs (seedlings, of 25) | Raceme tips (photos) |
+|---|---|---|---|---|
+| Intact (P34) | 2025 | largest (158) | **300** (22), **298** (19) | ≥ 4, 3 |
+| | | 2nd (81) | **367** (23) | large |
+| | | 3rd (42) | **280** (18) | ≥ 25 |
+| | 2026 | largest (270) | **1706** (23), **1681** (21) | ≥ 40, 14 |
+| | | 2nd (188) | **1576** (16) | ≥ 25 |
+| | | 3rd (114) | **1496** (23) | ≥ 40 |
+| Mate-limited (P36) | 2025 | 2 demes (6, 4) | **387** (17), **393** (16), **392** (8), **389** (12) | large, 6, large, 10 |
+| | 2026 | 2 demes (12, 4) | **1315** (5), **1310** (1), **1314** (0) | large, ≥ 20, 14 |
+
+Raceme tips come from the photo scoring of the companion bet-hedging
+project (§ 7.5); "≥" marks a dense mound, where the count is a lower
+bound, and "large" a large plant, which was not scored. They play no
+part in the choice of mothers.
 
 How they were picked:
 - **Only D1 mothers:** every mother has a seedling family from the
@@ -1930,7 +1935,13 @@ coat's share of the DNA varies.
   each mother's values to about ± 0.1 – 0.15). Seedlings are the seeds
   that germinated: if selfed or inbred seeds germinate less, seedlings
   look more outcrossed than the pools, and the difference is itself a
-  result. Seedling DNA comes from the D1 SRK extractions where enough
+  result. The same comparison tests whether germination is selective
+  with respect to the father: if the seedlings' fathers differ from
+  the pools' fathers, the embryo's own genotype affects seed dormancy.
+  That is one of the tests of the companion bet-hedging project
+  ([`../LEPA_bet-hedging/Rationale.md`](../LEPA_bet-hedging/Rationale.md),
+  § 4–5), so the non-germinated seeds of these families should be
+  kept. Seedling DNA comes from the D1 SRK extractions where enough
   is left, otherwise from a new leaf extraction, so **the seedlings of
   the 15 step-1 mothers should be kept (or a leaf sampled)** until
   step 3.
@@ -1968,7 +1979,12 @@ coat's share of the DNA varies.
 the same deme rule as step 1 (2 in the largest deme, 1 in each of the
 next two), **at random within a deme** among the mothers with at least
 60 seeds (50 for the sub-pools, 10 kept in the envelope), with a fixed
-random seed and 2 backups per deme; small populations (P6) take every
+random seed and 2 backups per deme. Where a deme gives 2 mothers, one
+is drawn from the smaller and one from the larger half of its crown
+widths, so that the mothers span plant size (and so raceme number) for
+the racemes → fathers test (§ 7.5); plant size itself is not the
+status phenotype (seed set for size is), so this does not bias the
+status call; small populations (P6) take every
 mother with enough seed. The over-producing model's demes:
 
 | Population, season | Mothers per deme (fertile plants in the deme) |
@@ -2162,6 +2178,107 @@ The rest of the $20k buys more mothers:
 
 ---
 
+### 7.5 Link to LEPA_bet-hedging: racemes and fathers
+
+The companion project
+[LEPA_bet-hedging](../LEPA_bet-hedging/Theory_inflorescence_bet-hedging.md)
+(§ 4.1 of its theory notes) proposes that each raceme is a separate
+window of pollen receipt, so that a plant with more racemes is sired by
+more fathers. It sets this out as a chain of three links: plant size →
+number of racemes → cohorts of pollen donors through the season →
+fathers per mother. It has measured the first link: raceme tips scored
+from the mother-plant photos of about 1 950 small and medium mothers
+([`Raceme_rollout/REPORT_rollout.md`](../LEPA_bet-hedging/Raceme_rollout/REPORT_rollout.md)).
+The last link needs a count of fathers for each mother, which is what
+the seed pools give. What is shared, who maintains it and the rules
+for using it are in its
+[`SHARED_RESOURCES.md`](../LEPA_bet-hedging/SHARED_RESOURCES.md).
+
+**1. The seed pools give the response: fathers per mother.**
+Correlated paternity, the chance that two of a mother's seeds share a
+father (§ 6.3), is estimated for every pool mother; its inverse is her
+effective number of fathers. In the simulations, intact mothers come
+out at 0.10 – 0.21 (about 5 – 10 effective fathers) and mate-limited
+mothers at 0.32 – 0.62 (about 2 – 3; § 7.1). Each sub-pool is 25 seeds
+drawn from the whole seed lot, so it mixes all racemes: the pools give
+fathers per mother over the season, which is exactly the quantity of
+the last link. The test is effective fathers against raceme number, in
+interaction with the outcome of the breeding system (or deme size).
+The bet-hedging prediction: extra racemes add fathers in intact
+populations, but mostly the same fathers in mate-limited ones, where
+few compatible mates are left. The bet-hedging project has a first,
+indirect test with seed instead of fathers: across 1 058 countable
+mothers, the seed gained per extra raceme rises with the number of
+fertile plants in the mother's deme (log–log slope 0.65 in demes of
+1 – 44 plants, 0.87 in demes of 132 – 822; raceme × deme size
+p = 0.008). That fits racemes as mating windows filled only where
+compatible donors abound, but it cannot tell more fathers from more
+pollen; the pools can.
+
+**2. Raceme number helps read the status calls.** The photo scores
+show that raceme number predicts seed yield beyond crown width, and the
+status calls (§ 3) rest on seed set for crown size. A mother can set
+little seed for her size for two reasons, which the pools tell apart:
+- **few racemes for her size** (an architectural shortfall):
+  correlated paternity as in intact populations;
+- **few compatible mates** (mate limitation): high correlated paternity.
+
+Raceme number is therefore a covariate when a mother's genetic and
+seed-yield calls disagree, and the bet-hedging alternative (fewer
+mating windows per mother) becomes a hypothesis the pools can test
+alongside S-allele limitation. Its test case is EO70 (normal to many
+racemes but little seed), our mate-limited P42 in stage 2.
+
+**3. Seeds against seedlings is a shared test.** Step 3 (seedlings of
+the same families) is the comparison the bet-hedging project uses to
+ask whether germination is selective with respect to the father
+([`Rationale.md`](../LEPA_bet-hedging/Rationale.md) § 6). Its
+germination pilot shares 28 D1 mothers with this project, 6 of them
+among the 15 step-1 mothers (1706, 1496, 387, 392, 389, 1315). Both
+projects need the non-germinated seeds of these families kept. The
+pools' outcrossing also gives the selfing rate directly, which the
+bet-hedging notes ask to reconcile with the 12 – 18 % in the Species
+Status Assessment.
+
+**4. A later experiment: pools per raceme.** If seed is harvested per
+raceme (bet-hedging experiment 2, from 2027), sub-pools A and B can be
+two racemes of one mother instead of two random halves of her lot. The
+same model then gives correlated paternity between racemes, against
+within a raceme from two pools of the same raceme: a direct test of
+donor turnover among racemes. A raceme needs about 25 seeds (about 12
+two-seeded fruits) for the kit's 10 mg; smaller racemes need a
+low-input extraction.
+
+**Data now, for the 15 step-1 mothers** (§ 7.2 table, and the
+`raceme_tips` and `raceme_read` columns of
+[`tables/genomics_pilot_D1_mothers.tsv`](tables/genomics_pilot_D1_mothers.tsv),
+read from the rollout results, never used to choose mothers):
+- 5 counted (298, 1681, 393, 389, 1314: 3 – 14 tips);
+- 6 dense mounds, where the count is a lower bound (300, 280, 1706,
+  1576, 1496, 1310);
+- 4 large plants, not scored (367, 387, 392, 1315), since large plants
+  are dense mounds in photos. Crown width stands in for them; the raceme
+  counts in the field from 2027 (planned on the event form) remove the
+  gap for new mothers.
+
+**Caveats.**
+- **15 mothers test feasibility, not the relationship.** The slope of
+  fathers on racemes needs stage 2 (111 mothers in 14 populations, each
+  mother's correlated paternity to about ± 0.15) and the size spread of
+  its mothers within demes (§ 7.2).
+- **Two seeds per fruit.** Seeds of one fruit tend to share a father
+  ([Sampson, 1998](#ref-sampson1998)). In a small lot, such as 300 (about
+  100 seeds), two of 25 seeds can come from one fruit, which slightly
+  raises correlated paternity; the family model can allow for it.
+- **Raceme counts are lower bounds** in mounds and come from one photo
+  date.
+
+**Database.** If raceme counts are added to `Phenotyping`
+(`occurrenceRacemeCount`, `occurrenceRacemeCountCapped`,
+`occurrenceBranchingClass`; Sven's decision, entered by the SQL_DB
+project), the scripts here read them with the other mother data
+(read only) instead of from the bet-hedging results file.
+
 ## 8. What the pilot decides
 
 | Question | Decided by | If yes | If no |
@@ -2205,6 +2322,9 @@ amending with genetics (§ 8 of that document).
 
 <a id="ref-korneliussen2014"></a>
 - **Korneliussen, T. S., Albrechtsen, A. & Nielsen, R. (2014).** ANGSD: Analysis of Next Generation Sequencing Data. *BMC Bioinformatics* 15, 356. [doi:10.1186/s12859-014-0356-4](https://doi.org/10.1186/s12859-014-0356-4).
+
+<a id="ref-sampson1998"></a>
+- **Sampson, J. F. (1998).** Multiple paternity in *Eucalyptus rameliana* (Myrtaceae). *Heredity* 81, 349–355. [doi:10.1046/j.1365-2540.1998.00404.x](https://doi.org/10.1046/j.1365-2540.1998.00404.x).
 
 <a id="ref-smouse2001"></a>
 - **Smouse, P. E., Dyer, R. J., Westfall, R. D. & Sork, V. L. (2001).** Two-generation analysis of pollen flow across a landscape. I. Male gamete heterogeneity among females. *Evolution* 55(2), 260–271. [doi:10.1554/0014-3820(2001)055\[0260:TGAOPF\]2.0.CO;2](https://doi.org/10.1554/0014-3820%282001%29055%5B0260:TGAOPF%5D2.0.CO;2).
