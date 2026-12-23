@@ -6,10 +6,10 @@ Inputs
   tables/step30_D_model_design_lab_sheet.tsv   the 91 D1 mothers (frozen, read only)
   tables/Pilot Study - Sheet1.csv              germination, first cohort (of 25 seeds)
   LEPA DB (read only, via load_mothers)        current seed counts per lot
-  ../LEPA_bet-hedging/Raceme_rollout/results/6_plants.csv
-                                               raceme tips per mother (photo scores of
-                                               small and medium plants; read only,
-                                               annotation, not used to choose mothers)
+  LEPA DB vOccurrenceTraits (read only)        raceme tips per mother (first AI read of the
+                                               photo scoring, protocols 1-2; small and
+                                               medium plants; annotation only, not used
+                                               to choose mothers)
 
 Rules
   seeds left   = DB seed count - 25 taken for D1 germination; a pool mother needs
@@ -21,6 +21,11 @@ Rules
                mothers from outside D1 are added
   within deme  the mothers with the most germinated seedlings (a full family for
                validation); ties broken at random (fixed seed); next 2 = backups
+  excluded     lots found to hold empty seeds (no embryo, so a pool would carry only
+               the mother's coat DNA; likely inbreeding depression): EXCLUDE below.
+               An excluded mother is replaced in the same deme and season by a
+               mother outside D1 with at least NEED + KEEP seeds, drawn at random
+               (fixed seed); such a mother has no seedling family (Sven, 2026-12-23)
   phase        this list is for seed-pool DNA extraction only; seedlings of the
                same germplasm IDs (same families) are chosen in phase 2, with the
                second germination round; germination counts are kept for that
@@ -28,9 +33,10 @@ Rules
 Output
   tables/genomics_pilot_D1_mothers.tsv  (germplasm IDs, deme, seeds, germination, racemes;
                                          no coordinates)
-  raceme_read: countable = tips counted; mound = dense mound, tips a lower bound;
+  raceme_read: countable = tips counted; mound = branching class 3, tips a lower bound;
   not scored = not in the rollout (large plants, which are mounds in photos)
 """
+import sqlite3
 import sys
 from pathlib import Path
 
@@ -39,6 +45,7 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "Scripts"))
+from project_paths import LEPA_DB  # noqa: E402
 from step28_model_population_design import load_mothers  # noqa: E402
 from srk_units import load_event_units  # noqa: E402
 
@@ -46,6 +53,9 @@ NEED = 50            # seeds per pool mother (2 x 25)
 TAKEN = 25           # seeds already taken for D1 germination
 SLOTS = (2, 1, 1)    # mothers in the 1st, 2nd and 3rd largest deme, per season
 SEED = 2026
+KEEP = 10            # seeds left in the envelope of a replacement mother
+EXCLUDE = {1314: "empty seeds (Sven, 2026-12-23): reproductive failure, likely inbreeding "
+                 "depression; 0 of 25 germinated, which was viability, not dormancy"}
 
 lab = pd.read_csv(ROOT / "tables/step30_D_model_design_lab_sheet.tsv", sep="\t")
 germ = pd.read_csv(ROOT / "tables/Pilot Study - Sheet1.csv").dropna(subset=["germplasm"])
@@ -60,7 +70,7 @@ db = allm[["occurrenceID", "seeds", "deme_N_fertile"]]
 t = lab.merge(germ, on="germplasmID", how="left").merge(db, on="occurrenceID", how="left")
 assert len(t) == 91 and t.germinated_cohort_1.notna().all() and t.seeds.notna().all()
 t["seeds_left"] = (t.seeds - TAKEN).round().astype(int)
-t["eligible"] = t.seeds_left >= NEED
+t["eligible"] = (t.seeds_left >= NEED) & ~t.germplasmID.isin(EXCLUDE)
 rng = np.random.default_rng(SEED)
 t["tiebreak"] = rng.random(len(t))
 t["role_pilot"] = ""
@@ -85,15 +95,34 @@ for pop, P in t.groupby("population"):
             t.loc[chosen, "role_pilot"] = "extract"
             t.loc[backup, "role_pilot"] = "backup"
 
-RACEMES = ROOT.parent / "LEPA_bet-hedging/Raceme_rollout/results/6_plants.csv"
-if RACEMES.exists():
-    r = pd.read_csv(RACEMES)[["occurrenceID", "tips", "mound"]]
-    t = t.merge(r, on="occurrenceID", how="left")
-    t["raceme_tips"] = t.tips.astype("Int64")
-    t["raceme_read"] = np.select([t.tips.isna(), t.mound.fillna(False).astype(bool)],
-                                 ["not scored", "mound"], "countable")
-else:
-    t["raceme_tips"], t["raceme_read"] = pd.NA, "not available"
+# excluded mothers and their replacements (same deme and season, outside D1)
+t["in_D1"] = True
+t["note"] = ""
+for g, why in EXCLUDE.items():
+    row = t[t.germplasmID == g].iloc[0]
+    t.loc[t.germplasmID == g, ["role_pilot", "note"]] = ["excluded", why]
+    pop = int(str(row.population).lstrip("P"))
+    cand = allm[(allm.populationID == pop) & (allm.year == row.year) & (allm.demeID == row.demeID)
+                & ~allm.occurrenceID.isin(lab.occurrenceID) & (allm.seeds >= NEED + KEEP)]
+    if cand.empty:
+        print(f"no replacement for {g} in its deme")
+        continue
+    c = cand.sample(1, random_state=SEED).iloc[0]
+    t = pd.concat([t, pd.DataFrame([dict(
+        population=row.population, year=row.year, demeID=row.demeID,
+        deme_N_fertile=c.deme_N_fertile, germplasmID=int(c.germplasmID),
+        occurrenceID=int(c.occurrenceID), role_pilot="extract", germinated_cohort_1=pd.NA,
+        percival="", seeds_left=int(round(c.seeds)), in_D1=False,
+        note=f"replaces {g} (same deme); not in D1, so no seedling family")])],
+        ignore_index=True)
+
+con = sqlite3.connect(f"file:{LEPA_DB}?mode=ro", uri=True)
+r = pd.read_sql("SELECT occurrenceID, nRacemeTips AS tips, branchingClass AS branching "
+                "FROM vOccurrenceTraits", con)
+con.close()
+t = t.merge(r, on="occurrenceID", how="left")
+t["raceme_tips"] = t.tips.astype("Int64")
+t["raceme_read"] = np.select([t.tips.isna(), t.branching == 3], ["not scored", "mound"], "countable")
 
 t["envelope_after"] = np.where(t.role_pilot == "extract",
                                t.seeds_left - NEED, t.seeds_left)
@@ -102,7 +131,7 @@ out = (t[t.role_pilot != ""]
                     ascending=[True, True, False, False, False])
        [["population", "year", "demeID", "deme_N_fertile", "germplasmID", "occurrenceID",
          "role_pilot", "germinated_cohort_1", "percival", "seeds_left", "envelope_after",
-         "raceme_tips", "raceme_read"]])
+         "raceme_tips", "raceme_read", "in_D1", "note"]])
 out.to_csv(ROOT / "tables/genomics_pilot_D1_mothers.tsv", sep="\t", index=False)
 print(out.to_string(index=False))
 print("\nD1 mothers with >= %d seeds left: %d of %d" % (NEED, t.eligible.sum(), len(t)))

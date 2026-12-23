@@ -351,11 +351,8 @@ diversity can be measured this way.
 
 **Figure 4.** Can each population's SRK diversity be measured with the mothers already collected? One row per population, grouped by Bottleneck Lineage; open circle = 2025, filled = 2026; red = not yet. **A** — expected share of the population's SRK alleles its collected mothers' seedlings would recover (dotted line = 90 %). **B** — share of fertile plants in demes with no collected mother. **C** — mothers collected (circle), mothers needed (|) and mothers with cleaned seed so far (×). Data: [`step30_A_sampling_adequacy_2025.tsv`](tables/step30_A_sampling_adequacy_2025.tsv), [`_2026`](tables/step30_A_sampling_adequacy_2026.tsv).
 
-**Link to the bet-hedging project.** The D1 germinations are also the
-first mother-level measure of seed dormancy, used by the companion
-project on bet-hedging
-([`../LEPA_bet-hedging/Rationale.md`](../LEPA_bet-hedging/Rationale.md)),
-whose pilot selects the D1 mothers first. To serve both projects:
+**Germination records.** So that the D1 germinations can be read
+mother by mother:
 - score germination daily (or at fixed intervals) for each mother, not
   only the final count, and record each plate in `GerminationPlates` /
   `Germinations` of the LEPA database;
@@ -363,11 +360,16 @@ whose pilot selects the D1 mothers first. To serve both projects:
   over the same runs (in `tables/Pilot Study - Sheet1.csv`, P36 ran
   mostly in "cold" and P34 in "p4"/"p5", so incubator and population
   are confounded);
-- keep the seeds that do not germinate, so they can be genotyped or
-  germinated after GA treatment. Comparing them with the seedlings
-  tests whether germination is selective with respect to the father,
-  which would bias SRK diversity and correlated paternity estimated
-  from seedlings.
+- keep the seeds that do not germinate, and test their viability (cut
+  test or tetrazolium): a seed that did not germinate may be dormant,
+  dead or empty, and only a dormant one says anything about dormancy.
+  Lot 1314 (P36, 2026; 0 of 25 germinated) has empty seeds, a
+  reproductive failure that points to inbreeding depression;
+- the viable non-germinated seeds can then be genotyped or germinated
+  after GA treatment. Comparing them with the seedlings tests whether
+  germination is selective with respect to the father, which would
+  bias SRK diversity and correlated paternity estimated from
+  seedlings.
 
 **Next: sampling for pollen compatibility.** The D1 genotypes will also
 let us check the project's predictions of pollen compatibility — how

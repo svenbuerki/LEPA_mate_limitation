@@ -1820,12 +1820,12 @@ worked:
 
 | Step | What | Mothers | Extractions / libraries | Answers |
 |---|---|:-:|:-:|---|
-| **1. DNA yield (now)** | 2 × 25 whole seeds from each of 15 D1 mothers, extracted separately (sub-pools A and B); each sub-pool weighed; yield, purity and fragment size measured on each | 15 | 30 extractions | does 25 whole seeds give enough clean DNA, every time? |
+| **1. DNA yield (now)** | each lot first checked for empty seeds; 2 × 25 filled whole seeds from each of 15 mothers (14 D1 + 1 replacement), extracted separately (sub-pools A and B); each sub-pool weighed; yield, purity and fragment size measured on each | 15 | 30 extractions | does 25 whole seeds give enough clean DNA, every time? |
 | 2. Seed-pool libraries | the 30 extracts of step 1, sequenced | 15 | 30 libraries | intact against mate-limited, from the pools alone |
 | 3. Seedlings | single seedlings of the same families (same germplasm IDs), after the second germination round | 4 (2 per model) | up to 48 libraries | the pools checked against known offspring |
 | 4. Over-producing model | P37: 8 mothers, 2 × 25 whole seeds, plus seedlings of 2 (new germination) | 8 | 40 libraries | the selfing call tested |
 
-**Step 1: the 15 D1 mothers for DNA extraction**
+**Step 1: the 15 mothers for DNA extraction**
 (list: [`tables/genomics_pilot_D1_mothers.tsv`](tables/genomics_pilot_D1_mothers.tsv),
 with backups; script: `Scripts/genomics/select_pilot_d1.py`, fixed
 random seed):
@@ -1839,10 +1839,10 @@ random seed):
 | | | 2nd (188) | **1576** (16) | ≥ 25 |
 | | | 3rd (114) | **1496** (23) | ≥ 40 |
 | Mate-limited (P36) | 2025 | 2 demes (6, 4) | **387** (17), **393** (16), **392** (8), **389** (12) | large, 6, large, 10 |
-| | 2026 | 2 demes (12, 4) | **1315** (5), **1310** (1), **1314** (0) | large, ≥ 20, 14 |
+| | 2026 | 2 demes (12, 4) | **1315** (5), **1310** (1), **1313** (not in D1; replaces 1314, empty seeds) | large, ≥ 20, 12 |
 
-Raceme tips come from the photo scoring of the companion bet-hedging
-project (§ 7.5); "≥" marks a dense mound, where the count is a lower
+Raceme tips come from the photo scoring of the companion inflorescence
+project, now in the LEPA database (§ 7.5); "≥" marks a dense mound, where the count is a lower
 bound, and "large" a large plant, which was not scored. They play no
 part in the choice of mothers.
 
@@ -1859,19 +1859,40 @@ How they were picked:
   separates differences within and between demes (θ, § 6.3). Each
   season is drawn on its own, since demes are redrawn every season.
 - **Every mother of the small population:** the mate-limited model has
-  7 D1 mothers (4 in 2025, 3 in 2026), and all 7 have enough seed; it
-  stays at 7 rather than adding a mother from outside D1.
+  7 D1 mothers (4 in 2025, 3 in 2026), and all 7 have enough seed.
+  One of them, **1314, is replaced**: its seeds are empty (Sven,
+  2026-12-23), a reproductive failure that points to inbreeding
+  depression, so a pool would hold almost only the mother's coat DNA.
+  Its 0 of 25 germinated measured viability, not dormancy. The
+  replacement is **1313**, the only other mother of the same deme
+  (4 fertile plants) with enough seed (about 147). It is not a D1
+  mother, so it has no seedling family; the D1 lab sheet is unchanged.
 - **Within a deme, the best families:** the mothers with the most
   seedlings in the first germination cohort (16 – 23 of 25 in the
   intact model, against 10 on average), ties broken at random, so that
   step 3 has full families to choose from; the next 2 in each deme are
   backups (in the list). Mothers are **never chosen by seed number**:
   seed set for size is what the status prediction rests on.
-- **Poorly germinating families kept:** the 2026 mothers of the
-  mate-limited model germinated poorly (0 – 5 of 25). They stay in,
-  because the seed pools need no germination: their seeds are read
-  whole, where seedlings would show only the few that germinated. This
-  is one of the advantages of the approach that the pilot should show.
+- **Poorly germinating families kept, once their seeds are known to be
+  filled:** the other 2026 mothers of the mate-limited model germinated
+  poorly too (1310: 1 of 25; 1315: 5 of 25). They stay in, because the
+  seed pools need no germination: their seeds are read whole, where
+  seedlings would show only the few that germinated. This is one of the
+  advantages of the approach that the pilot should show. But low
+  germination can be dormancy or dead seed, and 1314 shows that in this
+  population it can be empty seed; the two are told apart before
+  extraction (next point).
+- **Empty and dead seeds checked before extraction** (all 15 lots):
+  an empty seed has no embryo, so it adds only the mother's coat DNA
+  to a pool. It raises the mother's share, dilutes the fathers, and
+  could pass for selfing or few fathers. So, for each lot:
+  - **seed fill:** a cut test on about 10 seeds (or an X-ray of the
+    lot, which spares the seeds) gives the share of filled seeds;
+  - **only filled seeds are pooled:** empty or shriveled seeds are
+    sorted out by eye and weight before the 2 × 25 are counted;
+  - **the share of empty seeds is recorded per mother:** it is itself
+    a result (seed abortion, a sign of inbreeding depression, expected
+    where few compatible mates are left).
 - **To count by hand before extracting:** lot 393 (about 53 seeds left,
   so about 3 would stay in the envelope; if short, it gives one
   sub-pool) and lot 300 (about 102). DB seed counts are estimated from
@@ -1883,7 +1904,9 @@ Step 1 also gives, at no extra cost:
 - **yield against seed mass:** each sub-pool is weighed, so the kit's
   10 mg lower limit is tested on whatever seed weights the lots have;
 - **differences between mothers, seasons and models**, in yield and
-  purity.
+  purity;
+- **seed fill per mother** (share of empty seeds), against the
+  outcome of the breeding system.
 
 Optionally, 25 peeled seed coats from 1 mother per model (2 extractions)
 repeat the seed-coat test (§ 5.3) on other mothers, to see how much the
@@ -1935,12 +1958,18 @@ coat's share of the DNA varies.
   each mother's values to about ± 0.1 – 0.15). Seedlings are the seeds
   that germinated: if selfed or inbred seeds germinate less, seedlings
   look more outcrossed than the pools, and the difference is itself a
-  result. The same comparison tests whether germination is selective
+  result. Non-germinated seeds are of two kinds, dormant and dead or
+  empty, and only the first says anything about dormancy: a viability
+  test (cut test or tetrazolium) on the non-germinated seeds of each
+  family separates them, so that seed failure (e.g. inbreeding
+  depression, as in lot 1314) is not read as dormancy. The same
+  comparison tests whether germination is selective
   with respect to the father: if the seedlings' fathers differ from
-  the pools' fathers, the embryo's own genotype affects seed dormancy.
-  That is one of the tests of the companion bet-hedging project
-  ([`../LEPA_bet-hedging/Rationale.md`](../LEPA_bet-hedging/Rationale.md),
-  § 4–5), so the non-germinated seeds of these families should be
+  the pools' fathers, the embryo's own genotype affects germination,
+  which would bias SRK diversity and correlated paternity estimated
+  from seedlings; the result also bears on the companion bet-hedging
+  project ([`../LEPA_bet-hedging/Rationale.md`](../LEPA_bet-hedging/Rationale.md),
+  § 5). So the non-germinated seeds of these families should be
   kept. Seedling DNA comes from the D1 SRK extractions where enough
   is left, otherwise from a new leaf extraction, so **the seedlings of
   the 15 step-1 mothers should be kept (or a leaf sampled)** until
@@ -1963,7 +1992,8 @@ coat's share of the DNA varies.
   for seedlings.
 - **Cost:** step 1 about $250 (30 extractions); steps 2 – 4 about
   $7.1k with commercial library prep, about $4.2k in-house (§ 7.4).
-- **Go from step 1 to step 2 if:** every 25-seed extraction gives
+- **Go from step 1 to step 2 if:** every 25-seed extraction (filled
+  seeds only) gives
   ≥ 100 ng of clean DNA (A260/230 ≥ 1.8, high-molecular-weight
   fragments), and A and B of one mother are within about ± 30 % of each
   other. If only light sub-pools (below about 10 mg) fall short, they
@@ -2178,17 +2208,22 @@ The rest of the $20k buys more mothers:
 
 ---
 
-### 7.5 Link to LEPA_bet-hedging: racemes and fathers
+### 7.5 Link to the inflorescence and bet-hedging projects: racemes and fathers
 
 The companion project
-[LEPA_bet-hedging](../LEPA_bet-hedging/Theory_inflorescence_bet-hedging.md)
-(§ 4.1 of its theory notes) proposes that each raceme is a separate
-window of pollen receipt, so that a plant with more racemes is sired by
-more fathers. It sets this out as a chain of three links: plant size →
-number of racemes → cohorts of pollen donors through the season →
-fathers per mother. It has measured the first link: raceme tips scored
+[LEPA_inflorescence_theory](../LEPA_inflorescence_theory/Theory_inflorescence_bet-hedging.md)
+(§ 4.1 of its theory notes; split from LEPA_bet-hedging on 2026-12-22)
+proposes that each raceme is a unit of
+pollen receipt, so that a plant with more racemes is sired by more
+fathers. LEPA racemes are initiated together and flower at the same
+time, each opening its flowers from base to tip (field and greenhouse
+observations, theory notes § 1.1); so more racemes do not lengthen the
+mating period but put more flowers on display at once, drawing more
+visits and more pollen loads. The chain: plant size → number of racemes
+→ flowers on display and pollen loads → fathers per mother. It has
+measured the first link: raceme tips scored
 from the mother-plant photos of about 1 950 small and medium mothers
-([`Raceme_rollout/REPORT_rollout.md`](../LEPA_bet-hedging/Raceme_rollout/REPORT_rollout.md)).
+([`Raceme_rollout/REPORT_rollout.md`](../LEPA_inflorescence_theory/Raceme_rollout/REPORT_rollout.md)).
 The last link needs a count of fathers for each mother, which is what
 the seed pools give. What is shared, who maintains it and the rules
 for using it are in its
@@ -2204,15 +2239,16 @@ drawn from the whole seed lot, so it mixes all racemes: the pools give
 fathers per mother over the season, which is exactly the quantity of
 the last link. The test is effective fathers against raceme number, in
 interaction with the outcome of the breeding system (or deme size).
-The bet-hedging prediction: extra racemes add fathers in intact
+The prediction: extra racemes add fathers in intact
 populations, but mostly the same fathers in mate-limited ones, where
-few compatible mates are left. The bet-hedging project has a first,
+few compatible mates are left. The inflorescence project has a first,
 indirect test with seed instead of fathers: across 1 058 countable
 mothers, the seed gained per extra raceme rises with the number of
 fertile plants in the mother's deme (log–log slope 0.65 in demes of
 1 – 44 plants, 0.87 in demes of 132 – 822; raceme × deme size
-p = 0.008). That fits racemes as mating windows filled only where
-compatible donors abound, but it cannot tell more fathers from more
+p = 0.008). That fits racemes as mating units filled only where
+compatible donors abound (through display and pollen loads, not a
+longer flowering period), but it cannot tell more fathers from more
 pollen; the pools can.
 
 **2. Raceme number helps read the status calls.** The photo scores
@@ -2224,36 +2260,40 @@ little seed for her size for two reasons, which the pools tell apart:
 - **few compatible mates** (mate limitation): high correlated paternity.
 
 Raceme number is therefore a covariate when a mother's genetic and
-seed-yield calls disagree, and the bet-hedging alternative (fewer
-mating windows per mother) becomes a hypothesis the pools can test
+seed-yield calls disagree, and the inflorescence project's alternative (fewer
+mating units per mother) becomes a hypothesis the pools can test
 alongside S-allele limitation. Its test case is EO70 (normal to many
 racemes but little seed), our mate-limited P42 in stage 2.
 
-**3. Seeds against seedlings is a shared test.** Step 3 (seedlings of
-the same families) is the comparison the bet-hedging project uses to
-ask whether germination is selective with respect to the father
-([`Rationale.md`](../LEPA_bet-hedging/Rationale.md) § 6). Its
-germination pilot shares 28 D1 mothers with this project, 6 of them
-among the 15 step-1 mothers (1706, 1496, 387, 392, 389, 1315). Both
-projects need the non-germinated seeds of these families kept. The
+**3. Seeds against seedlings.** Step 3 (seedlings of the same
+families) asks whether germination is selective with respect to the
+father, a result that also bears on the bet-hedging project
+([`Rationale.md`](../LEPA_bet-hedging/Rationale.md) § 5); the D1 data
+themselves stay in this project. The non-germinated seeds of these
+families are kept and tested for viability (§ 7.2). The
 pools' outcrossing also gives the selfing rate directly, which the
-bet-hedging notes ask to reconcile with the 12 – 18 % in the Species
+inflorescence theory notes ask to reconcile with the 12 – 18 % in the Species
 Status Assessment.
 
-**4. A later experiment: pools per raceme.** If seed is harvested per
-raceme (bet-hedging experiment 2, from 2027), sub-pools A and B can be
-two racemes of one mother instead of two random halves of her lot. The
-same model then gives correlated paternity between racemes, against
-within a raceme from two pools of the same raceme: a direct test of
-donor turnover among racemes. A raceme needs about 25 seeds (about 12
-two-seeded fruits) for the kit's 10 mg; smaller racemes need a
+**4. A later experiment: pools per raceme portion.** If seed is
+harvested by raceme portion (inflorescence project, experiment 2, from 2027),
+sub-pools A and B can replace two random halves of a mother's lot:
+- **base against tip of one raceme:** flowers open from base to tip,
+  so this is the time contrast, a test of donor turnover during
+  flowering;
+- **the same position on two racemes:** racemes flower together, so
+  this tests whether parallel racemes draw on different pollen loads.
+
+The same model gives correlated paternity for each pair. A portion
+needs about 25 seeds (about 12 two-seeded fruits) for the kit's 10 mg,
+so a raceme split in two needs about 25 fruits; smaller racemes need a
 low-input extraction.
 
 **Data now, for the 15 step-1 mothers** (§ 7.2 table, and the
 `raceme_tips` and `raceme_read` columns of
 [`tables/genomics_pilot_D1_mothers.tsv`](tables/genomics_pilot_D1_mothers.tsv),
-read from the rollout results, never used to choose mothers):
-- 5 counted (298, 1681, 393, 389, 1314: 3 – 14 tips);
+read from the database, never used to choose mothers):
+- 5 counted (298, 1681, 393, 389, 1313: 3 – 14 tips);
 - 6 dense mounds, where the count is a lower bound (300, 280, 1706,
   1576, 1496, 1310);
 - 4 large plants, not scored (367, 387, 392, 1315), since large plants
@@ -2273,18 +2313,19 @@ read from the rollout results, never used to choose mothers):
 - **Raceme counts are lower bounds** in mounds and come from one photo
   date.
 
-**Database.** If raceme counts are added to `Phenotyping`
-(`occurrenceRacemeCount`, `occurrenceRacemeCountCapped`,
-`occurrenceBranchingClass`; Sven's decision, entered by the SQL_DB
-project), the scripts here read them with the other mother data
-(read only) instead of from the bet-hedging results file.
+**Database.** The raceme scores are in the LEPA database
+(`InflorescencePhenotyping`, read through `vOccurrenceTraits`; protocols
+1 and 2), so the scripts here read them with the other mother data,
+read only: `Scripts/genomics/select_pilot_d1.py` for the pilot list and
+`Scripts/step34_d1_raceme_classes.py`, which classes the 91 D1 mothers
+into low, medium and high raceme number.
 
 ## 8. What the pilot decides
 
 | Question | Decided by | If yes | If no |
 |---|---|---|---|
 | **Does genetics confirm the predicted statuses?** (primary goal) | status from genetics vs phenotyping, population by population (§ 6.3) | statuses used with confidence for seed sources and EO ranks ([`Seed_bulking.md`](Seed_bulking.md)) | each disagreement examined: other causes of low seed set (resources, pollinators), or selfing missed by seed counts; status revised |
-| Do the 25-seed sub-pools give ≥ 100 ng of clean DNA every time? | stage 1, step 1: 30 extractions from 15 D1 mothers (§ 7.2); the kit needs 10 – 40 mg, about 25 seeds; 25 whole seeds gave 500 – 670 ng in the seed-coat test (§ 5.3) | 2 × 25 seeds per mother (fits 1 251 of 1 415 mothers; P10 is short) | smaller elution volume, more seeds where lots allow, or a low-input library protocol |
+| Do the 25-seed sub-pools give ≥ 100 ng of clean DNA every time? | stage 1, step 1: 30 extractions from 15 mothers, 14 of them D1 (§ 7.2); the kit needs 10 – 40 mg, about 25 seeds; 25 whole seeds gave 500 – 670 ng in the seed-coat test (§ 5.3) | 2 × 25 seeds per mother (fits 1 251 of 1 415 mothers; P10 is short) | smaller elution volume, more seeds where lots allow, or a low-input library protocol |
 | Do seed pools recover the mother? | agreement of sub-pools A and B; allele balance (§ 7.2) | seeds only, no mother tissue | more seeds per sub-pool |
 | Is 4× enough? | calibration (§ 7.3); duplicate rates | 4× in the full study | 6×, fewer mothers |
 | Do whole seeds work? (seed coat about a third of the DNA) | stage 1 (§ 7.2): pools against the seedlings of the same mothers (outcrossing, correlated paternity, the mother's genotype), the coat's share across mothers, and each model population called by its outcome | whole seeds in stage 2, the mother at about 67 % given to the model | embryos without seed coats (mother at 50 % by design), at the cost of peeling every seed |

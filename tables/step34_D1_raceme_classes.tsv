@@ -1,0 +1,92 @@
+population	year	demeID	germplasmID	occurrenceID	sizeClass	crown_cm	tips	branching	raceme_class	basis	cutoffs
+P34	2025	13	223	386	medium	13.0	25	3.0	high	count (mound)	low <= 8, medium <= 15, high > 15
+P34	2025	13	225	388	medium	10.0	25	3.0	high	count (mound)	low <= 8, medium <= 15, high > 15
+P34	2025	13	226	384	large	22.0			high	by size (large, not scored)	low <= 8, medium <= 15, high > 15
+P34	2025	10	274	277	large	19.0			high	by size (large, not scored)	low <= 8, medium <= 15, high > 15
+P34	2025	12	277	380	small	9.0	25	3.0	high	count (mound)	low <= 8, medium <= 15, high > 15
+P34	2025	12	278	381	medium	15.0	10	3.0	medium or more	lower bound (mound)	low <= 8, medium <= 15, high > 15
+P34	2025	12	279	382	medium	12.0	20	3.0	high	count (mound)	low <= 8, medium <= 15, high > 15
+P34	2025	12	280	383	medium	10.0	25	3.0	high	count (mound)	low <= 8, medium <= 15, high > 15
+P34	2025	8	288	376	small	6.0	6	2.0	low	count	low <= 8, medium <= 15, high > 15
+P34	2025	5	296	346	small	8.0	3	1.0	low	count	low <= 8, medium <= 15, high > 15
+P34	2025	5	297	347	small	4.0	5	3.0	low or more	lower bound (mound)	low <= 8, medium <= 15, high > 15
+P34	2025	5	298	348	medium	10.0	3	1.0	low	count	low <= 8, medium <= 15, high > 15
+P34	2025	5	299	349	small	7.0	4	2.0	low	count	low <= 8, medium <= 15, high > 15
+P34	2025	5	300	350	small	5.0	4	3.0	low or more	lower bound (mound)	low <= 8, medium <= 15, high > 15
+P34	2025	5	304	351	medium	10.0	12	3.0	medium or more	lower bound (mound)	low <= 8, medium <= 15, high > 15
+P34	2025	5	305	352	small	8.0	4	2.0	low	count	low <= 8, medium <= 15, high > 15
+P34	2025	5	306	353	small	9.0	6	2.0	low	count	low <= 8, medium <= 15, high > 15
+P34	2025	14	307	394	large	31.0			high	by size (large, not scored)	low <= 8, medium <= 15, high > 15
+P34	2025	14	309	396	large	22.0			high	by size (large, not scored)	low <= 8, medium <= 15, high > 15
+P34	2025	5	310	354	medium	18.0	12	3.0	medium or more	lower bound (mound)	low <= 8, medium <= 15, high > 15
+P34	2025	14	311	392	medium	15.0	10	2.0	medium	count	low <= 8, medium <= 15, high > 15
+P34	2025	8	313	371	medium	11.0	20	3.0	high	count (mound)	low <= 8, medium <= 15, high > 15
+P34	2025	14	320	390	medium	14.0	25	3.0	high	count (mound)	low <= 8, medium <= 15, high > 15
+P34	2025	3	337	302	small	4.5	12	3.0	medium or more	lower bound (mound)	low <= 8, medium <= 15, high > 15
+P34	2025	2	338	329	large	33.0			high	by size (large, not scored)	low <= 8, medium <= 15, high > 15
+P34	2025	3	340	299	large	24.0	40	3.0	high	count (> 40, capped)	low <= 8, medium <= 15, high > 15
+P34	2025	2	342	311	small	9.0	20	3.0	high	count (mound)	low <= 8, medium <= 15, high > 15
+P34	2025	3	344	303	medium	11.0	15	3.0	medium or more	lower bound (mound)	low <= 8, medium <= 15, high > 15
+P34	2025	3	347	294	small	9.0	6	3.0	low or more	lower bound (mound)	low <= 8, medium <= 15, high > 15
+P34	2025	4	353	332	medium	11.0	25	3.0	high	count (mound)	low <= 8, medium <= 15, high > 15
+P34	2025	4	356	335	small	7.5	25	3.0	high	count (mound)	low <= 8, medium <= 15, high > 15
+P34	2025	3	361	293	small	9.0	6	2.0	low	count	low <= 8, medium <= 15, high > 15
+P34	2025	2	367	326	large	21.0			high	by size (large, not scored)	low <= 8, medium <= 15, high > 15
+P34	2025	2	369	328	small	7.0	25	3.0	high	count (mound)	low <= 8, medium <= 15, high > 15
+P34	2025	3	371	307	small	7.0	8	2.0	low	count	low <= 8, medium <= 15, high > 15
+P34	2025	2	382	316	small	6.5	10	3.0	medium or more	lower bound (mound)	low <= 8, medium <= 15, high > 15
+P34	2025	2	383	317	large	21.0			high	by size (large, not scored)	low <= 8, medium <= 15, high > 15
+P34	2025	2	385	319	medium	15.0	20	3.0	high	count (mound)	low <= 8, medium <= 15, high > 15
+P34	2025	2	386	320	small	6.5	20	3.0	high	count (mound)	low <= 8, medium <= 15, high > 15
+P34	2026	2	1374	2499	medium	25.0	35	3.0	high	count (mound)	low <= 12, medium <= 27, high > 27
+P34	2026	2	1476	2488	medium	7.0	10	2.0	low	count	low <= 12, medium <= 27, high > 27
+P34	2026	2	1484	2501	large	26.0	40	3.0	high	count (> 40, capped)	low <= 12, medium <= 27, high > 27
+P34	2026	2	1487	2485	medium	13.0	12	2.0	low	count	low <= 12, medium <= 27, high > 27
+P34	2026	2	1496	2495	medium	14.0	40	3.0	high	count (> 40, capped)	low <= 12, medium <= 27, high > 27
+P34	2026	2	1498	2497	medium	12.0	12	3.0	low or more	lower bound (mound)	low <= 12, medium <= 27, high > 27
+P34	2026	2	1499	2500	large	33.0			high	by size (large, not scored)	low <= 12, medium <= 27, high > 27
+P34	2026	3	1500	2502	small	11.0	20	2.0	medium	count	low <= 12, medium <= 27, high > 27
+P34	2026	3	1501	2503	medium	14.0	22	2.0	medium	count	low <= 12, medium <= 27, high > 27
+P34	2026	3	1502	2504	small	5.0	3	1.0	low	count	low <= 12, medium <= 27, high > 27
+P34	2026	3	1503	2505	medium	14.0	25	3.0	medium or more	lower bound (mound)	low <= 12, medium <= 27, high > 27
+P34	2026	3	1504	2506	medium	8.0	6	2.0	low	count	low <= 12, medium <= 27, high > 27
+P34	2026	2	1505	2486	medium	12.0	14	2.0	medium	count	low <= 12, medium <= 27, high > 27
+P34	2026	2	1506	2487	small	7.5	10	2.0	low	count	low <= 12, medium <= 27, high > 27
+P34	2026	20	1512	2653	medium	16.0	40	3.0	high	count (> 40, capped)	low <= 12, medium <= 27, high > 27
+P34	2026	20	1513	2654	medium	15.0	30	3.0	high	count (mound)	low <= 12, medium <= 27, high > 27
+P34	2026	20	1514	2645	medium	12.0	22	2.0	medium	count	low <= 12, medium <= 27, high > 27
+P34	2026	20	1516	2647	medium	14.0	25	2.0	medium	count	low <= 12, medium <= 27, high > 27
+P34	2026	20	1517	2648	medium	9.0	8	2.0	low	count	low <= 12, medium <= 27, high > 27
+P34	2026	20	1518	2649	medium	15.0	25	3.0	medium or more	lower bound (mound)	low <= 12, medium <= 27, high > 27
+P34	2026	20	1563	2644	medium	12.0	16	2.0	medium	count	low <= 12, medium <= 27, high > 27
+P34	2026	20	1569	2640	medium	12.0	18	3.0	medium or more	lower bound (mound)	low <= 12, medium <= 27, high > 27
+P34	2026	20	1570	2641	small	7.0	9	2.0	low	count	low <= 12, medium <= 27, high > 27
+P34	2026	20	1571	2642	medium	13.0	16	2.0	medium	count	low <= 12, medium <= 27, high > 27
+P34	2026	20	1573	2634	medium	7.0	8	2.0	low	count	low <= 12, medium <= 27, high > 27
+P34	2026	20	1574	2635	small	8.0	9	2.0	low	count	low <= 12, medium <= 27, high > 27
+P34	2026	20	1575	2636	medium	17.0	28	2.0	high	count	low <= 12, medium <= 27, high > 27
+P34	2026	20	1576	2637	medium	12.0	25	3.0	medium or more	lower bound (mound)	low <= 12, medium <= 27, high > 27
+P34	2026	9	1661	2522	small	9.0	14	2.0	medium	count	low <= 12, medium <= 27, high > 27
+P34	2026	9	1664	2547	small	6.0	8	2.0	low	count	low <= 12, medium <= 27, high > 27
+P34	2026	9	1666	2556	medium	27.0	40	3.0	high	count (> 40, capped)	low <= 12, medium <= 27, high > 27
+P34	2026	9	1681	2541	small	13.0	14	2.0	medium	count	low <= 12, medium <= 27, high > 27
+P34	2026	9	1685	2537	medium	15.0	40	3.0	high	count (> 40, capped)	low <= 12, medium <= 27, high > 27
+P34	2026	9	1687	2536	medium	20.0	30	2.0	high	count	low <= 12, medium <= 27, high > 27
+P34	2026	9	1695	2575	large	25.0			high	by size (large, not scored)	low <= 12, medium <= 27, high > 27
+P34	2026	9	1696	2576	medium	21.0	30	2.0	high	count	low <= 12, medium <= 27, high > 27
+P34	2026	9	1698	2574	small	6.0	12	2.0	low	count	low <= 12, medium <= 27, high > 27
+P34	2026	9	1699	2559	large	37.0			high	by size (large, not scored)	low <= 12, medium <= 27, high > 27
+P34	2026	9	1704	2569	medium	11.5	12	2.0	low	count	low <= 12, medium <= 27, high > 27
+P34	2026	9	1706	2571	medium	29.0	40	3.0	high	count (> 40, capped)	low <= 12, medium <= 27, high > 27
+P34	2026	9	1709	2578	small	8.0	14	2.0	medium	count	low <= 12, medium <= 27, high > 27
+P34	2026	9	1718	2560	large	25.0			high	by size (large, not scored)	low <= 12, medium <= 27, high > 27
+P34	2026	9	1725	2558	large	29.0	40	3.0	high	count (> 40, capped)	low <= 12, medium <= 27, high > 27
+P34	2026	9	1726	2534	medium	16.0	35	3.0	high	count (mound)	low <= 12, medium <= 27, high > 27
+P34	2026	9	1737	2555	medium	19.0	35	3.0	high	count (mound)	low <= 12, medium <= 27, high > 27
+P36	2025	2	387	434	large	24.0			high	by size (large, not scored)	low <= 8, medium <= 15, high > 15
+P36	2025	1	389	430	medium	12.0	10	2.0	medium	count	low <= 8, medium <= 15, high > 15
+P36	2025	2	392	433	large	50.0			high	by size (large, not scored)	low <= 8, medium <= 15, high > 15
+P36	2025	2	393	435	small	9.0	6	2.0	low	count	low <= 8, medium <= 15, high > 15
+P36	2026	1	1310	2757	medium	10.0	20	3.0	medium or more	lower bound (mound)	low <= 12, medium <= 27, high > 27
+P36	2026	2	1314	2761	medium	10.0	14	2.0	medium	count	low <= 12, medium <= 27, high > 27
+P36	2026	1	1315	2754	large	30.0			high	by size (large, not scored)	low <= 12, medium <= 27, high > 27
