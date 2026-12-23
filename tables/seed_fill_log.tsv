@@ -1,0 +1,6 @@
+germplasmID	population	year	in_D1	germinated_of_25	filled_found	n_inspected	n_filled	n_empty	n_damaged	method	empty_share	observed_by	logged_date	observation
+392	P36	2025	yes	8	50							Sven	2026-12-23	majority of seeds empty, but 50 filled seeds found
+1315	P36	2026	yes	5	50							Sven	2026-12-23	majority of seeds empty, but 50 filled seeds found
+1310	P36	2026	yes	1	50						0.99	Sven	2026-12-23	50 filled seeds found; 99 % of the remaining seeds empty
+1314	P36	2026	yes	0	0						1.00	Sven	2026-12-23	all remaining seeds empty
+1313	P36	2026	no		5							Sven	2026-12-23	all but 5 seeds empty (only 5 filled)

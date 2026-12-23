@@ -452,7 +452,9 @@ height, and its seeds are cleaned, weighed and converted to a seed count
 more seed. Across all **1 875 plants measured in 2025 and 2026** (§ 5.1), seed
 count rises with crown size along one curve shared by all populations,
 so each plant has an expected seed set for its size
-([Figure 10](#fig-10)).
+([Figure 10](#fig-10)). Because seed counts come from weight, they
+include empty seeds (a seed coat without an embryo); how many seeds are
+filled is a separate check (§ 7.4.3).
 
 <a id="fig-9"></a>
 ![Figure 9](figures_seed_bulking/plant_size_examples.png)
@@ -679,7 +681,44 @@ enters seed bulking, more of its mothers will be genotyped — seed–mother
 genotyping would show whether its plants find compatible mates — and
 its 2027 seed set adds a third season.
 
-#### 7.4.3 Populations still to test
+#### 7.4.3 A check from the seeds themselves: filled and empty seeds
+
+Seed set for plant size counts every seed, filled or not, because seed
+counts come from lot weight. Counting **filled against empty seeds**
+in each seed lot adds a check that needs no genotyping, and it can tell
+whether a population has **shifted to self-compatibility and suffers
+inbreeding depression**:
+- a seed coat develops only after fertilization, so a full-size empty
+  seed records an embryo that started and died;
+- in a population that has become self-compatible but carries a heavy
+  genetic load, selfed embryos abort: its lots hold **many empty
+  seeds**, while its few filled seeds are outcrossed;
+- by seed set alone, such a population looks **mate-limited** (empty
+  seeds weigh, but fewer seeds are set); by seed fill, it shows
+  selfing that seed set misses. Where selfed seeds are filled, the
+  population looks **over-producing** instead.
+
+This is a fourth outcome of the breeding system, next to intact,
+mate-limited and over-producing: **self-compatible with inbreeding
+depression**. Selfing then does not rescue the seed output of a
+population short of mates.
+
+**Tested first in D1.** The approach is being tested on the D1 model
+populations, the intact P34 and the candidate mate-limited P36
+([`Sampling_design.md` § 7](Sampling_design.md#7-first-results-germination-and-seed-fill-logged-2026-12-23)).
+Most seeds of several P36 lots are empty, in both seasons but more so
+in 2026, from four slick spots in both of its demes; its 2026 lots
+germinated 0 – 5 of 25 seeds, which measured seed failure, not
+dormancy. The working hypothesis is that P36 is mate-limited and has
+partly shifted to self-compatibility, with selfed embryos aborting.
+The test under way counts filled and empty seeds in all 91 D1 lots and
+every P36 lot (P34 is the control: drought or heat would leave empty
+seeds there too), with hand pollinations and the seed-pool genomics of
+the same mothers ([`Status_genomics.md`](Status_genomics.md)) to follow.
+If it holds, a seed-fill count becomes part of every population's
+reproductive type.
+
+#### 7.4.4 Populations still to test
 
 Two of the three genotyped populations agree with their light (P42,
 P34) and the third (P13) does not, so every other light must be tested
@@ -690,15 +729,20 @@ too — sources first, because they carry the restoration:
   **P29**, **P35**, **P39** and **P43** — not yet genotyped; **P13** — more of its mothers
   (§ 7.4.2). Each source also needs the genetic filters: enough
   S-allele diversity, no self-compatible plants and, ideally, one
-  source per lineage.
+  source per lineage; a seed-fill count of its lots (§ 7.4.3) is a
+  first screen for self-compatible plants with inbreeding depression.
 - 🟠 **Targets (mate-limited).** **P8 and P10** in EO27 first, then
-  **P26** and **P28**, and the candidates **P6** and **P36**; P16
+  **P26** and **P28**, and the candidates **P6** and **P36** (P36's
+  lots hold many empty seeds, a sign of selfing with inbreeding
+  depression under test in D1, § 7.4.3); P16
   (EO27), whose type switches between seasons, with them: genotyping confirms the shortage
   of compatible mates and shows which S-alleles each lacks, so that the
   source pollen brings new ones (P42 is already confirmed).
 - 🔴 **Avoid (over-producing).** **P2** and **P37**: seed–mother
   genotyping tests the selfing call directly — seedlings of a selfing
-  mother carry only her own S-alleles.
+  mother carry only her own S-alleles; a seed-fill count shows whether
+  their selfed seeds are filled (viable selfing) or partly empty
+  (§ 7.4.3).
 - ⚪ **One season so far.** No one-season population is a likely
   source yet; all keep their place in the table only provisionally
   until a second season (§ 7.5.3).
@@ -806,7 +850,8 @@ plants, one carries no functional S-allele — a self-compatible plant.
 EO76 holds P40, which over-produced in 2025, and P41; the site is
 genotyped as one, so the plant cannot yet be placed in either.
 
-**Before acting, each call is confirmed with genetics** (§ 7.4.3).
+**Before acting, each call is confirmed with genetics and seed fill**
+(§ 7.4.3 – 7.4.4).
 
 #### 7.5.3 Which seed to clean next
 

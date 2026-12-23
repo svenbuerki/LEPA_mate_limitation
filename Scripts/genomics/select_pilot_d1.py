@@ -5,6 +5,7 @@ Intact model (P34) and mate-limited model (P36), Status_genomics.md § 7.2.
 Inputs
   tables/step30_D_model_design_lab_sheet.tsv   the 91 D1 mothers (frozen, read only)
   tables/Pilot Study - Sheet1.csv              germination, first cohort (of 25 seeds)
+  tables/seed_fill_log.tsv                     seed fill seen per lot (Sven)
   LEPA DB (read only, via load_mothers)        current seed counts per lot
   LEPA DB vOccurrenceTraits (read only)        raceme tips per mother (first AI read of the
                                                photo scoring, protocols 1-2; small and
@@ -21,11 +22,16 @@ Rules
                mothers from outside D1 are added
   within deme  the mothers with the most germinated seedlings (a full family for
                validation); ties broken at random (fixed seed); next 2 = backups
-  excluded     lots found to hold empty seeds (no embryo, so a pool would carry only
-               the mother's coat DNA; likely inbreeding depression): EXCLUDE below.
-               An excluded mother is replaced in the same deme and season by a
-               mother outside D1 with at least NEED + KEEP seeds, drawn at random
-               (fixed seed); such a mother has no seedling family (Sven, 2026-12-23)
+  seed fill    tables/seed_fill_log.tsv (hand-entered observations): a lot with fewer
+               than NEED filled seeds found is excluded (an empty seed has no embryo,
+               so a pool would carry only the mother's coat DNA); a lot with at least
+               NEED filled seeds stays, and only filled seeds are pooled.
+               An excluded D1 mother is replaced by a mother outside D1 of the
+               same population and season with at least NEED + KEEP seeds (DB
+               count), drawn at random (fixed seed): from the same deme if one is
+               left, else from the season's other demes. The other candidates are
+               backups. Replacements have no seedling family, and their seed fill
+               must be checked before extraction (Sven, 2026-12-23)
   phase        this list is for seed-pool DNA extraction only; seedlings of the
                same germplasm IDs (same families) are chosen in phase 2, with the
                second germination round; germination counts are kept for that
@@ -54,8 +60,10 @@ TAKEN = 25           # seeds already taken for D1 germination
 SLOTS = (2, 1, 1)    # mothers in the 1st, 2nd and 3rd largest deme, per season
 SEED = 2026
 KEEP = 10            # seeds left in the envelope of a replacement mother
-EXCLUDE = {1314: "empty seeds (Sven, 2026-12-23): reproductive failure, likely inbreeding "
-                 "depression; 0 of 25 germinated, which was viability, not dormancy"}
+FILL = pd.read_csv(ROOT / "tables/seed_fill_log.tsv", sep="\t")
+EXCLUDE = {int(r.germplasmID): f"seed fill: {r.observation} ({r.observed_by}, {r.logged_date})"
+           for r in FILL[FILL.filled_found < NEED].itertuples()}
+FILLED = dict(zip(FILL.germplasmID, FILL.filled_found))
 
 lab = pd.read_csv(ROOT / "tables/step30_D_model_design_lab_sheet.tsv", sep="\t")
 germ = pd.read_csv(ROOT / "tables/Pilot Study - Sheet1.csv").dropna(subset=["germplasm"])
@@ -95,26 +103,58 @@ for pop, P in t.groupby("population"):
             t.loc[chosen, "role_pilot"] = "extract"
             t.loc[backup, "role_pilot"] = "backup"
 
-# excluded mothers and their replacements (same deme and season, outside D1)
+# excluded mothers and their replacements (outside D1, same population and season)
 t["in_D1"] = True
 t["note"] = ""
+used = set()
+extra = []
+
+
+def new_row(row, c, role, note):
+    return dict(population=row.population, year=row.year, demeID=int(c.demeID),
+                deme_N_fertile=c.deme_N_fertile, germplasmID=int(c.germplasmID),
+                occurrenceID=int(c.occurrenceID), role_pilot=role, germinated_cohort_1=pd.NA,
+                percival="", seeds_left=int(round(c.seeds)), in_D1=False, note=note)
+
+
 for g, why in EXCLUDE.items():
-    row = t[t.germplasmID == g].iloc[0]
-    t.loc[t.germplasmID == g, ["role_pilot", "note"]] = ["excluded", why]
-    pop = int(str(row.population).lstrip("P"))
-    cand = allm[(allm.populationID == pop) & (allm.year == row.year) & (allm.demeID == row.demeID)
-                & ~allm.occurrenceID.isin(lab.occurrenceID) & (allm.seeds >= NEED + KEEP)]
-    if cand.empty:
-        print(f"no replacement for {g} in its deme")
+    in_d1 = t.germplasmID == g
+    if not in_d1.any():
         continue
-    c = cand.sample(1, random_state=SEED).iloc[0]
-    t = pd.concat([t, pd.DataFrame([dict(
-        population=row.population, year=row.year, demeID=row.demeID,
-        deme_N_fertile=c.deme_N_fertile, germplasmID=int(c.germplasmID),
-        occurrenceID=int(c.occurrenceID), role_pilot="extract", germinated_cohort_1=pd.NA,
-        percival="", seeds_left=int(round(c.seeds)), in_D1=False,
-        note=f"replaces {g} (same deme); not in D1, so no seedling family")])],
-        ignore_index=True)
+    row = t[in_d1].iloc[0]
+    t.loc[in_d1, ["role_pilot", "note"]] = ["excluded", why]
+    pop = int(str(row.population).lstrip("P"))
+    cand = allm[(allm.populationID == pop) & (allm.year == row.year)
+                & ~allm.occurrenceID.isin(lab.occurrenceID) & ~allm.germplasmID.isin(EXCLUDE)
+                & ~allm.germplasmID.isin(used) & (allm.seeds >= NEED + KEEP)]
+    cand = cand.sample(frac=1, random_state=SEED)
+    same = cand[cand.demeID == row.demeID]
+    pool = same if len(same) else cand
+    if pool.empty:
+        print(f"no replacement for {g}")
+        continue
+    c = pool.iloc[0]
+    used.add(int(c.germplasmID))
+    where = "same deme" if len(same) else f"deme {int(row.demeID)} has no mother left"
+    extra.append(new_row(row, c, "extract",
+                         f"replaces {g} ({where}); not in D1, no seedling family; check seed fill"))
+
+# excluded mothers from outside D1, and the remaining candidates as backups
+for g, why in EXCLUDE.items():
+    if g in set(t.germplasmID):
+        continue
+    c = allm[allm.germplasmID == g].iloc[0]
+    row = t[(t.population == "P%d" % c.populationID) & (t.year == c.year)].iloc[0]
+    extra.append(new_row(row, c, "excluded", why))
+for (pop, yr) in {(int(str(r.population).lstrip("P")), r.year)
+                  for _, r in t[t.role_pilot == "excluded"].iterrows()}:
+    row = t[(t.population == "P%d" % pop) & (t.year == yr)].iloc[0]
+    rest = allm[(allm.populationID == pop) & (allm.year == yr)
+                & ~allm.occurrenceID.isin(lab.occurrenceID) & ~allm.germplasmID.isin(EXCLUDE)
+                & ~allm.germplasmID.isin(used) & (allm.seeds >= NEED + KEEP)]
+    for _, c in rest.sample(frac=1, random_state=SEED).iterrows():
+        extra.append(new_row(row, c, "backup", "not in D1; check seed fill"))
+t = pd.concat([t, pd.DataFrame(extra)], ignore_index=True)
 
 con = sqlite3.connect(f"file:{LEPA_DB}?mode=ro", uri=True)
 r = pd.read_sql("SELECT occurrenceID, nRacemeTips AS tips, branchingClass AS branching "
@@ -124,6 +164,7 @@ t = t.merge(r, on="occurrenceID", how="left")
 t["raceme_tips"] = t.tips.astype("Int64")
 t["raceme_read"] = np.select([t.tips.isna(), t.branching == 3], ["not scored", "mound"], "countable")
 
+t["filled_found"] = t.germplasmID.map(FILLED).astype("Int64")
 t["envelope_after"] = np.where(t.role_pilot == "extract",
                                t.seeds_left - NEED, t.seeds_left)
 out = (t[t.role_pilot != ""]
@@ -131,7 +172,7 @@ out = (t[t.role_pilot != ""]
                     ascending=[True, True, False, False, False])
        [["population", "year", "demeID", "deme_N_fertile", "germplasmID", "occurrenceID",
          "role_pilot", "germinated_cohort_1", "percival", "seeds_left", "envelope_after",
-         "raceme_tips", "raceme_read", "in_D1", "note"]])
+         "raceme_tips", "raceme_read", "filled_found", "in_D1", "note"]])
 out.to_csv(ROOT / "tables/genomics_pilot_D1_mothers.tsv", sep="\t", index=False)
 print(out.to_string(index=False))
 print("\nD1 mothers with >= %d seeds left: %d of %d" % (NEED, t.eligible.sum(), len(t)))

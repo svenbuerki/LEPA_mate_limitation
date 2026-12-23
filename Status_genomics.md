@@ -460,6 +460,40 @@ Summary of [`Seed_bulking.md`](Seed_bulking.md) (§ 6 – 7):
   The pilot below was sized on the 14 populations typed before then
   ([`Seed_bulking.md` § 7.3.1](Seed_bulking.md#731-reproductive-type-of-every-population)).
 
+
+### Preliminary observation: empty seeds in the mate-limited model (logged 2026-12-23)
+
+The phenotypic results of D1 are reported in
+[`Sampling_design.md` § 7](Sampling_design.md#7-first-results-germination-and-seed-fill-logged-2026-12-23):
+germination of the 91 mothers (§ 7.1), the empty seeds of the
+mate-limited model, P36 (§ 7.2), and the updated hypotheses (§ 7.3).
+In short, most seeds of several P36 lots are empty, in both seasons
+but more so in 2026, and from four slick spots in both demes
+([`tables/seed_fill_log.tsv`](tables/seed_fill_log.tsv)). The working
+hypothesis (Sven): plants of P36 have shifted to self-compatibility,
+and **selfed embryos abort** (inbreeding depression), so the few filled
+seeds are outcrossed. This adds a fourth outcome to the three of
+§ 2.2: **self-compatible with inbreeding depression**, which seed set
+by weight reads as mate-limited.
+
+**What it means for the genomics:**
+- **Pools of filled seeds see only the survivors.** If selfed embryos
+  abort, the filled seeds are mostly outcrossed, and the pools will
+  show outcrossing near 1 even where most ovules were selfed. Selfing
+  is then measured by the **share of empty seeds per mother** (counted
+  for every D1 lot, `Sampling_design.md` § 7.4), not by the pools; the
+  pools test the other half of the hypothesis: the filled seeds are
+  outcrossed, sired by plants of the surrounding demes.
+- **Empty seeds carry only the mother's coat DNA,** so only filled
+  seeds are pooled, and a mother stays in the pilot only if at least
+  50 filled seeds are found (§ 7.2).
+- **Over-producing populations (P2, P37):** if their selfed seeds are
+  filled, the pools see the selfing; a seed-fill count there tells the
+  two kinds of self-compatibility apart.
+- **Mating among relatives** (self-incompatibility intact) would also
+  abort embryos; the pools separate it from selfing through the
+  relatedness of the fathers to the mother.
+
 ---
 
 ## 4. Sampling
@@ -1839,7 +1873,7 @@ random seed):
 | | | 2nd (188) | **1576** (16) | ≥ 25 |
 | | | 3rd (114) | **1496** (23) | ≥ 40 |
 | Mate-limited (P36) | 2025 | 2 demes (6, 4) | **387** (17), **393** (16), **392** (8), **389** (12) | large, 6, large, 10 |
-| | 2026 | 2 demes (12, 4) | **1315** (5), **1310** (1), **1313** (not in D1; replaces 1314, empty seeds) | large, ≥ 20, 12 |
+| | 2026 | 1 deme (12) | **1315** (5), **1310** (1), **1312** (not in D1; replaces 1314, empty seeds) | large, ≥ 20, ≥ 40 |
 
 Raceme tips come from the photo scoring of the companion inflorescence
 project, now in the LEPA database (§ 7.5); "≥" marks a dense mound, where the count is a lower
@@ -1860,27 +1894,24 @@ How they were picked:
   season is drawn on its own, since demes are redrawn every season.
 - **Every mother of the small population:** the mate-limited model has
   7 D1 mothers (4 in 2025, 3 in 2026), and all 7 have enough seed.
-  One of them, **1314, is replaced**: its seeds are empty (Sven,
-  2026-12-23), a reproductive failure that points to inbreeding
-  depression, so a pool would hold almost only the mother's coat DNA.
-  Its 0 of 25 germinated measured viability, not dormancy. The
-  replacement is **1313**, the only other mother of the same deme
-  (4 fertile plants) with enough seed (about 147). It is not a D1
-  mother, so it has no seedling family; the D1 lab sheet is unchanged.
-- **Within a deme, the best families:** the mothers with the most
-  seedlings in the first germination cohort (16 – 23 of 25 in the
-  intact model, against 10 on average), ties broken at random, so that
-  step 3 has full families to choose from; the next 2 in each deme are
-  backups (in the list). Mothers are **never chosen by seed number**:
-  seed set for size is what the status prediction rests on.
-- **Poorly germinating families kept, once their seeds are known to be
-  filled:** the other 2026 mothers of the mate-limited model germinated
-  poorly too (1310: 1 of 25; 1315: 5 of 25). They stay in, because the
+  Most seeds of several of these lots are empty (§ 3, seed fill;
+  [`tables/seed_fill_log.tsv`](tables/seed_fill_log.tsv)). A mother
+  stays if **at least 50 filled seeds** were found, and only filled
+  seeds are pooled: 392, 1315 and 1310 each gave 50. **1314** (no
+  filled seed) is replaced. Its first replacement, 1313 (the only other
+  mother of its 4-plant deme), had only 5 filled seeds, so deme 2 has
+  no mother left; the replacement, **1312** (about 194 seeds by weight),
+  is drawn at random among the mothers of the 12-plant deme outside D1,
+  with 1311, 1308 and 1309 as backups. 1312 is not a D1 mother, so it
+  has no seedling family, and its seed fill is checked before
+  extraction. The D1 lab sheet is unchanged.
+- **Poorly germinating families kept, once 50 filled seeds are found:**
+  392 (8 of 25 germinated), 1315 (5) and 1310 (1). They stay in, because the
   seed pools need no germination: their seeds are read whole, where
   seedlings would show only the few that germinated. This is one of the
   advantages of the approach that the pilot should show. But low
-  germination can be dormancy or dead seed, and 1314 shows that in this
-  population it can be empty seed; the two are told apart before
+  germination can be dormancy or dead seed, and in the mate-limited
+  model it is mostly empty seed (§ 3); the two are told apart before
   extraction (next point).
 - **Empty and dead seeds checked before extraction** (all 15 lots):
   an empty seed has no embryo, so it adds only the mother's coat DNA
@@ -2293,9 +2324,10 @@ low-input extraction.
 `raceme_tips` and `raceme_read` columns of
 [`tables/genomics_pilot_D1_mothers.tsv`](tables/genomics_pilot_D1_mothers.tsv),
 read from the database, never used to choose mothers):
-- 5 counted (298, 1681, 393, 389, 1313: 3 – 14 tips);
-- 6 dense mounds, where the count is a lower bound (300, 280, 1706,
-  1576, 1496, 1310);
+- 4 counted (298, 1681, 393, 389: 3 – 14 tips);
+- 7 dense mounds, where the count is a lower bound (300, 280, 1706,
+  1576, 1496, 1310, and 1312, the replacement in the mate-limited
+  model);
 - 4 large plants, not scored (367, 387, 392, 1315), since large plants
   are dense mounds in photos. Crown width stands in for them; the raceme
   counts in the field from 2027 (planned on the event form) remove the
@@ -2331,6 +2363,7 @@ into low, medium and high raceme number.
 | Do whole seeds work? (seed coat about a third of the DNA) | stage 1 (§ 7.2): pools against the seedlings of the same mothers (outcrossing, correlated paternity, the mother's genotype), the coat's share across mothers, and each model population called by its outcome | whole seeds in stage 2, the mother at about 67 % given to the model | embryos without seed coats (mother at 50 % by design), at the cost of peeling every seed |
 | Does diversity follow size and isolation (drift baseline)? | the 14 populations (§ 6.7) | baseline for the departures | other drivers (history, lineage) examined |
 | Do mate-limited populations sit on or above the baseline, and over-producing ones below (H2, H3)? | residuals, outcrossing, inbreeding (§ 6.7) | the breeding system shapes diversity as predicted | other drivers of diversity examined |
+| Is the mate-limited model self-compatible, with selfed embryos aborting? (§ 3, seed fill) | share of empty seeds per mother; outcrossing of the filled-seed pools; hand self-, sib- and outcross-pollinations | seed fill added to the status call as a fourth outcome (self-compatible with inbreeding depression) | mating among relatives or stress examined as the cause of empty seeds |
 | Is inheritance disomic? | a separate dataset | diploid model per subgenome | tetrasomic model (extension of § 6.3) |
 
 **Full study.** If the pilot answers yes to the lab and sequencing
@@ -2355,6 +2388,9 @@ amending with genetics (§ 8 of that document).
 <a id="ref-ennos1994"></a>
 - **Ennos, R. A. (1994).** Estimating the relative rates of pollen and seed migration among plant populations. *Heredity* 72(3), 250–259. [doi:10.1038/hdy.1994.35](https://doi.org/10.1038/hdy.1994.35).
 
+<a id="ref-figueiredo2016"></a>
+- **Figueiredo, D. D., Batista, R. A., Roszak, P. J., Hennig, L. & Köhler, C. (2016).** Auxin production in the endosperm drives seed coat development in *Arabidopsis*. *eLife* 5, e20542. [doi:10.7554/eLife.20542](https://doi.org/10.7554/eLife.20542).
+
 <a id="ref-hivert2018"></a>
 - **Hivert, V., Leblois, R., Petit, E. J., Gautier, M. & Vitalis, R. (2018).** Measuring genetic differentiation from Pool-seq data. *Genetics* 210(1), 315–330. [doi:10.1534/genetics.118.300900](https://doi.org/10.1534/genetics.118.300900).
 
@@ -2363,6 +2399,9 @@ amending with genetics (§ 8 of that document).
 
 <a id="ref-korneliussen2014"></a>
 - **Korneliussen, T. S., Albrechtsen, A. & Nielsen, R. (2014).** ANGSD: Analysis of Next Generation Sequencing Data. *BMC Bioinformatics* 15, 356. [doi:10.1186/s12859-014-0356-4](https://doi.org/10.1186/s12859-014-0356-4).
+
+<a id="ref-roszak2011"></a>
+- **Roszak, P. & Köhler, C. (2011).** Polycomb group proteins are required to couple seed coat initiation to fertilization. *PNAS* 108(51), 20826–20831. [doi:10.1073/pnas.1117111108](https://doi.org/10.1073/pnas.1117111108).
 
 <a id="ref-sampson1998"></a>
 - **Sampson, J. F. (1998).** Multiple paternity in *Eucalyptus rameliana* (Myrtaceae). *Heredity* 81, 349–355. [doi:10.1046/j.1365-2540.1998.00404.x](https://doi.org/10.1046/j.1365-2540.1998.00404.x).

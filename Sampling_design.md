@@ -6,7 +6,9 @@ their mothers: the goal (§ 1), how the populations were chosen (§ 2),
 the sampling strategy at a glance (§ 3), the research behind the design
 (§ 4), and the sampling itself — the D1 plan, deme maps and lab sheet
 (§ 5). Sampling to measure pollen compatibility (mate limitation) is a
-separate step, designed next (§ 6). The wider project — populations, Bottleneck Lineages (BLs),
+separate step, designed next (§ 6). **The first results of D1 —
+germination of the 91 mothers, empty seeds in the mate-limited
+population, and the hypotheses they update — are in § 7.** The wider project — populations, Bottleneck Lineages (BLs),
 predictions and the seed-yield test — is described in
 [`Project_outline.md`](Project_outline.md). An earlier, more detailed
 version of this document is kept, no longer maintained, in
@@ -351,26 +353,6 @@ diversity can be measured this way.
 
 **Figure 4.** Can each population's SRK diversity be measured with the mothers already collected? One row per population, grouped by Bottleneck Lineage; open circle = 2025, filled = 2026; red = not yet. **A** — expected share of the population's SRK alleles its collected mothers' seedlings would recover (dotted line = 90 %). **B** — share of fertile plants in demes with no collected mother. **C** — mothers collected (circle), mothers needed (|) and mothers with cleaned seed so far (×). Data: [`step30_A_sampling_adequacy_2025.tsv`](tables/step30_A_sampling_adequacy_2025.tsv), [`_2026`](tables/step30_A_sampling_adequacy_2026.tsv).
 
-**Germination records.** So that the D1 germinations can be read
-mother by mother:
-- score germination daily (or at fixed intervals) for each mother, not
-  only the final count, and record each plate in `GerminationPlates` /
-  `Germinations` of the LEPA database;
-- run P34 and P36 plates in the same incubator and conditions, spread
-  over the same runs (in `tables/Pilot Study - Sheet1.csv`, P36 ran
-  mostly in "cold" and P34 in "p4"/"p5", so incubator and population
-  are confounded);
-- keep the seeds that do not germinate, and test their viability (cut
-  test or tetrazolium): a seed that did not germinate may be dormant,
-  dead or empty, and only a dormant one says anything about dormancy.
-  Lot 1314 (P36, 2026; 0 of 25 germinated) has empty seeds, a
-  reproductive failure that points to inbreeding depression;
-- the viable non-germinated seeds can then be genotyped or germinated
-  after GA treatment. Comparing them with the seedlings tests whether
-  germination is selective with respect to the father, which would
-  bias SRK diversity and correlated paternity estimated from
-  seedlings.
-
 **Next: sampling for pollen compatibility.** The D1 genotypes will also
 let us check the project's predictions of pollen compatibility — how
 many plants each plant can mate with — at P36 and P34. Testing whether
@@ -387,3 +369,193 @@ have drifted further and neighboring demes share alleles, so the real
 populations probably hold fewer alleles than simulated — which makes the
 90 % goal easier, not harder, to reach. Genotyped plants are treated as
 independent; siblings of one mother are not yet corrected for.
+
+
+---
+
+## 7. First results: germination and seed fill (logged 2026-12-23)
+
+**What D1 tests, and where each test lives.** D1 sets a small and a big
+population of the same lineage (BL3) against each other to test
+predictions that come from **demography** (population and deme size)
+and **phenotyping** (seed set for plant size, raceme number, and now
+germination and seed fill):
+
+| Population | Demography | Phenotype (seed set for size, 2025 / 2026) | Predicted status |
+|---|---|---|---|
+| P34 (EO18) | 1 673 fertile plants, 16 – 21 demes | 1.18 / 1.10 times the expected seed | 🟢 intact |
+| P36 (EO25-B) | 26 fertile plants, 2 demes | 0.72 / 0.59 times the expected seed | 🟠 mate-limited (candidate) |
+
+This document holds the tests on **phenotypes and demography**: SRK
+diversity from seedlings (§ 1), germination (§ 7.1), seed fill (§ 7.2)
+and the hypotheses they update (§ 7.3 – 7.4). The **genomic** tests of
+the same hypotheses — seed pools of the same mothers, giving
+outcrossing and the number of fathers per mother — are in
+[`Status_genomics.md`](Status_genomics.md) (§ 3 and § 7.2), which
+points back here for the phenotypes.
+
+### 7.1 Germination of the 91 mothers
+
+Twenty-five seeds of each D1 mother were germinated; the first cohort
+is counted ([`tables/Pilot Study - Sheet1.csv`](tables/Pilot%20Study%20-%20Sheet1.csv)).
+Results per germplasm ID, with seed set for size, raceme class and
+seed fill:
+[`tables/step35_D1_germination_by_mother.tsv`](tables/step35_D1_germination_by_mother.tsv)
+(`Scripts/step35_d1_germination.py`).
+
+| Population, season | Mothers | Germinated of 25: mean (median; range) | Mothers far below their population's rate* |
+|---|:-:|:-:|:-:|
+| P34, 2025 | 39 | 9.4 (7; 1 – 23) | 10 |
+| P34, 2026 | 45 | 10.0 (9; 0 – 23) | 11 |
+| P36, 2025 | 4 | 13.2 (14; 8 – 17) | 0 |
+| P36, 2026 | 3 | **2.0** (1; 0 – 5) | (all three low) |
+
+\* Binomial probability < 0.01 at the mean rate of the mother's
+population and season.
+
+- **Mothers differ far more than chance** allows: 6 – 8 times the
+  spread of a single shared rate in P34. Germination is a trait of the
+  mother (or of her seed lot), not one rate per population.
+- **P36 failed in 2026:** all three 2026 mothers germinated 5 of 25 or
+  fewer, against 11 of 45 P34 mothers (p = 0.02); in 2025 P36
+  germinated as well as P34.
+- **In 2026, low germination goes with low seed set for size** in P34
+  (Spearman ρ = +0.64, p < 0.001; in 2025 ρ = +0.13, p = 0.43). Seed
+  numbers are estimated from lot weight (0.425 mg per seed), so empty
+  seeds lower both: low germination there may be empty seed, not
+  dormancy (§ 7.2).
+- **Chamber:** no effect within P34 2026 (p = 0.66), but P36 ran mostly
+  in "cold" and P34 in "p4"/"p5", so chamber and population are
+  confounded between the two populations.
+- **Data check:** the 11/30 count and the first-cohort count do not
+  always rise (20 lots fell by 1 – 2 seedlings, 16 rose); to settle
+  with the lab before the counts are read as cumulative germination.
+
+### 7.2 Empty seeds in the mate-limited population
+
+While seeds of P36 were counted out for the genomics pilot, most seeds
+of several lots proved **empty**: a full seed coat with no embryo
+(observations by Sven, logged in
+[`tables/seed_fill_log.tsv`](tables/seed_fill_log.tsv)):
+
+| Germplasm | Season, deme, slick spot | Germinated of 25 | Filled seeds found | Observation |
+|---|---|:-:|:-:|---|
+| 392 | 2025, deme 2, event 118 | 8 | 50 | most seeds empty |
+| 1315 | 2026, deme 1, event 367 | 5 | 50 | most seeds empty |
+| 1310 | 2026, deme 1, event 368 | 1 | 50 | 99 % of the remaining seeds empty |
+| 1314 | 2026, deme 2, event 369 | 0 | 0 | all seeds empty |
+| 1313 (not D1) | 2026, deme 2, event 369 | — | 5 | all but 5 seeds empty |
+
+- **Both seasons, at different rates:** the signal is in 2025 too (392)
+  but weaker; P36's 2025 mothers germinated 8 – 17 of 25, its 2026
+  mothers 0 – 5.
+- **Across the population, not one spot:** the empty lots come from
+  four slick spots in both demes.
+- **Germination is not dormancy here:** an empty seed cannot germinate,
+  so in these lots low germination measured seed failure. Germination
+  counts are read only together with seed fill.
+- **Empty seeds were fertilized:** in Brassicaceae a seed coat
+  develops only after fertilization starts the endosperm (in
+  *Arabidopsis*: Roszak & Köhler, 2011, *PNAS* 108: 20826 – 20831;
+  Figueiredo et al., 2016, *eLife* 5: e20542). An unfertilized ovule
+  stays small and shrivels. Full-size empty seeds therefore record
+  embryos that started and died.
+
+### 7.3 Updated hypotheses
+
+**Before:** self-incompatibility in a fragmented population has three
+outcomes, each with its own seed-set signature
+([`Status_genomics.md`](Status_genomics.md) § 2.2):
+- **intact:** many compatible mates; seed set as expected;
+- **mate-limited:** few S-alleles left, much pollen rejected; seed set
+  below expected;
+- **over-producing (SI escape):** self-compatible plants fertilize
+  themselves; seed set above expected.
+
+**Now (working hypothesis, Sven):** P36 is mate-limited **and** holds
+plants that have shifted to self-compatibility, as expected where
+compatible mates are scarce. What was not predicted is the
+consequence: **selfed embryos abort after fertilization**, which points
+to inbreeding depression from deleterious alleles accumulated in a
+small population. The few filled seeds would be the outcrossed ones,
+sired by surrounding plants. This adds a **fourth outcome**:
+
+| Outcome | Seed set for size (by weight) | Seed fill | Germination | Seen as |
+|---|---|---|---|---|
+| Intact | as expected | filled | varies with dormancy | intact |
+| Mate-limited | below | filled | varies with dormancy | mate-limited |
+| Over-producing (selfing, viable) | above | filled | varies with dormancy | over-producing |
+| **Self-compatible with inbreeding depression** | below or as expected (empty seeds weigh) | **many empty** | **low** (empty seeds) | **mate-limited** — the selfing is missed |
+
+So selfing does not rescue a mate-limited population's seed output when
+its genetic load is high, and seed set alone cannot tell this outcome
+from mate limitation. **Seed fill becomes a third phenotype** of the
+status call, next to seed set for size and racemes for size.
+[`Seed_bulking.md` § 7.4.3](Seed_bulking.md#743-a-check-from-the-seeds-themselves-filled-and-empty-seeds)
+proposes a seed-fill count for every population's reproductive type;
+D1 is the test of that approach.
+
+**What it changes for D1:**
+- **SRK diversity from seedlings** is measured on the survivors, which
+  are mostly outcrossed: that is right for the alleles carried by
+  pollen, but a self-compatible S-allele (or a loss-of-function
+  allele) of the mother is worth looking for in her genotype.
+- **Seed counts by weight overstate** the filled seed of P36 (and of any
+  lot with empty seeds), so its seed-set shortfall in viable seed is
+  larger than 0.59.
+- **Dormancy** can be read from germination only in lots whose seeds
+  are filled and alive.
+
+**Alternatives to rule out:**
+- **mating among relatives** with self-incompatibility intact: in a
+  deme of 4 – 12 plants, relatives with different S-alleles can mate,
+  and their embryos can abort for the same reason;
+- **late-acting self-incompatibility:** self pollen tubes reach the
+  ovules, which then fail (known in other families, rare in
+  Brassicaceae);
+- **drought or heat during seed fill, or seed predators:** these would
+  touch P34 as well, collected in the same seasons, and all slick
+  spots alike, so the P34 counts are the control.
+
+### 7.4 Tests and next steps
+
+1. **Seed fill in every lot** (in progress): 50 seeds per lot (or all,
+   if fewer) classed filled, empty or damaged, on a light table or
+   X-ray so the seeds stay usable, with a cut test on the first 10
+   lots to check the calls; counters blind to germination and status.
+   The sheet,
+   [`tables/step36_seed_fill_lab_sheet.tsv`](tables/step36_seed_fill_lab_sheet.tsv)
+   (`Scripts/step36_seed_fill_sheet.py`), holds 99 lots and about
+   4 900 seeds: first the 15 P36 lots (both seasons, 7 slick spots),
+   then 20 P34 lots, then the other 64. Results go to
+   [`tables/seed_fill_log.tsv`](tables/seed_fill_log.tsv). The
+   comparisons:
+   - **P36 against P34, each season:** a breeding-system shift predicts
+     empty seeds in P36 and few in P34; drought predicts both;
+   - **2025 against 2026** in P36: the rate should rise as compatible
+     mates become scarcer;
+   - **slick spots within a deme** (five 2026 mothers share one spot):
+     a microsite effect would make lots of one spot alike;
+   - **P34 lots with very low germination** (e.g. 1698, 0 of 25): empty
+     or dormant.
+2. **Viability of non-germinated seeds** on the D1 plates (cut test or
+   tetrazolium): dormant against dead or empty, mother by mother.
+3. **Hand pollinations** on P36 and P34 plants (greenhouse): self, sib
+   and outcross pollen; pollen tubes in the style (accepted self pollen
+   = self-compatibility) and filled against empty seeds per fruit. This
+   separates self-compatibility with inbreeding depression from
+   mating among relatives and from late-acting self-incompatibility.
+4. **Genomics** ([`Status_genomics.md`](Status_genomics.md) § 3,
+   § 7.2): pools of filled seeds of the same mothers (392, 1315, 1310
+   and others) should show outcrossing near 1 if selfed embryos abort;
+   the **share of empty seeds per mother** then measures selfing, which
+   the pools cannot see.
+5. **Germination records**, so the D1 germinations can be read mother
+   by mother: score germination at fixed intervals, not only the final
+   count; record each plate in `GerminationPlates` / `Germinations` of
+   the LEPA database; run P34 and P36 plates in the same chamber and
+   runs; keep the seeds that do not germinate, test their viability,
+   and genotype or GA-treat the viable ones. Comparing them with the
+   seedlings tests whether germination is selective with respect to
+   the father, which would bias SRK diversity and correlated paternity
+   estimated from seedlings.
