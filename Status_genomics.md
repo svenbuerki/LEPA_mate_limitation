@@ -1843,8 +1843,10 @@ already, and on the seed pools, which stage 1 tests:
 
 The intact and mate-limited models are the **D1 model populations** of
 the SRK diversity study ([`Sampling_design.md`](Sampling_design.md)):
-25 seeds from each of their 91 mothers were germinated (first cohort
-counted; a second round follows), and about 15 seedlings per mother are
+25 seeds from each of their 91 mothers were set to germinate (counted
+after the first temperature ramp; the seedlings went to the
+greenhouse, and the ungerminated seeds were given a second cold
+stratification), and about 15 seedlings per mother are
 genotyped for SRK (the D1 seedlings). The seed pools come from the
 **same seed lots**, so for these mothers the seedlings are a sample of
 the very families the pools measure.

@@ -396,8 +396,14 @@ points back here for the phenotypes.
 
 ### 7.1 Germination of the 91 mothers
 
-Twenty-five seeds of each D1 mother were germinated; the first cohort
-is counted ([`tables/Pilot Study - Sheet1.csv`](tables/Pilot%20Study%20-%20Sheet1.csv)).
+Twenty-five seeds of each D1 mother were set to germinate. **The
+results below are the percentage of seeds that germinated after the
+first temperature ramp** (the first cohort;
+[`tables/Pilot Study - Sheet1.csv`](tables/Pilot%20Study%20-%20Sheet1.csv)).
+The seedlings were then moved to the greenhouse, and the seeds that had
+not germinated were given a second cold stratification; that second
+round is not counted yet, so a seed that has not germinated may still
+do so (or be dormant, dead or empty, § 7.2).
 Results per germplasm ID, with seed set for size, raceme class and
 seed fill:
 [`tables/step35_D1_germination_by_mother.tsv`](tables/step35_D1_germination_by_mother.tsv)
@@ -412,6 +418,11 @@ seed fill:
 
 \* Binomial probability < 0.01 at the mean rate of the mother's
 population and season.
+
+<a id="fig-5"></a>
+![Figure 5](figures/step35_D1_germination.png)
+
+**Figure 5.** Germination of each D1 mother, by population and season: one dot per germplasm ID: percentage of its 25 seeds germinated after the first temperature ramp (seedlings then moved to the greenhouse; the ungerminated seeds received a second cold stratification, not yet counted); bar = median. Green = intact model P34, orange = mate-limited model P36; open dots = lots whose seeds are mostly empty ([`tables/seed_fill_log.tsv`](tables/seed_fill_log.tsv)), where germination measured seed failure, not dormancy. Labeled: every P36 mother and the P34 mothers with at most 1 of 25 germinated. Medians: P34 28 % (2025) and 36 % (2026); P36 56 % (2025) and 4 % (2026). Data: [`tables/step35_D1_germination_by_mother.tsv`](tables/step35_D1_germination_by_mother.tsv); figure: `Scripts/step35_d1_germination.py` ([PDF](figures/step35_D1_germination.pdf)).
 
 - **Mothers differ far more than chance** allows: 6 – 8 times the
   spread of a single shared rate in P34. Germination is a trait of the
