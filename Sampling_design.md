@@ -14,6 +14,14 @@ predictions and the seed-yield test — is described in
 version of this document is kept, no longer maintained, in
 [`archive/Sampling_design_detailed.md`](archive/Sampling_design_detailed.md).
 
+> **Key result (logged 2026-12-23).** In the D1 sampling of the
+> small, mate-limited population P36, **all 3 mothers of 2026 and 1 of
+> the 4 mothers of 2025 produced mostly unfilled seeds** (a seed coat
+> without an embryo). Their low germination measured seed failure, not
+> dormancy. This is the basis of the working hypothesis that **P36 has
+> shifted toward self-compatibility in 2026 and is failing**: selfed
+> embryos abort, a sign of inbreeding depression (§ 7.2 – 7.3).
+
 **For the lab team:** the mothers to germinate are listed in
 **[`tables/step30_D_model_design_lab_sheet.tsv`](tables/step30_D_model_design_lab_sheet.tsv)**
 (§ 5.2).
@@ -442,25 +450,38 @@ population and season.
   always rise (20 lots fell by 1 – 2 seedlings, 16 rose); to settle
   with the lab before the counts are read as cumulative germination.
 
-### 7.2 Empty seeds in the mate-limited population
+### 7.2 Unfilled seeds in the mate-limited population
 
-While seeds of P36 were counted out for the genomics pilot, most seeds
-of several lots proved **empty**: a full seed coat with no embryo
-(observations by Sven, logged in
-[`tables/seed_fill_log.tsv`](tables/seed_fill_log.tsv)):
+**Key result: in the D1 sampling, all 3 P36 mothers of 2026 and 1 of
+its 4 mothers of 2025 produced mostly unfilled seeds** (a full seed
+coat with no embryo; observations by Sven while seeds were counted out
+for the genomics pilot, logged in
+[`tables/seed_fill_log.tsv`](tables/seed_fill_log.tsv)). It is the
+basis of the working hypothesis of § 7.3: P36 has shifted toward
+self-compatibility, most strongly in 2026, and selfed embryos abort.
 
-| Germplasm | Season, deme, slick spot | Germinated of 25 | Filled seeds found | Observation |
-|---|---|:-:|:-:|---|
-| 392 | 2025, deme 2, event 118 | 8 | 50 | most seeds empty |
-| 1315 | 2026, deme 1, event 367 | 5 | 50 | most seeds empty |
-| 1310 | 2026, deme 1, event 368 | 1 | 50 | 99 % of the remaining seeds empty |
-| 1314 | 2026, deme 2, event 369 | 0 | 0 | all seeds empty |
-| 1313 (not D1) | 2026, deme 2, event 369 | — | 5 | all but 5 seeds empty |
-| 1309 (not D1) | 2026, deme 1, event 368 | — | fewer than 50 | 75 % of seeds empty |
+| Season | D1 mother (deme, slick spot) | Germinated after the first temperature ramp | Seed fill |
+|---|---|:-:|---|
+| 2026 | **1314** (deme 2, event 369) | 0 % | **all seeds empty** |
+| 2026 | **1310** (deme 1, event 368) | 4 % | **99 % of the remaining seeds empty** (50 filled found) |
+| 2026 | **1315** (deme 1, event 367) | 20 % | **most seeds empty** (50 filled found) |
+| 2025 | **392** (deme 2, event 118) | 32 % | **most seeds empty** (50 filled found) |
+| 2025 | 387 (deme 2, event 119) | 68 % | not checked; at least 17 of 25 filled |
+| 2025 | 393 (deme 2, event 120) | 64 % | not checked; at least 16 of 25 filled |
+| 2025 | 389 (deme 1, event 117) | 48 % | not checked; at least 12 of 25 filled |
 
-- **Both seasons, at different rates:** the signal is in 2025 too (392)
-  but weaker; P36's 2025 mothers germinated 8 – 17 of 25, its 2026
-  mothers 0 – 5.
+**D1 count: 3 of 3 mothers in 2026, 1 of 4 in 2025** (4 of 7 overall).
+None of the 84 D1 mothers of P34 has been checked yet; the full count
+(§ 7.4) tells whether unfilled seed is particular to P36.
+
+**Other P36 lots** (outside D1, checked for the genomics pilot): 1313
+(2026, deme 2) all but 5 seeds empty; 1309 (2026, deme 1) 75 % empty;
+1308 and 1311 (2026, deme 1) held enough filled seed for the pilot
+(their share of empty seeds was not recorded).
+
+- **Both seasons, at different rates:** every 2026 D1 mother but only
+  one 2025 D1 mother (392) is affected; P36's 2025 mothers germinated
+  32 – 68 %, its 2026 mothers 0 – 20 %.
 - **Across the population, not one spot:** the empty lots come from
   four slick spots in both demes.
 - **Not every lot:** two other 2026 lots of the 12-plant deme, 1308
@@ -489,8 +510,10 @@ outcomes, each with its own seed-set signature
 - **over-producing (SI escape):** self-compatible plants fertilize
   themselves; seed set above expected.
 
-**Now (working hypothesis, Sven):** P36 is mate-limited **and** holds
-plants that have shifted to self-compatibility, as expected where
+**Now (working hypothesis, Sven), based on the D1 count of § 7.2 (all
+three 2026 mothers and one of four 2025 mothers with mostly unfilled
+seeds):** P36 is mate-limited **and** holds plants that have shifted to
+self-compatibility, most strongly in 2026, as expected where
 compatible mates are scarce. What was not predicted is the
 consequence: **selfed embryos abort after fertilization**, which points
 to inbreeding depression from deleterious alleles accumulated in a

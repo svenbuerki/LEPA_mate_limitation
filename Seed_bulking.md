@@ -536,8 +536,11 @@ also holds P13, BL1's only reproductively intact population (§ 7.5.1).
 **P36: many empty seeds.** The candidate mate-limited P36 (EO25-B,
 BL3) sets about 0.72 / 0.59 of the seed its plants' size predicts
 (2025 / 2026). Counting its seeds out for the genomics showed that
-most seeds of 6 of the 8 lots checked are **empty** (a seed coat
-without an embryo), in both seasons but more so in 2026. Its seed
+**in the D1 sampling, all 3 of its 2026 mothers and 1 of its 4 2025
+mothers produced mostly unfilled seeds** (a seed coat without an
+embryo; [`Sampling_design.md` § 7.2](Sampling_design.md#72-unfilled-seeds-in-the-mate-limited-population));
+counting the lots outside D1, 6 of the 8 P36 lots checked are mostly
+empty. Its seed
 set is counted from weight, so its shortfall in filled seed is larger
 than 0.59. The working hypothesis is that P36 is mate-limited and has
 partly shifted to self-compatibility, with selfed embryos aborting

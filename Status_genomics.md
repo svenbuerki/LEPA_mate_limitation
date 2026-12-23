@@ -467,8 +467,9 @@ The phenotypic results of D1 are reported in
 [`Sampling_design.md` § 7](Sampling_design.md#7-first-results-germination-and-seed-fill-logged-2026-12-23):
 germination of the 91 mothers (§ 7.1), the empty seeds of the
 mate-limited model, P36 (§ 7.2), and the updated hypotheses (§ 7.3).
-In short, most seeds of several P36 lots are empty, in both seasons
-but more so in 2026, and from four slick spots in both demes
+In short, **in the D1 sampling, all 3 mothers of P36 in 2026 and 1 of
+its 4 mothers in 2025 produced mostly unfilled seeds** (4 of 7), from
+four slick spots in both demes; P36 lots outside D1 show the same
 ([`tables/seed_fill_log.tsv`](tables/seed_fill_log.tsv)). The working
 hypothesis (Sven): plants of P36 have shifted to self-compatibility,
 and **selfed embryos abort** (inbreeding depression), so the few filled
