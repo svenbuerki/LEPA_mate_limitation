@@ -22,15 +22,17 @@ Rules
                mothers from outside D1 are added
   within deme  the mothers with the most germinated seedlings (a full family for
                validation); ties broken at random (fixed seed); next 2 = backups
-  seed fill    tables/seed_fill_log.tsv (hand-entered observations): a lot with fewer
-               than NEED filled seeds found is excluded (an empty seed has no embryo,
+  seed fill    tables/seed_fill_log.tsv (hand-entered observations): a lot with
+               enough_filled = no (fewer than NEED filled seeds found) is excluded (an empty seed has no embryo,
                so a pool would carry only the mother's coat DNA); a lot with at least
                NEED filled seeds stays, and only filled seeds are pooled.
                An excluded D1 mother is replaced by a mother outside D1 of the
                same population and season with at least NEED + KEEP seeds (DB
                count), drawn at random (fixed seed): from the same deme if one is
                left, else from the season's other demes. The other candidates are
-               backups. Replacements have no seedling family, and their seed fill
+               backups. Lots the lab picked (pilot_choice = extract in the log;
+               Peggy, 2026-12-23) come first as replacements, and any left over
+               are added to their season. Replacements have no seedling family, and their seed fill
                must be checked before extraction (Sven, 2026-12-23)
   phase        this list is for seed-pool DNA extraction only; seedlings of the
                same germplasm IDs (same families) are chosen in phase 2, with the
@@ -62,7 +64,8 @@ SEED = 2026
 KEEP = 10            # seeds left in the envelope of a replacement mother
 FILL = pd.read_csv(ROOT / "tables/seed_fill_log.tsv", sep="\t")
 EXCLUDE = {int(r.germplasmID): f"seed fill: {r.observation} ({r.observed_by}, {r.logged_date})"
-           for r in FILL[FILL.filled_found < NEED].itertuples()}
+           for r in FILL[FILL.enough_filled == "no"].itertuples()}
+LAB_PICK = set(FILL.loc[FILL.pilot_choice == "extract", "germplasmID"].astype(int))
 FILLED = dict(zip(FILL.germplasmID, FILL.filled_found))
 
 lab = pd.read_csv(ROOT / "tables/step30_D_model_design_lab_sheet.tsv", sep="\t")
@@ -128,16 +131,28 @@ for g, why in EXCLUDE.items():
                 & ~allm.occurrenceID.isin(lab.occurrenceID) & ~allm.germplasmID.isin(EXCLUDE)
                 & ~allm.germplasmID.isin(used) & (allm.seeds >= NEED + KEEP)]
     cand = cand.sample(frac=1, random_state=SEED)
+    picked = cand[cand.germplasmID.isin(LAB_PICK)].sort_values("germplasmID")
     same = cand[cand.demeID == row.demeID]
-    pool = same if len(same) else cand
+    pool = picked if len(picked) else (same if len(same) else cand)
     if pool.empty:
         print(f"no replacement for {g}")
         continue
     c = pool.iloc[0]
     used.add(int(c.germplasmID))
-    where = "same deme" if len(same) else f"deme {int(row.demeID)} has no mother left"
+    if len(picked):
+        how = "picked by the lab, Peggy"
+    else:
+        how = "same deme" if len(same) else f"deme {int(row.demeID)} has no mother left"
     extra.append(new_row(row, c, "extract",
-                         f"replaces {g} ({where}); not in D1, no seedling family; check seed fill"))
+                         f"replaces {g}, {how}; not in D1, no seedling family"))
+
+# lab picks not used as replacements join their season
+for g in sorted(LAB_PICK - used - set(t.germplasmID)):
+    c = allm[allm.germplasmID == g].iloc[0]
+    row = t[(t.population == "P%d" % c.populationID) & (t.year == c.year)].iloc[0]
+    used.add(g)
+    extra.append(new_row(row, c, "extract", "added, picked by the lab (Peggy); not in D1, "
+                                            "no seedling family"))
 
 # excluded mothers from outside D1, and the remaining candidates as backups
 for g, why in EXCLUDE.items():

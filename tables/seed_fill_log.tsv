@@ -1,6 +1,9 @@
-germplasmID	population	year	in_D1	germinated_of_25	filled_found	n_inspected	n_filled	n_empty	n_damaged	method	empty_share	observed_by	logged_date	observation
-392	P36	2025	yes	8	50							Sven	2026-12-23	majority of seeds empty, but 50 filled seeds found
-1315	P36	2026	yes	5	50							Sven	2026-12-23	majority of seeds empty, but 50 filled seeds found
-1310	P36	2026	yes	1	50						0.99	Sven	2026-12-23	50 filled seeds found; 99 % of the remaining seeds empty
-1314	P36	2026	yes	0	0						1.00	Sven	2026-12-23	all remaining seeds empty
-1313	P36	2026	no		5							Sven	2026-12-23	all but 5 seeds empty (only 5 filled)
+germplasmID	population	year	in_D1	germinated_of_25	filled_found	n_inspected	n_filled	n_empty	n_damaged	method	empty_share	enough_filled	pilot_choice	observed_by	logged_date	observation
+392	P36	2025	yes	8	50							yes		Sven	2026-12-23	majority of seeds empty, but 50 filled seeds found
+1315	P36	2026	yes	5	50							yes		Sven	2026-12-23	majority of seeds empty, but 50 filled seeds found
+1310	P36	2026	yes	1	50						0.99	yes		Sven	2026-12-23	50 filled seeds found; 99 % of the remaining seeds empty
+1314	P36	2026	yes	0	0						1.00	no		Sven	2026-12-23	all remaining seeds empty
+1313	P36	2026	no		5							no		Sven	2026-12-23	all but 5 seeds empty (only 5 filled)
+1309	P36	2026	no								0.75	no		Sven	2026-12-23	75 % of seeds unfilled; 50 filled seeds could not be found
+1308	P36	2026	no									yes	extract	Peggy	2026-12-23	picked by Peggy for the genomic analyses (enough filled seeds for 2 x 25)
+1311	P36	2026	no									yes	extract	Peggy	2026-12-23	picked by Peggy for the genomic analyses (enough filled seeds for 2 x 25)

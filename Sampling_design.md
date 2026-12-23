@@ -445,12 +445,18 @@ of several lots proved **empty**: a full seed coat with no embryo
 | 1310 | 2026, deme 1, event 368 | 1 | 50 | 99 % of the remaining seeds empty |
 | 1314 | 2026, deme 2, event 369 | 0 | 0 | all seeds empty |
 | 1313 (not D1) | 2026, deme 2, event 369 | — | 5 | all but 5 seeds empty |
+| 1309 (not D1) | 2026, deme 1, event 368 | — | fewer than 50 | 75 % of seeds empty |
 
 - **Both seasons, at different rates:** the signal is in 2025 too (392)
   but weaker; P36's 2025 mothers germinated 8 – 17 of 25, its 2026
   mothers 0 – 5.
 - **Across the population, not one spot:** the empty lots come from
   four slick spots in both demes.
+- **Not every lot:** two other 2026 lots of the 12-plant deme, 1308
+  and 1311 (outside D1), held enough filled seeds for the genomics
+  pilot (picked by Peggy), so seed fill varies between mothers of one
+  deme and even of one slick spot (event 368 holds 1308, 1309, 1310 and
+  1311). The full count (§ 7.4) measures how much.
 - **Germination is not dormancy here:** an empty seed cannot germinate,
   so in these lots low germination measured seed failure. Germination
   counts are read only together with seed fill.

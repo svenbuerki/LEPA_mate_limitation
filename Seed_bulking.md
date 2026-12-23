@@ -504,7 +504,7 @@ season; one-season populations stay on every figure in light gray.
 | Type | Two seasons (typed) | One season (candidates) | Total |
 |---|---|---|:-:|
 | **Reproductively intact** | 6: **P13** EO27-1 (BL1), **P29** EO32 (BL3), **P34** EO18-7 + EO18-8 (BL3), **P35** EO25-A (BL3), **P39** EO118 (BL4), **P43** EO68-3 (BL5) | 7: P5 EO30-2 (BL1), P21 EO26 + EO26-3 (BL2), P22 EO26 + EO26-4 (BL2), P27 EO48 (BL3), P30 EO24-7 (BL3), P38 EO52 (BL4), P41 EO76 (BL4) | 13 |
-| **Mate-limited** | 7: P8 EO27 (BL1), P10 EO27-3 (BL1), P26 EO29 (BL2), P28 EO32 (BL3), P42 EO70 (BL5); candidates P6 EO67 (BL1), P36 EO25-B (BL3) | 6: P1 EO112 (BL1), P4 EO30-3 (BL1), P32 EO24 (BL3); not significant: P3 EO30-4 (BL1), P17 EO27 (BL1), P20 EO26-2 (BL2) | 13 |
+| **Mate-limited** | 7: P8 EO27 (BL1), P10 EO27-3 (BL1), P26 EO29 (BL2), P28 EO32 (BL3), P42 EO70 (BL5); candidates P6 EO67 (BL1), P36 EO25-B (BL3; many empty seeds, § 7.4.3) | 6: P1 EO112 (BL1), P4 EO30-3 (BL1), P32 EO24 (BL3); not significant: P3 EO30-4 (BL1), P17 EO27 (BL1), P20 EO26-2 (BL2) | 13 |
 | **Over-producing** | 2: P2 EO30-1 (BL1), P37 EO38 (BL4) | 6: P9 EO27 (BL1); P18 EO8, P23 EO26-3, P24 EO26-1, P25 EO61 (all BL2); P40 EO76 (BL4) | 8 |
 | Not yet clear | 2: P16 EO27-1 + EO27RT (BL1) — significantly below expectation in 2025, above in 2026; P19 EO8 (BL2) — above in 2025, below in 2026 | — | 2 |
 | Not typed yet | — | 8: P7 EO72-2 (BL1), P31 EO24-1 (BL3), P33 EO24-2 (BL3) — too few plants; no seed data yet: P11, P12, P14, P15 (EO27, BL1), P44 EO69 (BL5) | 8 |
@@ -532,6 +532,16 @@ EO27 population, P16, set significantly too little seed in 2025 (0.37)
 but more than expected in 2026 (1.29), so its type is not yet clear.
 The other confirmed ones are P26 (BL2), P28 (BL3) and P42 (BL5). EO27
 also holds P13, BL1's only reproductively intact population (§ 7.5.1).
+
+**P36: many empty seeds.** The candidate mate-limited P36 (EO25-B,
+BL3) sets about 0.72 / 0.59 of the seed its plants' size predicts
+(2025 / 2026). Counting its seeds out for the genomics showed that
+most seeds of 6 of the 8 lots checked are **empty** (a seed coat
+without an embryo), in both seasons but more so in 2026. Its seed
+set is counted from weight, so its shortfall in filled seed is larger
+than 0.59. The working hypothesis is that P36 is mate-limited and has
+partly shifted to self-compatibility, with selfed embryos aborting
+(§ 7.4.3).
 
 <a id="fig-11"></a>
 ![Figure 11](figures_seed_bulking/population_seed_yield.png)
@@ -703,14 +713,34 @@ mate-limited and over-producing: **self-compatible with inbreeding
 depression**. Selfing then does not rescue the seed output of a
 population short of mates.
 
-**Tested first in D1.** The approach is being tested on the D1 model
-populations, the intact P34 and the candidate mate-limited P36
+**Tested first in D1: P36.** The approach is being tested on the D1
+model populations, the intact P34 and the candidate mate-limited P36
 ([`Sampling_design.md` § 7](Sampling_design.md#7-first-results-germination-and-seed-fill-logged-2026-12-23)).
-Most seeds of several P36 lots are empty, in both seasons but more so
-in 2026, from four slick spots in both of its demes; its 2026 lots
-germinated 0 – 5 of 25 seeds, which measured seed failure, not
-dormancy. The working hypothesis is that P36 is mate-limited and has
-partly shifted to self-compatibility, with selfed embryos aborting.
+The first P36 results (logged 2026-12-23,
+[`tables/seed_fill_log.tsv`](tables/seed_fill_log.tsv)):
+
+| Season | Lot (germinated of 25) | Seed fill | Deme, slick spot |
+|---|---|---|---|
+| 2025 | 392 (8) | most seeds empty; 50 filled found | deme 2, event 118 |
+| 2026 | 1314 (0) | all seeds empty | deme 2, event 369 |
+| 2026 | 1313 (not germinated) | all but 5 seeds empty | deme 2, event 369 |
+| 2026 | 1310 (1) | 99 % of the seeds left empty; 50 filled found | deme 1, event 368 |
+| 2026 | 1309 (not germinated) | 75 % empty; fewer than 50 filled | deme 1, event 368 |
+| 2026 | 1315 (5) | most seeds empty; 50 filled found | deme 1, event 367 |
+| 2026 | 1308, 1311 (not germinated) | enough filled seeds for the genomics | deme 1, event 368 |
+
+- **Six of the eight lots checked are mostly empty,** from four slick
+  spots in both demes. Two lots from the same slick spot as 1309 and
+  1310 (1308, 1311) hold enough filled seeds, so fill varies from
+  mother to mother, not only from spot to spot.
+- **Both seasons, more in 2026:** 392 shows it in 2025, where P36's
+  mothers still germinated 8 – 17 of 25; in 2026 they germinated 0 – 5,
+  which measured seed failure, not dormancy.
+- **Working hypothesis:** P36 is mate-limited and has partly shifted
+  to self-compatibility; selfed embryos abort (inbreeding depression)
+  and the filled seeds are outcrossed. P36's type stays **mate-limited
+  (candidate)** until the test is complete.
+
 The test under way counts filled and empty seeds in all 91 D1 lots and
 every P36 lot (P34 is the control: drought or heat would leave empty
 seeds there too), with hand pollinations and the seed-pool genomics of
@@ -732,9 +762,9 @@ too — sources first, because they carry the restoration:
   source per lineage; a seed-fill count of its lots (§ 7.4.3) is a
   first screen for self-compatible plants with inbreeding depression.
 - 🟠 **Targets (mate-limited).** **P8 and P10** in EO27 first, then
-  **P26** and **P28**, and the candidates **P6** and **P36** (P36's
-  lots hold many empty seeds, a sign of selfing with inbreeding
-  depression under test in D1, § 7.4.3); P16
+  **P26** and **P28**, and the candidates **P6** and **P36** (6 of 8
+  P36 lots checked are mostly empty seeds, a sign of selfing with
+  inbreeding depression under test in D1, § 7.4.3); P16
   (EO27), whose type switches between seasons, with them: genotyping confirms the shortage
   of compatible mates and shows which S-alleles each lacks, so that the
   source pollen brings new ones (P42 is already confirmed).

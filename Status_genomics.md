@@ -1854,12 +1854,12 @@ worked:
 
 | Step | What | Mothers | Extractions / libraries | Answers |
 |---|---|:-:|:-:|---|
-| **1. DNA yield (now)** | each lot first checked for empty seeds; 2 × 25 filled whole seeds from each of 15 mothers (14 D1 + 1 replacement), extracted separately (sub-pools A and B); each sub-pool weighed; yield, purity and fragment size measured on each | 15 | 30 extractions | does 25 whole seeds give enough clean DNA, every time? |
-| 2. Seed-pool libraries | the 30 extracts of step 1, sequenced | 15 | 30 libraries | intact against mate-limited, from the pools alone |
+| **1. DNA yield (now)** | each lot first checked for empty seeds; 2 × 25 filled whole seeds from each of 16 mothers (14 D1 + 2 outside D1), extracted separately (sub-pools A and B); each sub-pool weighed; yield, purity and fragment size measured on each | 16 | 32 extractions | does 25 whole seeds give enough clean DNA, every time? |
+| 2. Seed-pool libraries | the 32 extracts of step 1, sequenced | 16 | 32 libraries | intact against mate-limited, from the pools alone |
 | 3. Seedlings | single seedlings of the same families (same germplasm IDs), after the second germination round | 4 (2 per model) | up to 48 libraries | the pools checked against known offspring |
 | 4. Over-producing model | P37: 8 mothers, 2 × 25 whole seeds, plus seedlings of 2 (new germination) | 8 | 40 libraries | the selfing call tested |
 
-**Step 1: the 15 mothers for DNA extraction**
+**Step 1: the 16 mothers for DNA extraction**
 (list: [`tables/genomics_pilot_D1_mothers.tsv`](tables/genomics_pilot_D1_mothers.tsv),
 with backups; script: `Scripts/genomics/select_pilot_d1.py`, fixed
 random seed):
@@ -1873,7 +1873,7 @@ random seed):
 | | | 2nd (188) | **1576** (16) | ≥ 25 |
 | | | 3rd (114) | **1496** (23) | ≥ 40 |
 | Mate-limited (P36) | 2025 | 2 demes (6, 4) | **387** (17), **393** (16), **392** (8), **389** (12) | large, 6, large, 10 |
-| | 2026 | 1 deme (12) | **1315** (5), **1310** (1), **1312** (not in D1; replaces 1314, empty seeds) | large, ≥ 20, ≥ 40 |
+| | 2026 | 1 deme (12) | **1315** (5), **1310** (1), **1308**, **1311** (not in D1; picked by Peggy) | large, ≥ 20, ≥ 35, 24 |
 
 Raceme tips come from the photo scoring of the companion inflorescence
 project, now in the LEPA database (§ 7.5); "≥" marks a dense mound, where the count is a lower
@@ -1892,19 +1892,20 @@ How they were picked:
   two. The pair within one deme against mothers of other demes
   separates differences within and between demes (θ, § 6.3). Each
   season is drawn on its own, since demes are redrawn every season.
-- **Every mother of the small population:** the mate-limited model has
-  7 D1 mothers (4 in 2025, 3 in 2026), and all 7 have enough seed.
-  Most seeds of several of these lots are empty (§ 3, seed fill;
+- **Every mother of the small population, 4 per season:** the
+  mate-limited model has 7 D1 mothers (4 in 2025, 3 in 2026). Most
+  seeds of several of its lots are empty (§ 3, seed fill;
   [`tables/seed_fill_log.tsv`](tables/seed_fill_log.tsv)). A mother
   stays if **at least 50 filled seeds** were found, and only filled
   seeds are pooled: 392, 1315 and 1310 each gave 50. **1314** (no
-  filled seed) is replaced. Its first replacement, 1313 (the only other
-  mother of its 4-plant deme), had only 5 filled seeds, so deme 2 has
-  no mother left; the replacement, **1312** (about 194 seeds by weight),
-  is drawn at random among the mothers of the 12-plant deme outside D1,
-  with 1311, 1308 and 1309 as backups. 1312 is not a D1 mother, so it
-  has no seedling family, and its seed fill is checked before
-  extraction. The D1 lab sheet is unchanged.
+  filled seed) is out, and so are the other lots tried in 2026: 1313
+  (the only other mother of 1314's 4-plant deme; 5 filled seeds) and
+  1309 (75 % empty; 50 filled seeds could not be found). Deme 2 has no
+  mother left. **Peggy picked 1308 and 1311** (12-plant deme, outside
+  D1, enough filled seeds), so 2026 has 4 mothers like 2025, and the
+  model has 8 in all; 1312 is a backup. 1308 and 1311 are not D1
+  mothers, so they have no seedling family. The D1 lab sheet is
+  unchanged.
 - **Poorly germinating families kept, once 50 filled seeds are found:**
   392 (8 of 25 germinated), 1315 (5) and 1310 (1). They stay in, because the
   seed pools need no germination: their seeds are read whole, where
@@ -1931,7 +1932,7 @@ How they were picked:
 
 Step 1 also gives, at no extra cost:
 - **repeatability:** A and B are two separate extractions of the same
-  mother, so the 15 pairs show how much a 25-seed extraction varies;
+  mother, so the 16 pairs show how much a 25-seed extraction varies;
 - **yield against seed mass:** each sub-pool is weighed, so the kit's
   10 mg lower limit is tested on whatever seed weights the lots have;
 - **differences between mothers, seasons and models**, in yield and
@@ -2003,7 +2004,7 @@ coat's share of the DNA varies.
   § 5). So the non-germinated seeds of these families should be
   kept. Seedling DNA comes from the D1 SRK extractions where enough
   is left, otherwise from a new leaf extraction, so **the seedlings of
-  the 15 step-1 mothers should be kept (or a leaf sampled)** until
+  the 14 D1 step-1 mothers should be kept (or a leaf sampled)** until
   step 3.
 - **Why an over-producing model (step 4):** D1 holds no over-producing
   population, so without one stage 1 would not test the third outcome,
@@ -2021,8 +2022,8 @@ coat's share of the DNA varies.
   Its mothers follow the same deme rule, at random within a deme (it
   has no germination data); 2 of them also give 25 seeds to germinate
   for seedlings.
-- **Cost:** step 1 about $250 (30 extractions); steps 2 – 4 about
-  $7.1k with commercial library prep, about $4.2k in-house (§ 7.4).
+- **Cost:** step 1 about $260 (32 extractions); steps 2 – 4 about
+  $7.2k with commercial library prep, about $4.2k in-house (§ 7.4).
 - **Go from step 1 to step 2 if:** every 25-seed extraction (filled
   seeds only) gives
   ≥ 100 ng of clean DNA (A260/230 ≥ 1.8, high-molecular-weight
@@ -2062,9 +2063,9 @@ there the seedlings of step 3 measure how much mothers differ, which
 sets the number of the full study (about 12 per season, § 7.1).
 
 **Stage 2: all 14 typed populations, 8 mothers each (4 per season):**
-**111 mothers and 222 seed-pool libraries** in all, the three model
-populations of stage 1 included (the mate-limited model with its 7 D1
-mothers). The two P19 mothers
+**112 mothers and 224 seed-pool libraries** in all, the three model
+populations of stage 1 included (the mate-limited model with its 8
+mothers, 6 of them D1). The two P19 mothers
 of the seed-coat test already have a whole-seed extract and a coat
 extract each, and count toward P19's 8.
 - **Why all 14:** every population with a predicted status gets a
@@ -2218,21 +2219,21 @@ Cost per library = extraction (about $8) + library preparation + reads
 
 | Item | Libraries | Commercial library prep (~$40) | In-house Tn5 prep (~$15) |
 |---|:-:|:-:|:-:|
-| Stage 1, steps 1 – 2: D1 seed pools (15 mothers × 2; extracted in step 1) | 30 | ~$1.8k | ~$1.1k |
+| Stage 1, steps 1 – 2: D1 seed pools (16 mothers × 2; extracted in step 1) | 32 | ~$1.9k | ~$1.1k |
 | Stage 1, step 3: D1 seedlings (4 mothers, up to 12 each) | ≤ 48 | ~$2.9k | ~$1.7k |
 | Stage 1, step 4: over-producing model (8 mothers × 2, + 2 × 12 seedlings) | 40 | ~$2.4k | ~$1.4k |
 | Stage 2: the other 11 populations (88 mothers × 2) | 176 | ~$10.6k | ~$6.2k |
 | Reruns and top-ups (~10 %) | — | ~$1.8k | ~$1.0k |
-| **Total** | **~294** | **~$19.4k** | **~$11.3k** |
+| **Total** | **~296** | **~$19.5k** | **~$11.4k** |
 
 Seedling libraries are priced like seed pools; where the D1 SRK
 extractions leave enough DNA, their extraction cost is saved.
 
 The rest of the $20k buys more mothers:
-- **commercial prep:** about $0.6k, or about 5 more mothers: the
+- **commercial prep:** about $0.5k, or about 3 more mothers: the
   budget is nearly spent. Dropping the over-producing model's seedlings
   (keeping its pools) frees $1.4k;
-- **in-house prep:** about $8.7k, or about 124 more mothers (about 9
+- **in-house prep:** about $8.6k, or about 123 more mothers (about 9
   per population). That brings each population to about 17 mothers,
   enough per season for breeding Ne and for differences within and
   between demes.
@@ -2320,22 +2321,21 @@ needs about 25 seeds (about 12 two-seeded fruits) for the kit's 10 mg,
 so a raceme split in two needs about 25 fruits; smaller racemes need a
 low-input extraction.
 
-**Data now, for the 15 step-1 mothers** (§ 7.2 table, and the
+**Data now, for the 16 step-1 mothers** (§ 7.2 table, and the
 `raceme_tips` and `raceme_read` columns of
 [`tables/genomics_pilot_D1_mothers.tsv`](tables/genomics_pilot_D1_mothers.tsv),
 read from the database, never used to choose mothers):
-- 4 counted (298, 1681, 393, 389: 3 – 14 tips);
+- 5 counted (298, 1681, 393, 389, 1311: 3 – 24 tips);
 - 7 dense mounds, where the count is a lower bound (300, 280, 1706,
-  1576, 1496, 1310, and 1312, the replacement in the mate-limited
-  model);
+  1576, 1496, 1310, 1308);
 - 4 large plants, not scored (367, 387, 392, 1315), since large plants
   are dense mounds in photos. Crown width stands in for them; the raceme
   counts in the field from 2027 (planned on the event form) remove the
   gap for new mothers.
 
 **Caveats.**
-- **15 mothers test feasibility, not the relationship.** The slope of
-  fathers on racemes needs stage 2 (111 mothers in 14 populations, each
+- **16 mothers test feasibility, not the relationship.** The slope of
+  fathers on racemes needs stage 2 (112 mothers in 14 populations, each
   mother's correlated paternity to about ± 0.15) and the size spread of
   its mothers within demes (§ 7.2).
 - **Two seeds per fruit.** Seeds of one fruit tend to share a father
@@ -2357,7 +2357,7 @@ into low, medium and high raceme number.
 | Question | Decided by | If yes | If no |
 |---|---|---|---|
 | **Does genetics confirm the predicted statuses?** (primary goal) | status from genetics vs phenotyping, population by population (§ 6.3) | statuses used with confidence for seed sources and EO ranks ([`Seed_bulking.md`](Seed_bulking.md)) | each disagreement examined: other causes of low seed set (resources, pollinators), or selfing missed by seed counts; status revised |
-| Do the 25-seed sub-pools give ≥ 100 ng of clean DNA every time? | stage 1, step 1: 30 extractions from 15 mothers, 14 of them D1 (§ 7.2); the kit needs 10 – 40 mg, about 25 seeds; 25 whole seeds gave 500 – 670 ng in the seed-coat test (§ 5.3) | 2 × 25 seeds per mother (fits 1 251 of 1 415 mothers; P10 is short) | smaller elution volume, more seeds where lots allow, or a low-input library protocol |
+| Do the 25-seed sub-pools give ≥ 100 ng of clean DNA every time? | stage 1, step 1: 32 extractions from 16 mothers, 14 of them D1 (§ 7.2); the kit needs 10 – 40 mg, about 25 seeds; 25 whole seeds gave 500 – 670 ng in the seed-coat test (§ 5.3) | 2 × 25 seeds per mother (fits 1 251 of 1 415 mothers; P10 is short) | smaller elution volume, more seeds where lots allow, or a low-input library protocol |
 | Do seed pools recover the mother? | agreement of sub-pools A and B; allele balance (§ 7.2) | seeds only, no mother tissue | more seeds per sub-pool |
 | Is 4× enough? | calibration (§ 7.3); duplicate rates | 4× in the full study | 6×, fewer mothers |
 | Do whole seeds work? (seed coat about a third of the DNA) | stage 1 (§ 7.2): pools against the seedlings of the same mothers (outcrossing, correlated paternity, the mother's genotype), the coat's share across mothers, and each model population called by its outcome | whole seeds in stage 2, the mother at about 67 % given to the model | embryos without seed coats (mother at 50 % by design), at the cost of peeling every seed |

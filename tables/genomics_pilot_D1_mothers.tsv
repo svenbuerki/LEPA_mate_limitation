@@ -25,9 +25,9 @@ P36	2025	2	6	392	433	extract	8	cold	2616	2566		not scored	50	True
 P36	2025	1	4	389	430	extract	12	cold	310	260	10	countable		True	
 P36	2026	1	12	1315	2754	extract	5	cold	308	258		not scored	50	True	
 P36	2026	1	12	1310	2757	extract	1	cold	176	126	20	mound	50	True	
-P36	2026	1	12	1312	2759	extract			194	144	40	mound		False	replaces 1314 (deme 2 has no mother left); not in D1, no seedling family; check seed fill
+P36	2026	1	12	1308	2755	extract			652	602	35	mound		False	replaces 1314, picked by the lab, Peggy; not in D1, no seedling family
+P36	2026	1	12	1311	2758	extract			380	330	24	countable		False	added, picked by the lab (Peggy); not in D1, no seedling family
+P36	2026	1	12	1309	2756	excluded			324	324	30	countable		False	seed fill: 75 % of seeds unfilled; 50 filled seeds could not be found (Sven, 2026-12-23)
 P36	2026	2	4	1314	2761	excluded	0	cold	107	107	14	countable	0	True	seed fill: all remaining seeds empty (Sven, 2026-12-23)
 P36	2026	2	4	1313	2760	excluded			147	147	12	countable	5	False	seed fill: all but 5 seeds empty (only 5 filled) (Sven, 2026-12-23)
-P36	2026	1	12	1311	2758	backup			380	380	24	countable		False	not in D1; check seed fill
-P36	2026	1	12	1308	2755	backup			652	652	35	mound		False	not in D1; check seed fill
-P36	2026	1	12	1309	2756	backup			324	324	30	countable		False	not in D1; check seed fill
+P36	2026	1	12	1312	2759	backup			194	194	40	mound		False	not in D1; check seed fill
